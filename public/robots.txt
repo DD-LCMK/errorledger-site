@@ -8,8 +8,14 @@ Allow: /
 User-agent: Daumoa
 Allow: /
 
-# Global Search Crawlers (Google & Bing)
+# Global Search & AdSense Crawlers (Google & Bing)
 User-agent: Googlebot
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
 Allow: /
 
 User-agent: Bingbot
