@@ -18,14 +18,14 @@ const breadcrumbs = [
 const schemaArticle = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Chzzk (치지직) Streamer Master Guide & Data Bank — OBS Multi-track, Monetization & Studio Workflows",
-  "description": "Essential field manual for live streamers on Naver Chzzk, YouTube Live, and Twitch. Toonation vs Cheese Pro policy, OBS 4-track audio separation for YouTube copyright defense, Chzzk Studio remote controller, and OSMU editing pipeline.",
+  "headline": "Chzzk (치지직) Streamer All-in-One Master Guide — OBS Encoding, Mic Filters, Predictions, Communities & 4-Tier System",
+  "description": "Complete verified handbook for Naver Chzzk and YouTube streamers: official OBS encoding specs (8,000kbps, 1s keyframe), free 4-stage mic filters, 4-track audio recording, Tongnamu Predictions, polls & roulette, Discord vs Naver Cafe community strategy, and the 2026 4-tier partner system.",
   "author": {
     "@type": "Organization",
     "name": "ErrorLedger"
   },
   "inLanguage": "en-US",
-  "keywords": "Chzzk Guide, Chzzk Pro Partner, OBS Audio Multi-track, YouTube Copyright Defense, Chzzk Remote Controller, Weflab Roulette, Chzzk VOD Download, OSMU Shorts Editing, Chzzk Tongnamu Log Points"
+  "keywords": "Chzzk Streamer Guide, Chzzk OBS Settings, 8000kbps 1s Keyframe, OBS Mic Filters, OBS Multitrack Audio, Chzzk Tongnamu Prediction, Chzzk Roulette Weflab, Discord vs Naver Cafe, Chzzk Challenger Tier, Chzzk VOD Retention"
 });
 ---
 
@@ -33,13 +33,13 @@ const schemaArticle = JSON.stringify({
 <html lang="en" class="dark">
   <head>
     <BaseHead
-      title={`Chzzk Streamer Master Guide & Data Bank — ${SITE_TITLE}`}
-      description="Field-verified live streaming workflows for Naver Chzzk and YouTube Live: Toonation vs Cheese Pro policies, OBS 4-track audio recording for copyright defense, Studio Remote, and OSMU shorts pipeline."
+      title={`Chzzk Streamer Master Guide & Data Bank (A–Z) — ${SITE_TITLE}`}
+      description="Complete verified Chzzk streamer handbook: official OBS encoding (1080p, 8,000kbps, 1s keyframe), free mic filters, 4-track audio, Predictions/Polls/Roulette, Discord vs Naver Cafe, and 4-tier rules."
       lang="en"
       hreflangKo={koUrl}
       hreflangEn={enUrl}
       breadcrumb={breadcrumbs}
-      keywords="Chzzk Streamer Guide, Naver Chzzk OBS Setup, Toonation vs Cheese, OBS Multitrack Audio, YouTube Copyright Claim Defense, Chzzk Studio Remote, OSMU Video Editing, Tongnamu Points"
+      keywords="Chzzk Guide, Beginner Streamer Setup, Naver Chzzk OBS Bitrate, OBS Mic Filter Order, YouTube Copyright Defense, Chzzk Prediction Poll, Weflab Cheese Roulette, Discord vs Naver Fan Cafe, Chzzk Challenger Tier"
     />
     <script type="application/ld+json" set:html={schemaArticle}></script>
   </head>
@@ -56,115 +56,212 @@ const schemaArticle = JSON.stringify({
     <aside class="mobile-toc-bar" id="mobile-toc-bar">
       <button type="button" class="mobile-toc-trigger" id="mobile-toc-trigger" aria-expanded="false" aria-controls="guide-sidebar">
         <span class="toc-icon">📑</span>
-        <span class="toc-label">Table of Contents</span>
+        <span class="toc-label">Table of Contents (9 Chapters)</span>
         <span class="toc-chevron">▾</span>
       </button>
     </aside>
 
     <div class="guide-wrapper">
-      <!-- Left Sticky Sidebar -->
+      <!-- ====================================================================
+           LEFT PERMANENTLY STICKY SIDEBAR (GUIDE DIRECTORY)
+           ==================================================================== -->
       <aside class="guide-sidebar" id="guide-sidebar" aria-label="Documentation Navigation">
         <div class="sidebar-inner">
           <div class="sidebar-header">
             <div class="sidebar-brand-badge">
               <span class="badge-icon">⚡</span>
-              <span class="badge-text">CHZZK STREAM LAB</span>
+              <span class="badge-text">CHZZK STREAM HANDBOOK</span>
             </div>
             <h2 class="sidebar-title">Streamer Guide Data Bank</h2>
-            <p class="sidebar-desc">Verified Broadcasting Workflows</p>
+            <p class="sidebar-desc">100% Verified Broadcasting Manual</p>
           </div>
 
-          <!-- Quick Filter Input -->
           <div class="sidebar-search-box">
-            <input 
-              type="text" 
-              id="sidebar-filter-input" 
-              class="sidebar-filter-input" 
-              placeholder="Filter topics or keywords..." 
+            <input
+              type="text"
+              id="sidebar-filter-input"
+              class="sidebar-filter-input"
+              placeholder="Filter topics (e.g. mic, roulette, cafe)..."
               aria-label="Filter documentation"
             />
           </div>
 
-          <!-- Table of Contents Nav Links -->
           <nav class="sidebar-nav" id="sidebar-nav">
-            <div class="nav-section-title">CHAPTERS</div>
+            <div class="nav-dir-head">
+              <span class="nav-section-title">GUIDE DIRECTORY</span>
+              <button type="button" class="nav-expand-all-btn" id="nav-expand-all-btn">Expand All</button>
+            </div>
 
             <a href="#intro" class="nav-link active" data-target="intro">
               <span class="nav-num">00</span>
-              <span class="nav-name">Overview & Philosophy</span>
+              <span class="nav-name">Overview & Quick Facts</span>
             </a>
 
-            <!-- Chapter 1 -->
-            <div class="nav-chapter-group">
-              <a href="#chapter-1" class="nav-link nav-chapter-header" data-target="chapter-1">
-                <span class="nav-num">01</span>
-                <span class="nav-name">Monetization: Toonation vs Cheese</span>
-              </a>
+            <!-- Chapter 01 -->
+            <div class="nav-chapter-group is-open" data-chapter="chapter-1">
+              <div class="nav-chapter-row">
+                <a href="#chapter-1" class="nav-link nav-chapter-header" data-target="chapter-1">
+                  <span class="nav-num">01</span>
+                  <span class="nav-name">10-Min First Stream & OBS Specs</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="Toggle Chapter 1">▾</button>
+              </div>
               <div class="nav-sub-list">
-                <a href="#ch1-toonation" class="nav-sub-link" data-target="ch1-toonation">What is Toonation?</a>
-                <a href="#ch1-rookie-reason" class="nav-sub-link" data-target="ch1-rookie-reason">Why Rookies Use It Early</a>
-                <a href="#ch1-pro-policy" class="nav-sub-link" data-target="ch1-pro-policy">Pro Contract & Banner Ban</a>
-                <a href="#ch1-pro-reasons" class="nav-sub-link" data-target="ch1-pro-reasons">Key Reasons to Go Pro</a>
-                <a href="#ch1-comparison-table" class="nav-sub-link" data-target="ch1-comparison-table">Comparison Matrix</a>
+                <a href="#ch1-rtmp" class="nav-sub-link" data-target="ch1-rtmp">RTMP Server & Stream Key Safety</a>
+                <a href="#ch1-obs-spec" class="nav-sub-link" data-target="ch1-obs-spec">Official Chzzk Encoding Table</a>
+                <a href="#ch1-prelive-check" class="nav-sub-link" data-target="ch1-prelive-check">30-Sec Pre-Live Checklist</a>
               </div>
             </div>
 
-            <!-- Chapter 2 -->
-            <div class="nav-chapter-group">
-              <a href="#chapter-2" class="nav-link nav-chapter-header" data-target="chapter-2">
-                <span class="nav-num">02</span>
-                <span class="nav-name">OBS Multi-track Audio Recording</span>
-              </a>
+            <!-- Chapter 02 -->
+            <div class="nav-chapter-group" data-chapter="chapter-2">
+              <div class="nav-chapter-row">
+                <a href="#chapter-2" class="nav-link nav-chapter-header" data-target="chapter-2">
+                  <span class="nav-num">02</span>
+                  <span class="nav-name">Capture Modes, Mic Filters & Overlays</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="Toggle Chapter 2">▾</button>
+              </div>
               <div class="nav-sub-list">
-                <a href="#ch2-chzzk-truth" class="nav-sub-link" data-target="ch2-chzzk-truth">Truth About Chzzk & OBS VOD</a>
-                <a href="#ch2-three-benefits" class="nav-sub-link" data-target="ch2-three-benefits">3 Benefits of Multi-track</a>
-                <a href="#ch2-step-by-step" class="nav-sub-link" data-target="ch2-step-by-step">Windows Native Setup</a>
-                <a href="#ch2-track-matrix" class="nav-sub-link" data-target="ch2-track-matrix">OBS Audio Mapping Matrix</a>
+                <a href="#ch2-capture-modes" class="nav-sub-link" data-target="ch2-capture-modes">3 Capture Modes & VTuber/Cam Tips</a>
+                <a href="#ch2-mic-filters" class="nav-sub-link" data-target="ch2-mic-filters">Free 4-Stage Mic Filter Chain</a>
+                <a href="#ch2-browser-overlay" class="nav-sub-link" data-target="ch2-browser-overlay">OBS Browser Source & Clean Mode</a>
               </div>
             </div>
 
-            <!-- Chapter 3 -->
-            <div class="nav-chapter-group">
-              <a href="#chapter-3" class="nav-link nav-chapter-header" data-target="chapter-3">
-                <span class="nav-num">03</span>
-                <span class="nav-name">Chzzk Studio Mastery</span>
-              </a>
+            <!-- Chapter 03 -->
+            <div class="nav-chapter-group" data-chapter="chapter-3">
+              <div class="nav-chapter-row">
+                <a href="#chapter-3" class="nav-link nav-chapter-header" data-target="chapter-3">
+                  <span class="nav-num">03</span>
+                  <span class="nav-name">OBS 4-Track Audio Separation</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="Toggle Chapter 3">▾</button>
+              </div>
               <div class="nav-sub-list">
-                <a href="#ch3-remote-control" class="nav-sub-link" data-target="ch3-remote-control">Studio Remote Controller 200%</a>
-                <a href="#ch3-anonymous-donor" class="nav-sub-link" data-target="ch3-anonymous-donor">Anonymous Donor Nicknames</a>
-                <a href="#ch3-weflab-roulette" class="nav-sub-link" data-target="ch3-weflab-roulette">Weflab Cheese Roulette Setup</a>
+                <a href="#ch3-chzzk-truth" class="nav-sub-link" data-target="ch3-chzzk-truth">Truth About Chzzk VOD Audio</a>
+                <a href="#ch3-three-benefits" class="nav-sub-link" data-target="ch3-three-benefits">3 Benefits of Local Multi-Track</a>
+                <a href="#ch3-step-by-step" class="nav-sub-link" data-target="ch3-step-by-step">Windows Native Audio Setup</a>
+                <a href="#ch3-track-matrix" class="nav-sub-link" data-target="ch3-track-matrix">Audio Track Mapping Matrix</a>
               </div>
             </div>
 
-            <!-- Chapter 4 -->
-            <div class="nav-chapter-group">
-              <a href="#chapter-4" class="nav-link nav-chapter-header" data-target="chapter-4">
-                <span class="nav-num">04</span>
-                <span class="nav-name">OSMU Video Editing & Survival</span>
-              </a>
+            <!-- Chapter 04 -->
+            <div class="nav-chapter-group" data-chapter="chapter-4">
+              <div class="nav-chapter-row">
+                <a href="#chapter-4" class="nav-link nav-chapter-header" data-target="chapter-4">
+                  <span class="nav-num">04</span>
+                  <span class="nav-name">Studio, Predictions, Polls & Roulette</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="Toggle Chapter 4">▾</button>
+              </div>
               <div class="nav-sub-list">
-                <a href="#ch4-editor-comparison" class="nav-sub-link" data-target="ch4-editor-comparison">Video Editors Comparison</a>
-                <a href="#ch4-five-step-pipeline" class="nav-sub-link" data-target="ch4-five-step-pipeline">Recommended OSMU Workflow</a>
-                <a href="#ch4-vod-retention" class="nav-sub-link" data-target="ch4-vod-retention">Official VOD Retention Policy</a>
-                <a href="#ch4-log-theory" class="nav-sub-link" data-target="ch4-log-theory">Tongnamu Power & Fandom Ranking</a>
+                <a href="#ch4-remote-control" class="nav-sub-link" data-target="ch4-remote-control">Studio Remote & Video Screening</a>
+                <a href="#ch4-anonymous-donor" class="nav-sub-link" data-target="ch4-anonymous-donor">Anonymous Donor Visibility</a>
+                <a href="#ch4-prediction-vote" class="nav-sub-link" data-target="ch4-prediction-vote">Native Predictions vs Chat Polls</a>
+                <a href="#ch4-roulette-guide" class="nav-sub-link" data-target="ch4-roulette-guide">Cheese Roulette, Weflab & Spinners</a>
+              </div>
+            </div>
+
+            <!-- Chapter 05 -->
+            <div class="nav-chapter-group" data-chapter="chapter-5">
+              <div class="nav-chapter-row">
+                <a href="#chapter-5" class="nav-link nav-chapter-header" data-target="chapter-5">
+                  <span class="nav-num">05</span>
+                  <span class="nav-name">Chat Safety, Roles & Anti-Doxxing</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="Toggle Chapter 5">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch5-mod-roles" class="nav-sub-link" data-target="ch5-mod-roles">Channel Manager vs Chat Mod</a>
+                <a href="#ch5-cleanbot-chat" class="nav-sub-link" data-target="ch5-cleanbot-chat">Cleanbot & Auto-Escalating Timeouts</a>
+                <a href="#ch5-privacy-defense" class="nav-sub-link" data-target="ch5-privacy-defense">Anti-Doxxing Rules & Bzzk Radar</a>
+              </div>
+            </div>
+
+            <!-- Chapter 06 -->
+            <div class="nav-chapter-group" data-chapter="chapter-6">
+              <div class="nav-chapter-row">
+                <a href="#chapter-6" class="nav-link nav-chapter-header" data-target="chapter-6">
+                  <span class="nav-num">06</span>
+                  <span class="nav-name">Community: Discord vs Naver Cafe</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="Toggle Chapter 6">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch6-discord-pros" class="nav-sub-link" data-target="ch6-discord-pros">Discord Strengths: Pings & Party Voice</a>
+                <a href="#ch6-discord-clique" class="nav-sub-link" data-target="ch6-discord-clique">Preventing Cliques (친목질)</a>
+                <a href="#ch6-naver-cafe" class="nav-sub-link" data-target="ch6-naver-cafe">Naver Creator Cafe Integration</a>
+                <a href="#ch6-community-matrix" class="nav-sub-link" data-target="ch6-community-matrix">Hybrid Community Blueprint</a>
+              </div>
+            </div>
+
+            <!-- Chapter 07 -->
+            <div class="nav-chapter-group" data-chapter="chapter-7">
+              <div class="nav-chapter-row">
+                <a href="#chapter-7" class="nav-link nav-chapter-header" data-target="chapter-7">
+                  <span class="nav-num">07</span>
+                  <span class="nav-name">Monetization & 4-Tier System</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="Toggle Chapter 7">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch7-toonation-cheese" class="nav-sub-link" data-target="ch7-toonation-cheese">Toonation vs Naver Cheese</a>
+                <a href="#ch7-four-tiers" class="nav-sub-link" data-target="ch7-four-tiers">Rookie · Pro · Challenger · Partner</a>
+                <a href="#ch7-pro-rules" class="nav-sub-link" data-target="ch7-pro-rules">Simulcast Ban, Banners & Copyright</a>
+              </div>
+            </div>
+
+            <!-- Chapter 08 -->
+            <div class="nav-chapter-group" data-chapter="chapter-8">
+              <div class="nav-chapter-row">
+                <a href="#chapter-8" class="nav-link nav-chapter-header" data-target="chapter-8">
+                  <span class="nav-num">08</span>
+                  <span class="nav-name">OSMU Editing, VOD Policy & Log Power</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="Toggle Chapter 8">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch8-editor-comparison" class="nav-sub-link" data-target="ch8-editor-comparison">Top 3 Video Editors Compared</a>
+                <a href="#ch8-five-step-pipeline" class="nav-sub-link" data-target="ch8-five-step-pipeline">5-Step Shorts OSMU Pipeline</a>
+                <a href="#ch4-vod-retention" class="nav-sub-link" data-target="ch4-vod-retention">Official 4-Tier VOD Retention Table</a>
+                <a href="#ch8-log-theory" class="nav-sub-link" data-target="ch8-log-theory">Tongnamu Power & Fandom Rankings</a>
+              </div>
+            </div>
+
+            <!-- Chapter 09 -->
+            <div class="nav-chapter-group" data-chapter="chapter-9">
+              <div class="nav-chapter-row">
+                <a href="#chapter-9" class="nav-link nav-chapter-header" data-target="chapter-9">
+                  <span class="nav-num">09</span>
+                  <span class="nav-name">Troubleshooting & 0-Viewer Growth</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="Toggle Chapter 9">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch9-troubleshooting" class="nav-sub-link" data-target="ch9-troubleshooting">Black Screen, Lag, Echo & Sync Fixes</a>
+                <a href="#ch9-growth-roadmap" class="nav-sub-link" data-target="ch9-growth-roadmap">Reaching Your First 150 Pro Followers</a>
               </div>
             </div>
           </nav>
 
           <!-- Sidebar Tools Widget -->
           <div class="sidebar-tools-box">
-            <span class="st-label">ERRORLEDGER TOOLS</span>
+            <span class="st-label">ERRORLEDGER FREE TOOLS</span>
             <div class="st-list">
               <a href="/en/games/soundboard" class="st-item">🔊 Keypad Soundboard</a>
+              <a href="/en/games/roulette" class="st-item">🎡 Spin Wheel & Marble Roulette</a>
               <a href="/en/chzzk-downloader" class="st-item">📥 Chzzk & YouTube Downloader</a>
-              <a href="/en/schedule" class="st-item">📅 Broadcast Scheduler</a>
+              <a href="/en/schedule" class="st-item">📅 10-Sec Schedule Studio</a>
               <a href="/en/bzzk" class="st-item">🛡️ Bzzk Security Radar</a>
             </div>
           </div>
         </div>
       </aside>
 
-      <!-- Main Reading Area -->
+      <!-- ====================================================================
+           MAIN READING AREA
+           ==================================================================== -->
       <main class="guide-main" id="guide-main">
         <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
           <ol>
@@ -176,14 +273,33 @@ const schemaArticle = JSON.stringify({
 
         <header class="doc-hero" id="intro">
           <div class="hero-tag-row">
-            <span class="hero-badge emerald">CHZZK BROADCASTING FIELD MANUAL</span>
-            <span class="hero-meta-item">⏱️ 12 min read</span>
-            <span class="hero-meta-item">Updated: September 2026 Edition</span>
+            <span class="hero-badge emerald">CHZZK A-TO-Z FIELD MANUAL</span>
+            <span class="hero-meta-item">📖 9 Complete Chapters</span>
+            <span class="hero-meta-item">Updated: November 2026 Official Policy Edition</span>
           </div>
-          <h1 class="doc-title">Chzzk Streamer Master Guide & Data Bank</h1>
+          <h1 class="doc-title">Chzzk Streamer All-in-One Guide & Data Bank</h1>
           <p class="doc-lead">
-            From your very first broadcast to affiliate contract and multi-platform distribution: verified workflows for <strong>monetization policies, OBS 4-track audio separation for copyright defense, Studio Remote, and the 5-step OSMU video editing pipeline</strong>.
+            A single bookmarkable reference built for new and growing streamers: verified official <strong>OBS encoding specs (8,000kbps, 1s keyframe), free 4-stage microphone filters, 4-track audio separation, Chzzk Studio Predictions, Polls & Roulette, Discord vs Naver Creator Cafe community management, the 4-tier partner system (including Challenger), and emergency troubleshooting</strong>.
           </p>
+
+          <div class="doc-stat-strip">
+            <div class="stat-pill">
+              <span class="stat-num">9 CH</span>
+              <span class="stat-lbl">Day-0 to Partner</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">8,000k</span>
+              <span class="stat-lbl">Max Official CBR</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">4 Tiers</span>
+              <span class="stat-lbl">Rookie · Pro · Challenger · Partner</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">100%</span>
+              <span class="stat-lbl">Verified Official Rules</span>
+            </div>
+          </div>
         </header>
 
         <hr class="doc-divider" />
@@ -192,128 +308,117 @@ const schemaArticle = JSON.stringify({
         <section class="doc-section" id="chapter-1">
           <div class="section-badge-row">
             <span class="section-num-tag">CHAPTER 01</span>
-            <span class="section-topic-tag">MONETIZATION & POLICY</span>
+            <span class="section-topic-tag">DAY-0 QUICKSTART & OFFICIAL ENCODING</span>
           </div>
-          <h2 class="section-title">Chzzk Monetization: Toonation vs Naver Cheese & Pro Contract Rules</h2>
-          
-          <article class="doc-card" id="ch1-toonation">
-            <h3 class="card-heading">1. What is Toonation?</h3>
-            <p>
-              <strong>Toonation</strong> is an external third-party donation intermediary service. Streamers generate a custom browser source widget URL and embed it into OBS. Viewers charge Toonation cash to send <strong>TTS voice messages, video donations, and roulette games</strong> directly to the broadcast screen.
-            </p>
-          </article>
+          <h2 class="section-title">10-Minute First Broadcast: OBS Setup & Official Chzzk Specs</h2>
+          <p class="section-desc">
+            Naver Chzzk enforces strict encoding thresholds to maintain ultra-low latency. Using outdated settings from other platforms can cause viewer buffering or trigger an automatic 5-minute broadcast suspension.
+          </p>
 
-          <article class="doc-card" id="ch1-rookie-reason">
-            <h3 class="card-heading">2. Why Rookie Streamers Use Toonation Early On</h3>
-            <div class="feature-grid">
-              <div class="feature-item">
-                <div class="fi-icon">💰</div>
-                <div class="fi-title">Ultra-Low Platform Commission</div>
-                <div class="fi-desc">Toonation takes an exceptionally small commission fee compared to other payment gateways, maximizing the streamer's net payout margin.</div>
-              </div>
-              <div class="feature-item">
-                <div class="fi-icon">💵</div>
-                <div class="fi-title">Low Payout Threshold</div>
-                <div class="fi-desc">Allows beginner streamers to withdraw small donation sums quickly to fund gear upgrades like microphones and lighting.</div>
-              </div>
-              <div class="feature-item">
-                <div class="fi-icon">🎙️</div>
-                <div class="fi-title">Rich AI Voice TTS & Video Widgets</div>
-                <div class="fi-desc">Hundreds of AI character voices and interactive roulette/mission widgets to drive early community engagement.</div>
-              </div>
-              <div class="feature-item">
-                <div class="fi-icon">🔄</div>
-                <div class="fi-title">Unified Multi-stream Alerts</div>
-                <div class="fi-desc">Rookies can dual-stream to Chzzk and YouTube simultaneously with a single unified donation overlay.</div>
-              </div>
-            </div>
-          </article>
-
-          <article class="doc-card" id="ch1-pro-policy">
-            <h3 class="card-heading">3. Chzzk Pro Contract Requirements & Third-Party Banner Ban</h3>
-            <div class="callout-box warning">
-              <div class="callout-icon">⚠️</div>
-              <div class="callout-body">
-                <strong>[Crucial Policy Notice] Third-Party Banners Strictly Prohibited:</strong>
-                <p>
-                  Upon signing the official Chzzk Pro contract, <strong>all third-party donation widgets (Toonation, Twip) and profile banner links are strictly forbidden</strong> on screen and channel info. Violations will result in official policy warnings, and continued non-compliance may lead to revocation of monetization privileges and account suspension.
-                </p>
-              </div>
-            </div>
-
-            <h4 class="sub-heading">Chzzk Pro Qualification Criteria:</h4>
-            <ul class="styled-list">
-              <li><strong>Followers:</strong> 150+ followers</li>
-              <li><strong>Total Viewers:</strong> 500+ cumulative viewers over the past year</li>
-              <li><strong>Broadcasting Time:</strong> 20+ cumulative hours over the past year</li>
-              <li><strong>Application Path:</strong> Chzzk Studio > Revenue Management > Monetization</li>
-            </ul>
-          </article>
-
-          <article class="doc-card" id="ch1-pro-reasons">
-            <h3 class="card-heading">4. Key Reasons to Transition to Pro</h3>
+          <div class="doc-card" id="ch1-rtmp">
+            <h3 class="card-heading">1. Connecting Your Chzzk Stream Key to OBS Studio</h3>
             <ol class="step-list">
               <li>
-                <div class="step-title">Naver Pay Seamless Checkout Convenience</div>
-                <p class="step-desc">Most Korean viewers already have Naver Pay registered and funded with points, making donations effortless and encouraging higher viewer participation.</p>
+                <div class="step-title">Locate Your RTMP URL & Stream Key</div>
+                <p class="step-desc">Log in to Naver and open <strong>[Chzzk Studio > Broadcast Management > Go Live (방송하기)]</strong>. Scroll to the bottom to copy your <strong>Stream URL</strong> and <strong>Stream Key</strong>.</p>
               </li>
               <li>
-                <div class="step-title">Monthly Subscriptions & Custom Emotes/Badges</div>
-                <p class="step-desc">Enables recurring monthly subscription revenue and unlocks custom channel badges and emote tiers.</p>
+                <div class="step-title">Configure OBS Stream Settings</div>
+                <p class="step-desc">In OBS Studio, go to <strong>[Settings > Stream]</strong>, set Service to <strong>[Custom...]</strong>, paste your Server URL and Stream Key, and click Apply.</p>
               </li>
             </ol>
-          </article>
 
-          <article class="doc-card" id="ch1-comparison-table">
-            <h3 class="card-heading">5. Comparison: Toonation vs Naver Cheese (Pro)</h3>
+            <div class="callout-box danger">
+              <div class="callout-icon">🔐</div>
+              <div class="callout-body">
+                <strong>[Critical Security] Never Expose Your Stream Key:</strong>
+                <p>Anyone with your Stream Key can broadcast directly to your channel without your password. Never click the reveal icon while using Display Capture. If leaked, click <strong>[Reissue (재발급)]</strong> immediately in Chzzk Studio.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch1-obs-spec">
+            <h3 class="card-heading">2. Official Chzzk Recommended OBS Encoding Specs</h3>
+            <p>In OBS <strong>[Settings > Output]</strong>, switch Output Mode to <strong>[Advanced]</strong> and apply these verified official settings:</p>
+
             <div class="table-responsive">
               <table class="doc-table">
                 <thead>
                   <tr>
-                    <th>Feature</th>
-                    <th>Toonation (Third-party)</th>
-                    <th>Naver Cheese (Chzzk Pro)</th>
+                    <th>OBS Setting</th>
+                    <th>Official Chzzk Specification</th>
+                    <th>Why It Matters</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Eligibility</strong></td>
-                    <td>Rookies only (Prohibited on Pro)</td>
-                    <td>Pro & Partner Streamers</td>
+                    <td><strong>Video Encoder</strong></td>
+                    <td><strong>Hardware GPU Encoder Recommended</strong><br/><span class="sub-th">(NVIDIA NVENC H.264 / QuickSync / VideoToolbox)</span></td>
+                    <td>CPU <code>x264</code> can cause micro-stutters during fast scene transitions. If forced to use <code>x264</code>, Chzzk recommends adding <code>scenecut=0 min-keyint=60</code>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Payment Checkout</strong></td>
-                    <td>Separate cash recharge required</td>
-                    <td>Naver Pay frictionless checkout & points</td>
+                    <td><strong>Rate Control</strong></td>
+                    <td><strong>CBR (Constant Bitrate)</strong></td>
+                    <td>Prevents sudden bitrate spikes that cause viewer buffering.</td>
                   </tr>
                   <tr>
-                    <td><strong>Channel Banners</strong></td>
-                    <td>Allowed on Rookie tier</td>
-                    <td>Strictly prohibited (Violations removed)</td>
+                    <td><strong>Bitrate (Maximum)</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">8,000 kbps</strong></td>
+                    <td>Official Chzzk ceiling. Exceeding this limit risks automatic stream suspension.</td>
                   </tr>
                   <tr>
-                    <td><strong>Subscriptions</strong></td>
-                    <td>External membership links only</td>
-                    <td>Native Chzzk monthly memberships</td>
+                    <td><strong>Keyframe Interval</strong></td>
+                    <td><strong style="color: var(--doc-yellow);">1 second (1 s)</strong></td>
+                    <td><strong>Most common beginner mistake!</strong> Unlike platforms that use 2s, Chzzk's ultra-low latency pipeline officially requires <code>1s</code>.</td>
                   </tr>
                   <tr>
-                    <td><strong>Fees & Payout Efficiency</strong></td>
-                    <td>Ultra-low commission, maximum net payout</td>
-                    <td>Standard Chzzk official payout policies</td>
+                    <td><strong>Resolution / FPS</strong></td>
+                    <td><strong>1920×1080 (1080p) / 60 fps</strong></td>
+                    <td>Use <code>720p 60fps</code> or <code>1080p 30fps</code> on single-PC setups running demanding AAA titles.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Audio Sample Rate</strong></td>
+                    <td><strong>48 kHz / Stereo</strong></td>
+                    <td>Matching Windows and OBS at 48 kHz prevents audio crackle and drift.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <div class="inline-cta-banner">
-              <div class="cta-info">
-                <span class="cta-tag">RECOMMENDED TOOL</span>
-                <strong>Need an interactive penalty or giveaway spinner?</strong>
-                <p>Try ErrorLedger's free client-side Spin Wheel Roulette without installing software.</p>
+            <div class="callout-box warning">
+              <div class="callout-icon">⚠️</div>
+              <div class="callout-body">
+                <strong>[5-Minute Suspension Rule]:</strong>
+                <p>Chzzk caps broadcasts at <strong>1080p / 60fps / 8,000kbps</strong>. Transmitting above this ceiling can trigger an automatic <strong>5-minute temporary live broadcast restriction</strong>.</p>
               </div>
-              <a href="/en/games/roulette" class="cta-btn">🎡 Open Spin Wheel →</a>
             </div>
-          </article>
+          </div>
+
+          <div class="doc-card" id="ch1-prelive-check">
+            <h3 class="card-heading">3. 30-Second Pre-Live Checklist</h3>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="fi-icon">🏷️</div>
+                <div class="fi-title">Title, Category & Tags</div>
+                <div class="fi-desc">Always assign the exact game title or <code>Talk/Cam</code> category so viewers browsing directories can discover you.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🔞</div>
+                <div class="fi-title">Age Restriction (19+) Toggle</div>
+                <div class="fi-desc">Streaming mature/19+ rated games without enabling the 19+ restriction in Studio violates platform guidelines.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🔇</div>
+                <div class="fi-title">Mute Your Studio Preview</div>
+                <div class="fi-desc">Leaving your own Studio preview unmuted creates an infinite audio feedback loop on stream.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">⏺️</div>
+                <div class="fi-title">10-Second Local Test Recording</div>
+                <div class="fi-desc">Click [Start Recording] first to verify a crisp ~70/30 voice-to-game volume balance before clicking [Start Streaming].</div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <hr class="doc-divider" />
@@ -322,61 +427,160 @@ const schemaArticle = JSON.stringify({
         <section class="doc-section" id="chapter-2">
           <div class="section-badge-row">
             <span class="section-num-tag">CHAPTER 02</span>
-            <span class="section-topic-tag">OBS AUDIO & YOUTUBE DEFENSE</span>
+            <span class="section-topic-tag">SCENE CAPTURE, MIC AUDIO & OVERLAYS</span>
           </div>
-          <h2 class="section-title">OBS Multi-track Audio Recording (YouTube Copyright Defense)</h2>
-          
-          <article class="doc-card" id="ch2-chzzk-truth">
-            <h3 class="card-heading">1. The Truth About Chzzk Server & OBS Multi-track</h3>
+          <h2 class="section-title">Screen Capture Modes, Free 4-Stage Mic Filters & Browser Overlays</h2>
+          <p class="section-desc">
+            Choosing the right capture mode prevents accidental privacy leaks, and OBS's built-in DSP filters can make an entry-level USB mic sound clean and broadcast-ready at zero cost.
+          </p>
+
+          <div class="doc-card" id="ch2-capture-modes">
+            <h3 class="card-heading">1. OBS Screen Capture Modes & Cam / VTuber Starter Tips</h3>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Capture Source</th>
+                    <th>Performance & Behavior</th>
+                    <th>Privacy Safety & Best Use</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Game Capture</strong></td>
+                    <td>Hooks DirectX/OpenGL/Vulkan directly (highest FPS, supports alpha transparency)</td>
+                    <td><strong style="color: var(--doc-cyan);">Safest (Recommended #1)</strong> — Alt-tabbing never exposes desktop messengers or personal files.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Window Capture</strong></td>
+                    <td>Captures a single application window (great for browsers or anti-cheat games)</td>
+                    <td><strong>Safe (Recommended #2)</strong> — Ideal for showing one browser tab, drawing app, or game window.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Display Capture</strong></td>
+                    <td>Mirrors your entire physical monitor</td>
+                    <td><strong style="color: #f87171;">High Risk (Avoid when possible)</strong> — Exposes popups, bookmarks, emails, and login screens.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="sub-heading">💡 Webcam & Zero-Budget VTuber Quick Tips</h4>
+            <ul class="styled-list">
+              <li><strong>Fix Laggy Webcams:</strong> In OBS [Video Capture Device > Configure Video], uncheck <strong>Auto Exposure</strong> and <strong>Auto Focus</strong> so low-light compensation doesn't drop your webcam to 15fps.</li>
+              <li><strong>Zero-Cost VTuber Path:</strong> Start in 5 minutes as a PNGTuber with 2–4 sprites in <code>Veadotube Mini</code>. For Live2D (<code>VTube Studio</code>) or 3D VRM (<code>VSeeFace</code> / <code>Warudo</code>), capture via <strong>Game Capture with [Allow Transparency] checked</strong> for clean edges without green-screen spill.</li>
+            </ul>
+          </div>
+
+          <div class="doc-card" id="ch2-mic-filters">
+            <h3 class="card-heading">2. Free 4-Stage OBS Microphone Filter Chain (Exact Top-to-Bottom Order)</h3>
+            <p>Click the gear icon (⚙️) next to <strong>Mic/Aux > Filters</strong> and add these four filters in strict top-to-bottom order:</p>
+
+            <div class="timeline-container">
+              <div class="timeline-step">
+                <div class="tl-marker">1</div>
+                <div class="tl-content">
+                  <h4>Stage 1: Noise Suppression — Method: <code>RNNoise (Good quality, AI)</code></h4>
+                  <p>Strips PC fan hum, air conditioning, and mechanical keyboard chatter first. (Toggle off temporarily during singing streams if high notes get clipped.)</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-marker">2</div>
+                <div class="tl-content">
+                  <h4>Stage 2: Noise Gate — Close <code>-32 dB</code> / Open <code>-26 dB</code></h4>
+                  <p>Mutes residual room noise completely whenever you stop speaking.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-marker">3</div>
+                <div class="tl-content">
+                  <h4>Stage 3: Compressor — Ratio <code>4:1</code> / Threshold <code>-18 dB</code></h4>
+                  <p>Smooths volume swings between quiet commentary and loud reactions so viewers never have to ride their volume slider.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-marker">4</div>
+                <div class="tl-content">
+                  <h4>Stage 4: Limiter — Threshold <code>-2.0 dB</code></h4>
+                  <p>Hard ceiling preventing sudden horror-game screams from peaking above <code>0 dB</code> and distorting.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch2-browser-overlay">
+            <h3 class="card-heading">3. OBS Browser Sources & ErrorLedger Clean Streamer Mode</h3>
+            <ul class="styled-list">
+              <li><strong>Standard Canvas Size:</strong> Set full-screen alert overlays to <code>1920</code> × <code>1080</code> and keep <strong>[Shutdown source when not visible] unchecked</strong> on donation alerts so alerts aren't missed across scenes.</li>
+              <li><strong>ErrorLedger Clean URLs (<code>?stream=true</code>):</strong> Click <code>[🎥 Copy OBS URL]</code> or append <code>?stream=true</code> to any ErrorLedger game or tool to launch it with <strong>headers, footers, and ads 100% disabled</strong> for clean broadcast capture.</li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="doc-divider" />
+
+        <!-- CHAPTER 3 -->
+        <section class="doc-section" id="chapter-3">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 03</span>
+            <span class="section-topic-tag">OBS 4-TRACK AUDIO & YOUTUBE DEFENSE</span>
+          </div>
+          <h2 class="section-title">OBS 4-Track Audio Recording (YouTube Copyright Defense)</h2>
+          <p class="section-desc">
+            Separate your microphone, game audio, and music/Discord into independent tracks so copyrighted live BGM can be deleted in one click before uploading to YouTube.
+          </p>
+
+          <div class="doc-card" id="ch3-chzzk-truth">
+            <h3 class="card-heading">1. The Truth About Chzzk Server Audio & VODs</h3>
             <div class="callout-box info">
               <div class="callout-icon">💡</div>
               <div class="callout-body">
-                <strong>Chzzk does not support separate server-side VOD mute tracks:</strong>
-                <p>
-                  Unlike Twitch's legacy Track 6 VOD mute feature, Chzzk encodes live stream audio (Track 1) directly into its VOD replay.
-                </p>
-                <p>
-                  Additionally, Chzzk VOD replays are not stored indefinitely; retention periods depend on streamer tier and view counts (Rookie 30 days/conditional 7 days, Pro 60 days/conditional 14 days, unpublished 2 days). Please refer to <a href="#ch4-vod-retention" style="color: var(--doc-cyan); text-decoration: underline;">Official Chzzk VOD Retention Policy</a> for full details.
-                </p>
-                <p>
-                  Therefore, the primary reason streamers separate OBS audio tracks is <strong>local multi-track recording for YouTube video editing and permanent archiving</strong>.
-                </p>
+                <strong>Chzzk does not support server-side VOD mute tracks:</strong>
+                <p>Unlike Twitch's Track 6 VOD feature, Chzzk encodes live broadcast audio (Track 1) directly into its replay VOD. Because Chzzk VODs also expire based on tier (<a href="#ch4-vod-retention" style="color: var(--doc-cyan); text-decoration: underline;">see Chapter 08 VOD Retention Table</a>), recording <strong>local 4-track MKV/MP4 files</strong> is the gold standard for YouTube editing.</p>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="doc-card" id="ch2-three-benefits">
-            <h3 class="card-heading">2. Three Key Benefits of Local Multi-track Separation</h3>
+          <div class="doc-card" id="ch3-three-benefits">
+            <h3 class="card-heading">2. Three Benefits of Local Multi-Track Separation</h3>
             <div class="feature-grid">
               <div class="feature-item">
                 <div class="fi-icon">🛡️</div>
-                <div class="fi-title">YouTube Copyright Defense</div>
-                <div class="fi-desc">Even if you played copyrighted pop songs live, you simply mute Track 4 (Music) in your video editor and keep the game sound and voice intact!</div>
+                <div class="fi-title">Zero YouTube Copyright Strikes</div>
+                <div class="fi-desc">Delete Track 4 (Music) on your editing timeline and swap in royalty-free BGM while keeping your voice and game audio crystal clear.</div>
               </div>
               <div class="feature-item">
                 <div class="fi-icon">🎚️</div>
-                <div class="fi-title">Post-Broadcast Volume Balancing</div>
-                <div class="fi-desc">If in-game gunshots overpowered your microphone, adjust the game audio track down and boost your voice track independently in Premiere or DaVinci.</div>
+                <div class="fi-title">Post-Stream Volume Fixing</div>
+                <div class="fi-desc">Independently lower loud gunfire or boost quiet voice lines after the broadcast ends.</div>
               </div>
               <div class="feature-item">
                 <div class="fi-icon">🤐</div>
-                <div class="fi-title">Discord Slip-of-the-Tongue Censorship</div>
-                <div class="fi-desc">Censor an unwanted Discord remark by cutting only the Discord track while keeping game audio and your reaction seamless.</div>
+                <div class="fi-title">Clean Discord Cuts</div>
+                <div class="fi-desc">Mute an accidental Discord remark without cutting out your own voice or in-game audio.</div>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="doc-card" id="ch2-step-by-step">
-            <h3 class="card-heading">3. Windows Native Audio Capture Setup (Zero Virtual Cables)</h3>
-            <p>Modern OBS versions include native <strong>Application Audio Capture</strong>:</p>
+          <div class="doc-card" id="ch3-step-by-step">
+            <h3 class="card-heading">3. Windows 10/11 Native Setup (No Virtual Cables Needed)</h3>
             <ol class="step-list">
-              <li>Disable Global Desktop Audio in OBS Settings > Audio.</li>
-              <li>Add individual Application Audio Capture sources: <code>Audio_Game</code>, <code>Audio_Discord</code>, and <code>Audio_Music</code>.</li>
-              <li>In OBS Settings > Output > Recording (Advanced mode), check <strong>Audio Tracks 1, 2, 3, and 4</strong>.</li>
+              <li>
+                <div class="step-title">Disable Global Desktop Audio</div>
+                <p class="step-desc">In OBS Settings > [Audio], set Global <strong>Desktop Audio</strong> to <strong>[Disabled]</strong>.</p>
+              </li>
+              <li>
+                <div class="step-title">Add Application Audio Capture Sources</div>
+                <p class="step-desc">Add three <strong>[Application Audio Capture]</strong> sources: <code>Audio_Game</code>, <code>Audio_Discord</code>, and <code>Audio_Music</code>.</p>
+              </li>
+              <li>
+                <div class="step-title">Enable Recording Tracks 1, 2, 3, and 4</div>
+                <p class="step-desc">In OBS Settings > [Output (Advanced) > Recording], choose <strong>MKV</strong> or <strong>MP4</strong> and check <strong>Audio Tracks 1, 2, 3, and 4</strong>.</p>
+              </li>
             </ol>
-          </article>
+          </div>
 
-          <article class="doc-card" id="ch2-track-matrix">
+          <div class="doc-card" id="ch3-track-matrix">
             <h3 class="card-heading">4. OBS Advanced Audio Properties Matrix</h3>
             <div class="table-responsive">
               <table class="doc-table matrix-table">
@@ -398,14 +602,14 @@ const schemaArticle = JSON.stringify({
                     <td class="check-no">❌ No</td>
                   </tr>
                   <tr>
-                    <td><strong>Audio_Game (In-Game)</strong></td>
+                    <td><strong>Audio_Game</strong></td>
                     <td class="check-yes">✅ Yes</td>
                     <td class="check-no">❌ No</td>
                     <td class="check-yes">✅ Yes</td>
                     <td class="check-no">❌ No</td>
                   </tr>
                   <tr>
-                    <td><strong>Audio_Discord (Voice Chat)</strong></td>
+                    <td><strong>Audio_Discord</strong></td>
                     <td class="check-yes">✅ Yes</td>
                     <td class="check-no">❌ No</td>
                     <td class="check-no">❌ No</td>
@@ -425,65 +629,12 @@ const schemaArticle = JSON.stringify({
             <div class="inline-cta-banner">
               <div class="cta-info">
                 <span class="cta-tag">RECOMMENDED TOOL</span>
-                <strong>Trigger instant sound effects without loading lag?</strong>
-                <p>Use ErrorLedger's Keypad Soundboard powered by the Web Audio API with zero latency.</p>
+                <strong>Need zero-latency reaction sound effects mapped to your numpad?</strong>
+                <p>Launch ErrorLedger's browser Keypad Soundboard powered by Web Audio synthesis.</p>
               </div>
               <a href="/en/games/soundboard" class="cta-btn">🔊 Open Keypad Soundboard →</a>
             </div>
-          </article>
-        </section>
-
-        <hr class="doc-divider" />
-
-        <!-- CHAPTER 3 -->
-        <section class="doc-section" id="chapter-3">
-          <div class="section-badge-row">
-            <span class="section-num-tag">CHAPTER 03</span>
-            <span class="section-topic-tag">STUDIO MASTER & WIDGETS</span>
           </div>
-          <h2 class="section-title">Chzzk Studio Mastery: Remote Controller, Anonymous Donors & Weflab</h2>
-          
-          <article class="doc-card" id="ch3-remote-control">
-            <h3 class="card-heading">1. Real-time Studio Remote Controller Mastery</h3>
-            <ul class="styled-list">
-              <li><strong>Remote Location:</strong> Chzzk Studio > Dashboard > Newsfeed tab > [Remote] button (opens in popup).</li>
-              <li><strong>Replay Missed Video Donations:</strong> Click [Replay on Stream] to replay any video donation you missed during intense gameplay.</li>
-              <li><strong>Pre-screening Dangerous Videos:</strong> Disable autoplay in Studio settings and approve video donations manually in the Remote to effectively prevent offensive or malicious videos from airing.</li>
-              <li><strong>Live Mission Judgment:</strong> Approve or reject viewer missions and register success/failure with a single click.</li>
-            </ul>
-          </article>
-
-          <article class="doc-card" id="ch3-anonymous-donor">
-            <h3 class="card-heading">2. Identifying Anonymous Donor Real Nicknames</h3>
-            <div class="callout-box info">
-              <div class="callout-icon">🔍</div>
-              <div class="callout-body">
-                <strong>Official Naver System Policy:</strong>
-                <p>
-                  Even if a viewer selects "Donate Anonymously", their actual Naver nickname and profile photo are <strong>100% visible inside the streamer's Studio Donation History and Remote Controller</strong>.
-                </p>
-              </div>
-            </div>
-            <p><strong>Streamer Etiquette Tip:</strong> Don't expose their real identity on stream. Acknowledge with: <em>"Thank you Anonymous donor! I can see who you are on my screen, but I'll keep your secret!"</em></p>
-          </article>
-
-          <article class="doc-card" id="ch3-weflab-roulette">
-            <h3 class="card-heading">3. Weflab Cheese Roulette Setup</h3>
-            <ol class="step-list">
-              <li>Log in to Weflab with your Chzzk account and enable Roulette in Donation Alerts.</li>
-              <li>Configure amounts (e.g. 1,000 Cheese) and prize/penalty probabilities.</li>
-              <li><strong>Critical Step:</strong> Copy the <strong>[Donation Alert URL]</strong> (NOT the separate roulette page URL) and paste it into an OBS Browser Source (1920x1080).</li>
-            </ol>
-
-            <div class="inline-cta-banner">
-              <div class="cta-info">
-                <span class="cta-tag">RECOMMENDED TOOL</span>
-                <strong>Protect your chat from cross-channel trolls?</strong>
-                <p>Activate Bzzk Radar to detect known disruptive accounts in real time.</p>
-              </div>
-              <a href="/en/bzzk" class="cta-btn">🛡️ Open Bzzk Radar →</a>
-            </div>
-          </article>
         </section>
 
         <hr class="doc-divider" />
@@ -492,103 +643,493 @@ const schemaArticle = JSON.stringify({
         <section class="doc-section" id="chapter-4">
           <div class="section-badge-row">
             <span class="section-num-tag">CHAPTER 04</span>
-            <span class="section-topic-tag">OSMU WORKFLOW & SURVIVAL</span>
+            <span class="section-topic-tag">CHZZK STUDIO, PREDICTIONS, POLLS & ROULETTE</span>
           </div>
-          <h2 class="section-title">One Source Multi-Use (OSMU) Video Pipeline & Survival Tactics</h2>
-          
-          <article class="doc-card" id="ch4-editor-comparison">
-            <h3 class="card-heading">1. Video Editor Comparison for Streamers</h3>
+          <h2 class="section-title">Chzzk Studio Mastery: Remote, Native Predictions, Polls & Roulette</h2>
+          <p class="section-desc">
+            Understand what Chzzk Studio provides natively (Remote Controller, Tongnamu Power Predictions, and 4 official donation types) versus how streamers run chat polls and Cheese roulettes cleanly.
+          </p>
+
+          <div class="doc-card" id="ch4-remote-control">
+            <h3 class="card-heading">1. Studio Remote Controller & Latest 2026 Studio Features</h3>
+            <ul class="styled-list">
+              <li><strong>Popup Remote:</strong> Open <code>Chzzk Studio > Broadcast Management > Go Live > [Remote]</code> to pop out a compact feed for your second monitor or tablet.</li>
+              <li><strong>Manual Video Donation Approval:</strong> Turn off video donation autoplay and use <strong>Manual Approval</strong> in the Remote to inspect titles and thumbnails before airing, and click <strong>[Replay on Stream]</strong> if you missed a clip mid-game.</li>
+              <li><strong>2026 Studio Quality-of-Life Features:</strong> Enable <strong>First-Time Chatter Highlight</strong> to welcome newcomers, use <strong>Ticker Message Preview</strong> before updating pinned banners, and review post-stream analytics in the <strong>Recent Broadcast Report</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="doc-card" id="ch4-anonymous-donor">
+            <h3 class="card-heading">2. Anonymous Donor Real Nickname Visibility</h3>
+            <div class="callout-box info">
+              <div class="callout-icon">🔍</div>
+              <div class="callout-body">
+                <strong>Official Naver System Policy:</strong>
+                <p>Even when a viewer checks <em>[Donate Anonymously]</em>, their real Naver nickname and avatar remain <strong>100% visible to the streamer inside [Studio > Donation History] and the [Remote Controller]</strong>.</p>
+              </div>
+            </div>
+            <div class="snippet-box">
+              <div class="snippet-header"><span>💡 Recommended Stream Etiquette</span></div>
+              <p class="snippet-content">"Thank you so much for the Cheese, Anonymous donor! I can see your name on my Studio monitor, so your secret is safe with me!"</p>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch4-prediction-vote">
+            <h3 class="card-heading">3. Native 'Tongnamu Predictions' vs. Real-Time Chat Polls</h3>
+
+            <h4 class="sub-heading">✅ Method A: Official Native "Tongnamu Power Prediction" (Built into Studio)</h4>
+            <p>Viewers wager their channel Tongnamu Power points on match outcomes or boss fights directly from the banner above chat:</p>
+            <ol class="step-list">
+              <li>
+                <div class="step-title">Prerequisite: Enable Tongnamu Power</div>
+                <p class="step-desc">Ensure Tongnamu Power is toggled <strong>ON</strong> under <code>Studio > Channel/Permission Management > Tongnamu Power Management</code>.</p>
+              </li>
+              <li>
+                <div class="step-title">Launch from Quick Settings (Up to 10 Choices)</div>
+                <p class="step-desc">Go to <code>Studio > Broadcast Management > Go Live > Quick Settings > [Prediction (승부예측)]</code> (allow browser popups), enter the prompt, up to <strong>10 outcome options</strong>, and the submission timer, then click <strong>[Start]</strong>. Viewers can wager <code>10 to 10,000,000 Power</code>.</p>
+              </li>
+              <li>
+                <div class="step-title">Settlement Rules & Cooldown</div>
+                <p class="step-desc">Only <strong>1 prediction</strong> can run at a time, options cannot be edited once started, the winning outcome must be selected <strong>within 24 hours</strong> of closing (otherwise all points auto-refund), and a <strong>5-minute cooldown</strong> applies before starting the next prediction.</p>
+              </li>
+            </ol>
+
+            <h4 class="sub-heading">🗳️ Method B: Non-Wager Chat Polls & Viewer Giveaways</h4>
+            <p>Because Chzzk Studio does not currently embed a generic non-wager survey widget, streamers run quick number polls (<code>!투표 1</code>) and active-chatter raffles via Chzzk-integrated web overlays such as <strong>CHZZK VOTE, CheezBooth (치표소), or EinBot (아인봇)</strong> in an OBS Browser Source.</p>
+          </div>
+
+          <div class="doc-card" id="ch4-roulette-guide">
+            <h3 class="card-heading">4. Running 'Roulette' on Chzzk (Official Scope vs. Weflab, Bots & Free Wheels)</h3>
+            <div class="callout-box info">
+              <div class="callout-icon">📌</div>
+              <div class="callout-body">
+                <strong>[Verified Fact-Check] Native Studio Donation Types:</strong>
+                <p>Chzzk Studio natively provides four official donation modes: <strong>Chat, Video, Mission, and Party Donations</strong>. There is no built-in native roulette inside Chzzk Studio itself; instead, streamers use the three compliant approaches below.</p>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Roulette Method</th>
+                    <th>Eligible Tiers</th>
+                    <th>How It Works Safely</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>① Official Cheese-Linked Overlays<br/>(Weflab · EinBot · DduBot)</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">All Tiers<br/>(Standard for Pro · Challenger · Partner)</strong></td>
+                    <td>Viewers pay 100% via <strong>official Naver Cheese</strong>; the overlay simply listens for the Cheese alert and spins the wheel. Fully compliant with Pro/Partner rules because no external payment gateway is used.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>② External Payment Roulette<br/>(Toonation, etc.)</strong></td>
+                    <td><strong>Rookie Tier Only</strong><br/><span class="sub-th">(Forbidden on Pro+)</span></td>
+                    <td>Configured under Toonation <code>[Integrated Alert > Roulette Alert]</code> (up to 20 items totaling 100%). Must be removed immediately upon upgrading to Pro.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>③ Free Instant Browser Spinners<br/>(ErrorLedger Wheel & Marble Race)</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">All Tiers (100% Free)</strong></td>
+                    <td>Zero-install wheels and physics marble tracks for non-monetary penalties, game picks, and viewer raffles (supports <code>?stream=true</code> OBS mode).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="sub-heading">⚙️ Weflab Cheese Roulette — Avoid the #1 URL Mistake</h4>
+            <p>After enabling <strong>[Use Roulette Donation]</strong> under Weflab <code>[Donation Management > Donation Alerts]</code>, always copy the top <strong>[Donation Alert URL]</strong> (NOT the standalone roulette preview URL) into your 1920×1080 OBS Browser Source. Also avoid offering cash or high-value gift cards on paid probability wheels to comply with Chzzk's anti-gambling content guidelines.</p>
+
+            <div class="inline-cta-banner">
+              <div class="cta-info">
+                <span class="cta-tag">RECOMMENDED TOOL</span>
+                <strong>Need an instant penalty wheel or physics marble race right now?</strong>
+                <p>Run ErrorLedger's free Marble Race Roulette with zero login or software installation.</p>
+              </div>
+              <a href="/en/games/marble-roulette" class="cta-btn">🔮 Open Marble Roulette →</a>
+            </div>
+          </div>
+        </section>
+
+        <hr class="doc-divider" />
+
+        <!-- CHAPTER 5 -->
+        <section class="doc-section" id="chapter-5">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 05</span>
+            <span class="section-topic-tag">MODERATION ROLES, CLEANBOT & PRIVACY</span>
+          </div>
+          <h2 class="section-title">Chat Moderation, Role Permissions & Anti-Doxxing Defense</h2>
+          <p class="section-desc">
+            Granting the wrong staff role in Chzzk Studio can expose your Stream Key and VOD library. Know the exact difference between Channel Managers and Chat Moderators.
+          </p>
+
+          <div class="doc-card" id="ch5-mod-roles">
+            <h3 class="card-heading">1. Channel Manager vs. Chat Moderator Permissions</h3>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Channel Manager (채널 관리자)</th>
+                    <th>Chat Moderator (채팅 운영자)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Studio Access</strong></td>
+                    <td>Almost <strong>all Studio menus</strong> (except Payouts, Owner Info & Account Deletion)</td>
+                    <td><strong>Restricted strictly to the [Restrictions] menu</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Capabilities</strong></td>
+                    <td>&bull; <strong>View & reset Live Stream Key</strong><br/>&bull; Upload, edit, and delete VODs<br/>&bull; <strong>Add/remove other managers</strong><br/>&bull; Full live chat moderation</td>
+                    <td>&bull; Blind/hide abusive chat messages<br/>&bull; Issue temporary timeouts & channel bans<br/>&bull; Review unban requests</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Who Should Get It</strong></td>
+                    <td><strong style="color: #f87171;">Your own alt account or trusted agency staff ONLY</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">Standard community chat moderators (Recommended)</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch5-cleanbot-chat">
+            <h3 class="card-heading">2. AI Cleanbot, Blocked Words & Auto-Escalating Timeouts</h3>
+            <ul class="styled-list">
+              <li><strong>AI Cleanbot:</strong> Enable Cleanbot under <code>Studio > Channel Management > Chat Settings</code> to automatically blind profanity (handling 90%+ of routine Chzzk moderation).</li>
+              <li><strong>Auto-Escalating Timeouts:</strong> Repeated temporary restrictions on the same user automatically scale in duration (from 30 seconds up to 1 hour on repeated 4th–5th+ offenses).</li>
+              <li><strong>Raid Emergency Mode:</strong> Switch chat instantly to <strong>Follower-Only</strong> or <strong>Real-Name Verified Only</strong> from Studio Quick Settings during coordinated troll spikes.</li>
+            </ul>
+          </div>
+
+          <div class="doc-card" id="ch5-privacy-defense">
+            <h3 class="card-heading">3. Four Essential Anti-Doxxing Habits</h3>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="fi-icon">🔕</div>
+                <div class="fi-title">1. Windows Do Not Disturb</div>
+                <div class="fi-desc">Turn on Windows Focus/Do Not Disturb before every stream to block messenger and email popups.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🌐</div>
+                <div class="fi-title">2. Dedicated Stream Browser Profile</div>
+                <div class="fi-desc">Use a clean Chrome/Edge profile with bookmarks hidden (<code>Ctrl+Shift+B</code>) and zero personal autofill history.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">⏸️</div>
+                <div class="fi-title">3. Privacy / BRB Scene Hotkey</div>
+                <div class="fi-desc">Always switch to a Privacy scene before entering passwords, 2FA codes, or delivery addresses.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🎮</div>
+                <div class="fi-title">4. Discord & Steam Streamer Mode</div>
+                <div class="fi-desc">Keep Discord Streamer Mode enabled so account tags and invite links hide automatically when OBS runs.</div>
+              </div>
+            </div>
+
+            <div class="inline-cta-banner">
+              <div class="cta-info">
+                <span class="cta-tag">LIVE SECURITY RADAR</span>
+                <strong>Want to track cross-channel troll activity and 48h Chzzk chat weather?</strong>
+                <p>Check Bzzk Moderation Radar for real-time anonymized multi-channel ban intelligence.</p>
+              </div>
+              <a href="/en/bzzk" class="cta-btn">🛡️ Open Bzzk Radar →</a>
+            </div>
+          </div>
+        </section>
+
+        <hr class="doc-divider" />
+
+        <!-- CHAPTER 6 -->
+        <section class="doc-section" id="chapter-6">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 06</span>
+            <span class="section-topic-tag">COMMUNITY STRATEGY: DISCORD VS NAVER CAFE</span>
+          </div>
+          <h2 class="section-title">Fandom Community Strategy: Discord vs. Naver Creator Cafe</h2>
+          <p class="section-desc">
+            Many Korean streamers launch a quick <strong>Discord</strong> server on day one, then migrate their main hub to <strong>Naver Cafe</strong> as they grow. Understanding why—especially the risk of viewer cliques (<em>친목질</em>)—saves huge community headaches.
+          </p>
+
+          <div class="doc-card" id="ch6-discord-pros">
+            <h3 class="card-heading">1. Why Streamers Use Discord: Instant Pings & Viewer-Party Voice Chat</h3>
+            <ul class="styled-list">
+              <li><strong>Instant Setup & Live Pings:</strong> Takes 5 minutes to spin up and connect a live-notification bot for instant mobile push alerts.</li>
+              <li><strong>Unbeatable for Viewer-Participation (시참) Voice Chat:</strong> When playing party games with viewers (LoL customs, Valorant, PUBG, Lethal Company), dragging viewers from a waiting voice channel into your live party voice channel is effortless.</li>
+            </ul>
+          </div>
+
+          <div class="doc-card" id="ch6-discord-clique">
+            <h3 class="card-heading">2. The #1 Discord Pitfall: Viewer Cliques ('친목질') & How to Prevent It</h3>
+            <div class="callout-box warning">
+              <div class="callout-icon">🚧</div>
+              <div class="callout-body">
+                <strong>Why '친목질' (Cliquish Insider Culture) Happens on Discord:</strong>
+                <p>Because Discord is a 24/7 real-time group chat, regular viewers often hang out and chat among themselves while the streamer is offline. Over time, private jokes, hierarchies, and DM drama form—making <strong>newcomers feel alienated in stream chat</strong> and hurting channel growth.</p>
+              </div>
+            </div>
+            <ul class="styled-list">
+              <li><strong>The Fix — Lock General Chat Rooms:</strong> Keep Discord lean with read-only <code>#announcements</code> / <code>#live-alerts</code> plus <strong><code>🔊 Party Voice Channels</code> opened only during viewer games</strong>, and prohibit viewer-to-viewer DMs or calling out other viewers in chat.</li>
+            </ul>
+          </div>
+
+          <div class="doc-card" id="ch6-naver-cafe">
+            <h3 class="card-heading">3. Why Growing Chzzk Streamers Move to Naver Cafe (Official Integration)</h3>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="fi-icon">🗂️</div>
+                <div class="fi-title">Clean Content Archiving</div>
+                <div class="fi-desc">Schedules, fanart, clip recommendations, and game suggestions stay organized by board instead of scrolling away in chat—perfect for on-stream community review segments.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🔗</div>
+                <div class="fi-title">Direct Official Chzzk Sync</div>
+                <div class="fi-desc">Set your Cafe topic to <code>[Fan Cafe > Streamer/YouTuber]</code> under Cafe Info to link your Chzzk channel—displaying live status, VODs, clips, streamer <strong>PICK</strong> badges, and viewer subscription verification!</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🧹</div>
+                <div class="fi-title">Naturally Prevents Cliques</div>
+                <div class="fi-desc">Board posts flow from <em>Viewer ➔ Streamer</em> rather than 24/7 group chatter, keeping your community welcoming to new fans.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch6-community-matrix">
+            <h3 class="card-heading">4. Discord vs. Naver Cafe — The Hybrid Formula</h3>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Naver Fan Cafe (Creator Cafe)</th>
+                    <th>Discord Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Core Strength</strong></td>
+                    <td>Structured boards (notices, fanart, clips) & native Chzzk sync</td>
+                    <td>Instant push pings & real-time party voice chat</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Clique (친목질) Risk</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">Low</strong> (post-based architecture)</td>
+                    <td><strong style="color: #f87171;">Very High</strong> if open general chat channels are left unmoderated</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Recommended Role</strong></td>
+                    <td><strong>Primary Fandom Hub</strong> (Schedules, Fanart, Notices)</td>
+                    <td><strong>Utility Companion</strong> (Live Pings + Viewer Party Voice Only)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="inline-cta-banner">
+              <div class="cta-info">
+                <span class="cta-tag">COMMUNITY ESSENTIAL</span>
+                <strong>Need a crisp weekly schedule card for your Naver Cafe and Discord announcements?</strong>
+                <p>Export high-res PNG timetables and Discord markdown in 10 seconds with Schedule Studio.</p>
+              </div>
+              <a href="/en/schedule" class="cta-btn">📅 Open Schedule Studio →</a>
+            </div>
+          </div>
+        </section>
+
+        <hr class="doc-divider" />
+
+        <!-- CHAPTER 7 -->
+        <section class="doc-section" id="chapter-7">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 07</span>
+            <span class="section-topic-tag">MONETIZATION & 4-TIER SYSTEM (2026)</span>
+          </div>
+          <h2 class="section-title">Monetization & Official 4-Tier System (Rookie · Pro · Challenger · Partner)</h2>
+          <p class="section-desc">
+            Updated for Chzzk's November 2026 4-tier structure—including the newly introduced <strong>Challenger</strong> tier—alongside official simulcasting and third-party banner rules.
+          </p>
+
+          <div class="doc-card" id="ch7-toonation-cheese">
+            <h3 class="card-heading">1. Rookie Toonation vs. Official Naver Cheese</h3>
+            <p>
+              <strong>Rookie</strong> streamers may freely dual-stream to YouTube/SOOP and use third-party widgets like Toonation for low-fee early payouts. Once you hit 150 followers and upgrade to <strong>Pro</strong>, frictionless <strong>Naver Pay (NPay)</strong> checkout, monthly subscriptions, custom channel emotes, ad revenue sharing, and free viewer-earned <strong>Cheese Farm</strong> donations (6-month validity) unlock.
+            </p>
+          </div>
+
+          <div class="doc-card" id="ch7-four-tiers">
+            <h3 class="card-heading">2. Official 4-Tier Requirements & Benefits Matrix (Nov 2026)</h3>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Rookie</th>
+                    <th>Pro</th>
+                    <th>Challenger <span class="sub-th">(New)</span></th>
+                    <th>Partner</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Qualification</strong></td>
+                    <td>Default upon signup</td>
+                    <td>&bull; <strong>150+</strong> followers<br/>&bull; <strong>500+</strong> viewers (1yr)<br/>&bull; <strong>20h+</strong> live (1yr)<br/><span class="sub-th">(Naver 2FA required; instant upgrade)</span></td>
+                    <td>&bull; Quarterly review for <strong>Pro</strong> streamers<br/>&bull; 3-mo avg <strong>150+ CCV</strong><br/>&bull; <strong>60h+/mo</strong> live (180h/3mo)<br/><span class="sub-th">(Quantitative + qualitative review)</span></td>
+                    <td>Custom invitation & executive partnership review</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Donation Share</strong></td>
+                    <td><strong>60%</strong></td>
+                    <td><strong>70%</strong></td>
+                    <td><strong>70%</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">80%</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Subs, Emotes & Ad Share</strong></td>
+                    <td>No</td>
+                    <td><strong>Yes</strong></td>
+                    <td><strong>Yes + Streamer Shop</strong></td>
+                    <td><strong>Full Partner Suite</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Key Perks</strong></td>
+                    <td>Simulcasting & external widgets allowed</td>
+                    <td>Pro badge & Fast VOD replay</td>
+                    <td>&bull; <strong style="color: var(--doc-cyan);">Content grants up to 10M KRW/event (30M KRW/yr)</strong><br/>&bull; Challenger badge & custom channel name support<br/>&bull; Priority event invites</td>
+                    <td>Dedicated management & top-tier production support</td>
+                  </tr>
+                  <tr>
+                    <td><strong>VOD Retention</strong></td>
+                    <td>30d (7d if &lt;100 views)</td>
+                    <td>60d (14d if &lt;100 views)</td>
+                    <td><strong>365 days (1yr · 7 downloads)</strong></td>
+                    <td><strong>Permanent</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch7-pro-rules">
+            <h3 class="card-heading">3. Mandatory Pro · Challenger · Partner Compliance Rules</h3>
+            <div class="callout-box danger">
+              <div class="callout-icon">🚨</div>
+              <div class="callout-body">
+                <strong>[Strict Policy Enforcement for Pro+ Streamers]:</strong>
+                <p>
+                  <strong>1) No Simulcasting:</strong> Pro, Challenger, and Partner streamers are prohibited from simultaneous multi-streaming to other platforms (revert to Rookie under Studio > My Info if you wish to dual-stream).<br/>
+                  <strong>2) No Third-Party Donation Gateways/Banners:</strong> All Toonation/Twip payment widgets and profile banner links must be removed upon upgrading to Pro (official Cheese-triggered overlays like Weflab remain permitted).
+                </p>
+              </div>
+            </div>
+            <ul class="styled-list">
+              <li><strong>Watch Party+ & Music Safety:</strong> Never restream unlicensed movies, anime, or broadcasts—only co-stream official licensed sports/shows inside Studio's <strong>[Watch Party+ (같이보기+)]</strong> program, and stick to royalty-free music (<code>YouTube Audio Library</code>, <code>NCS</code>) for YouTube-safe VODs.</li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="doc-divider" />
+
+        <!-- CHAPTER 8 -->
+        <section class="doc-section" id="chapter-8">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 08</span>
+            <span class="section-topic-tag">OSMU EDITING, VOD RETENTION & TONGNAMU POWER</span>
+          </div>
+          <h2 class="section-title">OSMU Editing Pipeline, 4-Tier VOD Retention & Tongnamu Power</h2>
+
+          <div class="doc-card" id="ch8-editor-comparison">
+            <h3 class="card-heading">1. Top 3 Video Editors for Streamers</h3>
             <div class="table-responsive">
               <table class="doc-table">
                 <thead>
                   <tr>
                     <th>Software</th>
                     <th>Cost</th>
-                    <th>Strengths</th>
-                    <th>Recommended For</th>
+                    <th>Key Strengths</th>
+                    <th>Best For</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>CapCut PC</strong></td>
-                    <td>Free</td>
-                    <td>AI auto captions, rich shorts templates, fast rendering</td>
-                    <td><strong>Shorts/Reels creators & beginners</strong></td>
+                    <td>Free (Pro optional)</td>
+                    <td>Fast AI auto-captions, vertical templates, lightweight export</td>
+                    <td><strong>Solo Shorts/Reels creators & beginners</strong></td>
                   </tr>
                   <tr>
                     <td><strong>DaVinci Resolve</strong></td>
-                    <td>100% Free (No watermark)</td>
-                    <td>Hollywood color grading, Fairlight audio, robust cut editor</td>
-                    <td><strong>Long-form YouTube creators</strong></td>
+                    <td>100% Free</td>
+                    <td>Fairlight multi-track audio editing, zero watermark or subscription</td>
+                    <td><strong>Self-edited YouTube long-form channels</strong></td>
                   </tr>
                   <tr>
                     <td><strong>Adobe Premiere Pro</strong></td>
                     <td>Monthly subscription</td>
-                    <td>Photoshop/After Effects integration, specialized editing workflow prioritizing Adobe ecosystem compatibility</td>
-                    <td><strong>Creators prioritizing Adobe integration & advanced editing workflows</strong></td>
+                    <td>Photoshop/After Effects integration & industry editor compatibility</td>
+                    <td><strong>Working with freelance stream editors</strong></td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </article>
+          </div>
 
-          <article class="doc-card" id="ch4-five-step-pipeline">
-            <h3 class="card-heading">2. Recommended OSMU Workflow Example (Live Stream ➔ Long-form & Shorts)</h3>
-            <p style="margin-bottom: 1.25rem;">
-              Reviewing an entire multi-hour VOD from scratch is exhausting. Depending on your stream's content, you might produce 0, 2, or 10 shorts. Treat the following 5 steps as an <strong>efficient baseline workflow recommendation</strong>:
-            </p>
+          <div class="doc-card" id="ch8-five-step-pipeline">
+            <h3 class="card-heading">2. 5-Step OSMU Pipeline (1 Live Stream ➔ Long-Form & 3 Shorts Platforms)</h3>
             <div class="timeline-container">
               <div class="timeline-step">
                 <div class="tl-marker">1</div>
                 <div class="tl-content">
-                  <h4>STEP 1: Log Timestamps During Broadcast</h4>
-                  <p>Clip funny moments in Chzzk Studio or jot down notes (e.g. <code>1:24:10 Boss comeback</code>).</p>
+                  <h4>STEP 1: Mark Timestamps Live</h4>
+                  <p>Create Studio clips or jot down timestamps (<code>1:42:15 Boss clutch</code>) right after big moments to cut editing time by 70%.</p>
                 </div>
               </div>
               <div class="timeline-step">
                 <div class="tl-marker">2</div>
                 <div class="tl-content">
-                  <h4>STEP 2: Cut Main YouTube Long-form (Recommended length: 8~12 minutes)</h4>
-                  <p>Edit highlights, remove audio dead air, and craft a 5-second hook intro. (8~12 min is an effective guideline for audience retention.)</p>
+                  <h4>STEP 2: Cut an 8–12 Minute Long-Form Highlight & Organize Playlists</h4>
+                  <p>Place a 5-second hook at the start, trim dead air, and group uploaded videos in <code>Studio > Content Management > Video Playlists</code> (up to 100 playlists).</p>
                 </div>
               </div>
               <div class="timeline-step">
                 <div class="tl-marker">3</div>
                 <div class="tl-content">
-                  <h4>STEP 3: Extract Killer Clips (Flexible volume)</h4>
-                  <p>Isolate peak entertainment moments or punchlines for vertical format (1~2 clips or more depending on content).</p>
+                  <h4>STEP 3: Isolate 30–55s Punchlines</h4>
+                  <p>Pull peak reactions into a 1080×1920 (9:16) vertical timeline.</p>
                 </div>
               </div>
               <div class="timeline-step">
                 <div class="tl-marker">4</div>
                 <div class="tl-content">
-                  <h4>STEP 4: Reframe into 9:16 Vertical Video</h4>
-                  <p>Stack your webcam on top and high-action gameplay with bold captions on the bottom.</p>
+                  <h4>STEP 4: Split-Stack Webcam + Bold Captions</h4>
+                  <p>Place your webcam/VTuber expression in the top 35% and zoomed gameplay with high-contrast captions in the bottom 65%.</p>
                 </div>
               </div>
               <div class="timeline-step">
                 <div class="tl-marker">5</div>
                 <div class="tl-content">
-                  <h4>STEP 5: Cross-post to YouTube Shorts, Reels, and TikTok</h4>
-                  <p>Maximize organic algorithm impressions to funnel viewers directly to your live stream.</p>
+                  <h4>STEP 5: Cross-Post to YouTube Shorts, Reels & TikTok</h4>
+                  <p>Publish the same MP4 across all three vertical feeds with your Chzzk channel pinned in the comments.</p>
                 </div>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="doc-card" id="ch4-vod-retention">
-            <h3 class="card-heading">3. Official Chzzk VOD Retention Policy (Effective Nov 5, 2025)</h3>
+          <!-- Keep id="ch4-vod-retention" for anchor compatibility -->
+          <div class="doc-card" id="ch4-vod-retention">
+            <h3 class="card-heading">3. Official Chzzk 4-Tier VOD Retention Policy</h3>
             <div class="callout-box danger">
               <div class="callout-icon">🚨</div>
               <div class="callout-body">
-                <strong>[Crucial Notice] Official VOD Expiration Policy:</strong>
-                <p>
-                  Chzzk VOD replays are not stored indefinitely. Retention periods strictly depend on streamer tier, publication status, and cumulative viewer count:
-                </p>
+                <strong>[Permanent Deletion Warning]:</strong>
+                <p>Expired Chzzk VODs are permanently purged from Naver servers and cannot be recovered. Archive important streams promptly.</p>
               </div>
             </div>
 
-            <div class="table-responsive" style="margin-top: 1rem;">
+            <div class="table-responsive">
               <table class="doc-table">
                 <thead>
                   <tr>
@@ -600,21 +1141,19 @@ const schemaArticle = JSON.stringify({
                 <tbody>
                   <tr>
                     <td><strong>Rookie</strong></td>
-                    <td>
-                      <strong>30 days</strong><br/>
-                      <span style="font-size: 0.85rem; color: var(--text-muted);">(If cumulative viewers &lt; 100: <strong>7 days</strong>)</span>
-                    </td>
-                    <td rowspan="3" style="vertical-align: middle; text-align: center; color: var(--doc-yellow);">
-                      <strong>2 days</strong><br/>
-                      <span style="font-size: 0.85rem; color: var(--text-muted);">(Permanently deleted if unpublished after 48 hrs)</span>
+                    <td><strong>30 days</strong> <span class="sub-th">(If unique viewers &lt; 100: <strong>7 days</strong>)</span></td>
+                    <td rowspan="4" style="vertical-align: middle; text-align: center; color: var(--doc-yellow);">
+                      <strong>2 days (48 hours)</strong><br/>
+                      <span class="sub-th">Permanently deleted if not published within 48h</span>
                     </td>
                   </tr>
                   <tr>
                     <td><strong>Pro</strong></td>
-                    <td>
-                      <strong>60 days</strong><br/>
-                      <span style="font-size: 0.85rem; color: var(--text-muted);">(If cumulative viewers &lt; 100: <strong>14 days</strong>)</span>
-                    </td>
+                    <td><strong>60 days</strong> <span class="sub-th">(If unique viewers &lt; 100: <strong>14 days</strong>)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Challenger</strong></td>
+                    <td><strong style="color: #7dd3fc;">365 days (1 year · 7 downloads)</strong></td>
                   </tr>
                   <tr>
                     <td><strong>Partner</strong></td>
@@ -624,62 +1163,113 @@ const schemaArticle = JSON.stringify({
               </table>
             </div>
 
-            <p style="margin-top: 1rem;">
-              Once expired, VODs cannot be recovered from Naver servers. Back them up immediately or use ErrorLedger's Chzzk Downloader for lossless 1080p MP4 downloads.
-            </p>
-
             <div class="inline-cta-banner">
               <div class="cta-info">
-                <span class="cta-tag">RECOMMENDED TOOL</span>
-                <strong>Want to archive your VODs and YouTube clips in lossless 4K/1080p?</strong>
-                <p>Use ErrorLedger's free Chzzk & YouTube Downloader to batch-save MP4 replays directly to your PC.</p>
+                <span class="cta-tag">ARCHIVE TOOL</span>
+                <strong>Want to back up your Chzzk VODs & YouTube clips in lossless 1080p/4K MP4?</strong>
+                <p>Use ErrorLedger's free desktop Chzzk & YouTube Downloader with batch queue support.</p>
               </div>
               <a href="/en/chzzk-downloader" class="cta-btn">📥 Open Chzzk & YouTube Downloader →</a>
             </div>
-          </article>
+          </div>
 
-          <article class="doc-card" id="ch4-log-theory">
-            <h3 class="card-heading">4. Chzzk 'Tongnamu (Log) Power' System & Channel Fandom Rankings</h3>
+          <div class="doc-card" id="ch8-log-theory">
+            <h3 class="card-heading">4. Chzzk 'Tongnamu (Log) Power' & Fandom Leaderboards</h3>
             <div class="slang-box">
-              <div class="slang-term">🪵 What is Chzzk Tongnamu (Log) Power?</div>
+              <div class="slang-term">🪵 How Tongnamu Power Works</div>
               <div class="slang-origin">
-                <strong>Concept:</strong> Tongnamu Power points are <strong>channel-specific fandom activity points</strong> reflecting diverse viewer engagement. Rather than accumulating infinitely without action, viewers earn power through active participation: <strong>watching for 5 minutes (10 Power), clicking the verification button after 1 hour of watching (100 Power; must be clicked within 1 hour or it expires), following, Cheese donations, monthly first donation, and gift subscriptions</strong>.
+                <strong>Earning Rules:</strong> Viewers earn channel-specific points via <strong>5-minute watch ticks (10 Power), 1-hour watch verification button clicks (100 Power; expires if not clicked within 1 hour), following, Cheese donations, monthly first donation, gift subs, and winning Predictions</strong>.
               </div>
               <div class="slang-usage">
-                <strong>Channel Fandom Leaderboard (Weekly/Monthly Tongnamu Power Ranking):</strong>
-                In addition to pure cash donation totals, streamers can display a <em>Weekly/Monthly Tongnamu Power Ranking</em> celebrating viewers' combined dedication and active engagement within that streamer's specific channel.
+                <strong>Studio Path:</strong> Enable under <code>Chzzk Studio > Channel/Permission Management > Tongnamu Power Management</code> to reward loyal regular viewers alongside cash donors on Weekly and Monthly leaderboards.
               </div>
             </div>
-
-            <div class="feature-grid" style="margin-top: 1.25rem;">
-              <div class="feature-item">
-                <div class="fi-icon">🤝</div>
-                <div class="fi-title">Reduces Viewer Financial Friction</div>
-                <div class="fi-desc">Displaying pure cash donation totals can intimidate newcomers and casual fans. Tongnamu Power rankings honor consistent watch time and button verifications alongside donations, creating an inclusive community atmosphere.</div>
-              </div>
-              <div class="feature-item">
-                <div class="fi-icon">⏱️</div>
-                <div class="fi-title">Recognizes Dedicated Viewers</div>
-                <div class="fi-desc">Students and viewers who cannot donate frequently can still reach the top spots on the weekly or monthly leaderboard simply by tuning in and verifying hourly, cultivating deep channel loyalty.</div>
-              </div>
-              <div class="feature-item">
-                <div class="fi-icon">⚙️</div>
-                <div class="fi-title">Official Chzzk Studio Settings Path</div>
-                <div class="fi-desc">Navigate to <strong>Chzzk Studio > Channel/Permission Management > Tongnamu Power Management</strong> to enable Tongnamu Power, toggle Weekly Ranking display, and configure Monthly Ranking visibility.</div>
-              </div>
-            </div>
-          </article>
+          </div>
         </section>
 
-        <!-- Document Footer -->
+        <hr class="doc-divider" />
+
+        <!-- CHAPTER 9 -->
+        <section class="doc-section" id="chapter-9">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 09</span>
+            <span class="section-topic-tag">TROUBLESHOOTING FAQ & GROWTH HABITS</span>
+          </div>
+          <h2 class="section-title">Emergency OBS Troubleshooting & Reaching 150 Pro Followers</h2>
+
+          <div class="doc-card" id="ch9-troubleshooting">
+            <h3 class="card-heading">1. 60-Second Live Troubleshooting Fixes</h3>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Symptom</th>
+                    <th>Root Cause</th>
+                    <th>Immediate Fix</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Black screen on Game Capture</strong></td>
+                    <td>Permission mismatch or anti-cheat hook block</td>
+                    <td>1) Right-click OBS > <strong>[Run as Administrator]</strong><br/>2) Switch anti-cheat titles to <strong>[Window Capture (Windows 10 1903+)]</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Dropped frames / Red indicator in OBS</strong></td>
+                    <td>Bitrate ceiling exceeded, Wi-Fi instability, or GPU overload</td>
+                    <td>1) Cap bitrate at <code>8,000 kbps</code> over wired Ethernet<br/>2) Enable Windows <strong>Game Mode</strong> + check <strong>[Dynamically change bitrate]</strong> in OBS Advanced Network settings.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Voice or game audio echoes twice</strong></td>
+                    <td>Unmuted Studio preview or duplicate Desktop + App capture</td>
+                    <td>1) Mute your Chzzk browser tab<br/>2) Set Mic Audio Monitoring to <strong>[Monitor Off]</strong><br/>3) Disable global Desktop Audio if using Application Audio Capture.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Webcam / avatar lips out of sync with voice</strong></td>
+                    <td>Camera or tracking processing latency</td>
+                    <td>Add <code>50ms – 150ms</code> to your Microphone <strong>[Sync Offset]</strong> in OBS Advanced Audio Properties.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch9-growth-roadmap">
+            <h3 class="card-heading">2. Four Habits to Break Past 0 Viewers & Reach Pro (150 Followers)</h3>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="fi-icon">🙈</div>
+                <div class="fi-title">1. Hide Live Viewer Count</div>
+                <div class="fi-desc">Watching your viewer count dip kills vocal energy. Hide the counter in Studio and narrate as if 20 people are watching a YouTube recording.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🕒</div>
+                <div class="fi-title">2. Anchor Fixed Broadcast Hours</div>
+                <div class="fi-desc">Going live at the exact same hour 3–4 days a week with a posted schedule builds return habits far faster than random 10-hour marathons.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🎯</div>
+                <div class="fi-title">3. Mid-Size Categories + Interactive Games</div>
+                <div class="fi-desc">Pair mid-size game directories with quick chat icebreakers like 3-Second Quiz, Ladder, or Marble Roulette to turn lurkers into chatters.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🎬</div>
+                <div class="fi-title">4. Ship 1 Short After Every Stream</div>
+                <div class="fi-desc">Turn your single best 40-second moment into a Short/Reel to keep discovery running while you sleep.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <footer class="doc-end-card">
-          <div class="dec-badge">ALL-IN-ONE STREAM LAB</div>
-          <h3>Empowering Streamers Worldwide</h3>
-          <p>ErrorLedger builds 100% free, zero-install interactive streaming tools.</p>
+          <div class="dec-badge">ALL-IN-ONE STREAMER TOOLKIT</div>
+          <h3>Ready to Go Live? Every ErrorLedger Tool Is 100% Free</h3>
+          <p>Zero installs, zero sign-ups—built for smooth live broadcasts across Chzzk, YouTube, Twitch, and SOOP.</p>
           <div class="dec-buttons">
-            <a href="/en/schedule" class="dec-btn primary">📅 Weekly Schedule Studio</a>
-            <a href="/en/games/soundboard" class="dec-btn secondary">🔊 Keypad Soundboard</a>
-            <a href="/en/contact" class="dec-btn outline">✉️ Contact & Feedback</a>
+            <a href="/en/games" class="dec-btn primary">🎮 18 Free Stream Games</a>
+            <a href="/en/schedule" class="dec-btn secondary">📅 Weekly Schedule Studio</a>
+            <a href="/en/chzzk-downloader" class="dec-btn secondary">📥 Chzzk & YouTube Downloader</a>
+            <a href="/en/contact" class="dec-btn outline">✉️ Suggest a Guide Topic</a>
           </div>
         </footer>
       </main>
@@ -703,7 +1293,12 @@ const schemaArticle = JSON.stringify({
     --doc-red: #ef4444;
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
-    --text-muted: #546582;
+    --text-muted: #64748b;
+  }
+
+  :global(html:has(body.guide-body)),
+  body.guide-body {
+    overflow-x: clip !important;
   }
 
   body.guide-body {
@@ -712,8 +1307,8 @@ const schemaArticle = JSON.stringify({
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     margin: 0;
     padding: 0;
+    font-size: 16px;
     line-height: 1.7;
-    overflow-x: hidden;
   }
 
   .reading-progress-track {
@@ -740,7 +1335,7 @@ const schemaArticle = JSON.stringify({
     position: sticky;
     top: 60px;
     z-index: 999;
-    background: rgba(18, 24, 36, 0.95);
+    background: rgba(18, 24, 36, 0.96);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--doc-border);
     padding: 0.6rem 1.25rem;
@@ -762,11 +1357,12 @@ const schemaArticle = JSON.stringify({
   }
 
   .guide-wrapper {
-    max-width: 1360px;
+    max-width: 1380px;
     margin: 0 auto;
-    padding: 1.5rem 1.5rem 4rem;
+    padding: 1.75rem 1.5rem 4.5rem;
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
     gap: 2.5rem;
     position: relative;
     box-sizing: border-box;
@@ -775,37 +1371,46 @@ const schemaArticle = JSON.stringify({
   .guide-sidebar {
     position: sticky;
     top: 80px;
-    height: calc(100vh - 100px);
+    align-self: start;
+    max-height: calc(100vh - 96px);
     overflow-y: auto;
-    padding-right: 0.5rem;
+    padding: 1rem 0.85rem 1rem 1rem;
+    background: rgba(13, 18, 28, 0.88);
+    border: 1px solid var(--doc-border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    scrollbar-width: thin;
+    scrollbar-color: #233147 transparent;
   }
 
   .guide-sidebar::-webkit-scrollbar {
-    width: 4px;
+    width: 5px;
   }
 
   .guide-sidebar::-webkit-scrollbar-thumb {
-    background: #233147;
+    background: #2b3c57;
     border-radius: 4px;
   }
 
   .sidebar-inner {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1rem;
   }
 
   .sidebar-header {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.2rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #1c273b;
   }
 
   .sidebar-brand-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: var(--doc-cyan);
@@ -813,21 +1418,16 @@ const schemaArticle = JSON.stringify({
   }
 
   .sidebar-title {
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     font-weight: 800;
     color: #fff;
     margin: 0;
-    letter-spacing: -0.01em;
   }
 
   .sidebar-desc {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--text-secondary);
     margin: 0;
-  }
-
-  .sidebar-search-box {
-    width: 100%;
   }
 
   .sidebar-filter-input {
@@ -835,12 +1435,11 @@ const schemaArticle = JSON.stringify({
     background: var(--doc-card);
     border: 1px solid var(--doc-border);
     color: var(--text-primary);
-    padding: 0.5rem 0.8rem;
+    padding: 0.48rem 0.75rem;
     border-radius: 8px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     box-sizing: border-box;
     outline: none;
-    transition: border-color 0.2s;
   }
 
   .sidebar-filter-input:focus {
@@ -851,7 +1450,14 @@ const schemaArticle = JSON.stringify({
   .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.35rem;
+  }
+
+  .nav-dir-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.2rem;
   }
 
   .nav-section-title {
@@ -862,18 +1468,53 @@ const schemaArticle = JSON.stringify({
     font-family: monospace;
   }
 
-  .nav-link {
+  .nav-expand-all-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--doc-border);
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .nav-expand-all-btn:hover {
+    color: var(--doc-cyan);
+    border-color: rgba(0, 255, 204, 0.4);
+  }
+
+  .nav-chapter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .nav-chapter-row {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
+    gap: 2px;
+  }
+
+  .nav-link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.44rem 0.6rem;
+    border-radius: 7px;
+    font-size: 0.81rem;
     font-weight: 700;
     color: var(--text-secondary);
     text-decoration: none;
-    transition: all 0.15s ease;
     border-left: 2px solid transparent;
+  }
+
+  .nav-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .nav-link:hover {
@@ -883,42 +1524,59 @@ const schemaArticle = JSON.stringify({
 
   .nav-link.active {
     color: var(--doc-cyan);
-    background: rgba(0, 255, 204, 0.08);
+    background: rgba(0, 255, 204, 0.09);
     border-left-color: var(--doc-cyan);
   }
 
   .nav-num {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-family: monospace;
     font-weight: 800;
     color: var(--text-muted);
+    flex-shrink: 0;
   }
 
   .nav-link.active .nav-num {
     color: var(--doc-cyan);
   }
 
-  .nav-chapter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
+  .nav-group-toggle {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    width: 24px;
+    height: 28px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+  }
+
+  .nav-chapter-group:not(.is-open) .nav-group-toggle {
+    transform: rotate(-90deg);
   }
 
   .nav-sub-list {
-    display: flex;
+    display: none;
     flex-direction: column;
-    padding-left: 1.5rem;
-    gap: 0.2rem;
-    border-left: 1px solid #1a2436;
+    padding-left: 1.15rem;
+    gap: 0.15rem;
+    border-left: 1px solid #1e2b40;
     margin-left: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .nav-chapter-group.is-open .nav-sub-list {
+    display: flex;
   }
 
   .nav-sub-link {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
     text-decoration: none;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
+    padding: 0.24rem 0.5rem;
+    border-radius: 5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -926,10 +1584,12 @@ const schemaArticle = JSON.stringify({
 
   .nav-sub-link:hover {
     color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.03);
   }
 
   .nav-sub-link.active {
     color: var(--doc-cyan);
+    background: rgba(0, 255, 204, 0.06);
     font-weight: 700;
   }
 
@@ -937,30 +1597,32 @@ const schemaArticle = JSON.stringify({
     background: var(--doc-card);
     border: 1px solid var(--doc-border);
     border-radius: 10px;
-    padding: 0.85rem;
+    padding: 0.75rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.4rem;
+    margin-top: 0.35rem;
   }
 
   .st-label {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 800;
     color: var(--text-muted);
+    letter-spacing: 0.05em;
   }
 
   .st-list {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.25rem;
   }
 
   .st-item {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     color: var(--text-secondary);
     text-decoration: none;
-    padding: 0.35rem 0.5rem;
+    padding: 0.3rem 0.45rem;
     border-radius: 6px;
   }
 
@@ -969,7 +1631,11 @@ const schemaArticle = JSON.stringify({
     background: rgba(0, 255, 204, 0.06);
   }
 
-  .guide-main {
+  main.guide-main {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
@@ -992,14 +1658,6 @@ const schemaArticle = JSON.stringify({
     text-decoration: none;
   }
 
-  .guide-breadcrumbs a:hover {
-    color: var(--doc-cyan);
-  }
-
-  .bc-sep {
-    color: var(--text-muted);
-  }
-
   .bc-current {
     color: var(--text-primary);
     font-weight: 700;
@@ -1008,7 +1666,7 @@ const schemaArticle = JSON.stringify({
   .doc-hero {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.9rem;
   }
 
   .hero-tag-row {
@@ -1025,7 +1683,7 @@ const schemaArticle = JSON.stringify({
     font-size: 0.7rem;
     font-weight: 800;
     font-family: monospace;
-    padding: 3px 8px;
+    padding: 3px 9px;
     border-radius: 6px;
   }
 
@@ -1035,17 +1693,49 @@ const schemaArticle = JSON.stringify({
   }
 
   .doc-title {
-    font-size: 2.25rem;
+    font-size: 2.15rem;
     font-weight: 900;
     color: #fff;
     margin: 0;
+    line-height: 1.25;
   }
 
   .doc-lead {
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: var(--text-secondary);
-    line-height: 1.7;
+    line-height: 1.72;
     margin: 0;
+  }
+
+  .doc-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+    margin-top: 0.4rem;
+  }
+
+  .stat-pill {
+    background: var(--doc-card);
+    border: 1px solid var(--doc-border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .stat-num {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--doc-cyan);
+    font-family: monospace;
+    line-height: 1.1;
+  }
+
+  .stat-lbl {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
   }
 
   .doc-divider {
@@ -1058,8 +1748,8 @@ const schemaArticle = JSON.stringify({
   .doc-section {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    scroll-margin-top: 90px;
+    gap: 1.4rem;
+    scroll-margin-top: 88px;
   }
 
   .section-badge-row {
@@ -1073,7 +1763,7 @@ const schemaArticle = JSON.stringify({
     color: #fff;
     font-size: 0.7rem;
     font-weight: 800;
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 4px;
     font-family: monospace;
   }
@@ -1086,9 +1776,15 @@ const schemaArticle = JSON.stringify({
   }
 
   .section-title {
-    font-size: 1.65rem;
+    font-size: 1.6rem;
     font-weight: 900;
     color: #fff;
+    margin: 0;
+  }
+
+  .section-desc {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
     margin: 0;
   }
 
@@ -1096,31 +1792,33 @@ const schemaArticle = JSON.stringify({
     background: var(--doc-card);
     border: 1px solid var(--doc-border);
     border-radius: 14px;
-    padding: 1.75rem;
+    padding: 1.65rem;
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 1.1rem;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-    scroll-margin-top: 100px;
+    scroll-margin-top: 96px;
   }
 
   .card-heading {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 800;
     color: #fff;
     margin: 0;
   }
 
   .sub-heading {
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 800;
     color: var(--text-primary);
-    margin: 0.5rem 0 0;
+    margin: 0.35rem 0 0;
   }
 
   p {
     margin: 0;
+    font-size: 0.92rem;
     color: var(--text-secondary);
+    line-height: 1.68;
   }
 
   strong {
@@ -1131,111 +1829,84 @@ const schemaArticle = JSON.stringify({
     display: flex;
     align-items: flex-start;
     gap: 0.85rem;
-    padding: 1.15rem 1.25rem;
+    padding: 1.1rem 1.25rem;
     border-radius: 12px;
     background: var(--doc-card-inner);
     border: 1px solid transparent;
   }
 
   .callout-icon {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     flex-shrink: 0;
   }
 
   .callout-body {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    font-size: 0.9rem;
-    line-height: 1.6;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.62;
   }
 
   .callout-box.warning {
     border-color: rgba(251, 191, 36, 0.4);
     background: linear-gradient(145deg, rgba(251, 191, 36, 0.08), rgba(20, 15, 8, 0.6));
-    color: #fef08a;
   }
-  .callout-box.warning strong {
-    color: #fbbf24;
-  }
+  .callout-box.warning strong { color: #fbbf24; }
 
   .callout-box.info {
     border-color: rgba(56, 189, 248, 0.4);
     background: linear-gradient(145deg, rgba(56, 189, 248, 0.08), rgba(8, 15, 24, 0.6));
   }
-  .callout-box.info strong {
-    color: #38bdf8;
-  }
+  .callout-box.info strong { color: #38bdf8; }
 
   .callout-box.danger {
     border-color: rgba(239, 68, 68, 0.4);
     background: linear-gradient(145deg, rgba(239, 68, 68, 0.1), rgba(24, 8, 8, 0.6));
   }
-  .callout-box.danger strong {
-    color: #f87171;
-  }
+  .callout-box.danger strong { color: #f87171; }
 
   .feature-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.95rem;
   }
 
   .feature-item {
     background: var(--doc-card-inner);
     border: 1px solid var(--doc-border);
     border-radius: 12px;
-    padding: 1.15rem;
+    padding: 1.1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
-  .fi-icon {
-    font-size: 1.6rem;
-  }
-
-  .fi-title {
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: #fff;
-  }
-
-  .fi-desc {
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
-  }
+  .fi-icon { font-size: 1.5rem; }
+  .fi-title { font-size: 0.92rem; font-weight: 800; color: #fff; }
+  .fi-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.56; }
 
   .styled-list {
     margin: 0;
     padding-left: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.9rem;
+    gap: 0.55rem;
+    font-size: 0.89rem;
     color: var(--text-secondary);
+    line-height: 1.62;
   }
 
   .step-list {
     margin: 0;
-    padding-left: 1.35rem;
+    padding-left: 1.3rem;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
 
-  .step-title {
-    font-size: 0.98rem;
-    font-weight: 800;
-    color: #fff;
-  }
-
-  .step-desc {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
+  .step-title { font-size: 0.95rem; font-weight: 800; color: #fff; margin-bottom: 0.18rem; }
+  .step-desc { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6; }
 
   .table-responsive {
     overflow-x: auto;
@@ -1246,7 +1917,7 @@ const schemaArticle = JSON.stringify({
   .doc-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     text-align: left;
     background: var(--doc-card-inner);
   }
@@ -1255,96 +1926,92 @@ const schemaArticle = JSON.stringify({
     background: #162032;
     color: #fff;
     font-weight: 800;
-    padding: 0.85rem 1rem;
+    padding: 0.8rem 0.95rem;
     border-bottom: 2px solid var(--doc-border);
+    white-space: nowrap;
   }
 
   .doc-table td {
-    padding: 0.8rem 1rem;
+    padding: 0.78rem 0.95rem;
     border-bottom: 1px solid #1a2538;
     color: var(--text-secondary);
+    line-height: 1.55;
+    vertical-align: top;
   }
 
-  .matrix-table td.check-yes {
-    color: var(--doc-cyan);
+  .sub-th { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); }
+  .matrix-table td.check-yes { color: var(--doc-cyan); font-weight: 800; background: rgba(0, 255, 204, 0.04); }
+  .matrix-table td.check-no { color: var(--text-muted); }
+
+  .snippet-box {
+    background: var(--doc-card-inner);
+    border: 1px solid var(--doc-border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .snippet-header {
+    background: #141c2c;
+    border-bottom: 1px solid var(--doc-border);
+    padding: 0.4rem 0.85rem;
+    font-size: 0.74rem;
     font-weight: 800;
+    color: var(--doc-cyan);
   }
 
-  .matrix-table td.check-no {
-    color: var(--text-muted);
+  .snippet-content {
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    font-style: italic;
   }
 
   .timeline-container {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
   .timeline-step {
     display: flex;
     align-items: flex-start;
-    gap: 1rem;
+    gap: 0.95rem;
     background: var(--doc-card-inner);
     border: 1px solid var(--doc-border);
     border-radius: 12px;
-    padding: 1rem 1.25rem;
+    padding: 0.95rem 1.15rem;
   }
 
   .tl-marker {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--doc-cyan), #00b4d8);
     color: #07101e;
     font-weight: 900;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
 
-  .tl-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .tl-content h4 {
-    font-size: 0.98rem;
-    font-weight: 800;
-    color: #fff;
-    margin: 0;
-  }
-
-  .tl-content p {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    margin: 0;
-  }
+  .tl-content { display: flex; flex-direction: column; gap: 0.2rem; }
+  .tl-content h4 { font-size: 0.94rem; font-weight: 800; color: #fff; margin: 0; }
+  .tl-content p { font-size: 0.84rem; color: var(--text-secondary); margin: 0; }
 
   .slang-box {
     background: linear-gradient(145deg, #151d2e, #0e1522);
     border: 1.5px solid #2a3a54;
     border-radius: 12px;
-    padding: 1.25rem;
+    padding: 1.2rem;
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.6rem;
   }
 
-  .slang-term {
-    font-size: 1.2rem;
-    font-weight: 900;
-    color: var(--doc-cyan);
-  }
-
-  .slang-origin,
-  .slang-usage {
-    font-size: 0.88rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-  }
+  .slang-term { font-size: 1.12rem; font-weight: 900; color: var(--doc-cyan); }
+  .slang-origin, .slang-usage { font-size: 0.86rem; line-height: 1.62; color: var(--text-secondary); }
 
   .inline-cta-banner {
     display: flex;
@@ -1354,32 +2021,19 @@ const schemaArticle = JSON.stringify({
     background: linear-gradient(135deg, rgba(0, 255, 204, 0.08), rgba(121, 40, 202, 0.12));
     border: 1px solid rgba(0, 255, 204, 0.35);
     border-radius: 12px;
-    padding: 1.15rem 1.35rem;
+    padding: 1.05rem 1.25rem;
   }
 
-  .cta-tag {
-    font-size: 0.65rem;
-    font-weight: 800;
-    font-family: monospace;
-    color: var(--doc-cyan);
-  }
-
-  .cta-info strong {
-    font-size: 0.95rem;
-    color: #fff;
-  }
-
-  .cta-info p {
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-  }
+  .cta-tag { font-size: 0.65rem; font-weight: 800; font-family: monospace; color: var(--doc-cyan); }
+  .cta-info strong { font-size: 0.92rem; color: #fff; }
+  .cta-info p { font-size: 0.8rem; color: var(--text-secondary); }
 
   .cta-btn {
     background: linear-gradient(135deg, var(--doc-cyan), #00b4d8);
     color: #07101e;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 800;
-    padding: 0.6rem 1.1rem;
+    padding: 0.58rem 1.05rem;
     border-radius: 8px;
     text-decoration: none;
     white-space: nowrap;
@@ -1389,7 +2043,7 @@ const schemaArticle = JSON.stringify({
     background: radial-gradient(circle at 50% 20%, #1c273c 0%, #101726 100%);
     border: 1.5px solid var(--doc-border);
     border-radius: 16px;
-    padding: 2.25rem 1.5rem;
+    padding: 2.2rem 1.5rem;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -1397,63 +2051,22 @@ const schemaArticle = JSON.stringify({
     gap: 0.75rem;
   }
 
-  .dec-badge {
-    font-size: 0.7rem;
-    font-weight: 800;
-    font-family: monospace;
-    color: var(--doc-cyan);
-  }
-
-  .doc-end-card h3 {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #fff;
-    margin: 0;
-  }
-
-  .dec-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
-  }
-
-  .dec-btn {
-    font-size: 0.82rem;
-    font-weight: 700;
-    padding: 0.6rem 1.1rem;
-    border-radius: 8px;
-    text-decoration: none;
-  }
-
-  .dec-btn.primary {
-    background: var(--doc-cyan);
-    color: #07101e;
-  }
-
-  .dec-btn.secondary {
-    background: #1e293b;
-    color: #fff;
-    border: 1px solid #334155;
-  }
-
-  .dec-btn.outline {
-    background: transparent;
-    color: var(--text-secondary);
-    border: 1px solid var(--doc-border);
-  }
+  .dec-badge { font-size: 0.7rem; font-weight: 800; font-family: monospace; color: var(--doc-cyan); }
+  .doc-end-card h3 { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 0; }
+  .doc-end-card p { font-size: 0.88rem; color: var(--text-secondary); max-width: 640px; margin: 0; }
+  .dec-buttons { display: flex; align-items: center; justify-content: center; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.45rem; }
+  .dec-btn { font-size: 0.82rem; font-weight: 700; padding: 0.6rem 1.1rem; border-radius: 8px; text-decoration: none; }
+  .dec-btn.primary { background: var(--doc-cyan); color: #07101e; }
+  .dec-btn.secondary { background: #1e293b; color: #fff; border: 1px solid #334155; }
+  .dec-btn.outline { background: transparent; color: var(--text-secondary); border: 1px solid var(--doc-border); }
 
   @media (max-width: 1024px) {
     .guide-wrapper {
       grid-template-columns: 1fr;
-      padding: 1rem 1rem 3rem;
+      padding: 1rem 1rem 3.5rem;
     }
 
-    .mobile-toc-bar {
-      display: block;
-    }
+    .mobile-toc-bar { display: block; }
 
     .guide-sidebar {
       display: none;
@@ -1463,21 +2076,26 @@ const schemaArticle = JSON.stringify({
       right: 0;
       bottom: 0;
       width: 100%;
-      height: calc(100vh - 108px);
+      max-height: calc(100vh - 108px);
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
       background: rgba(10, 13, 20, 0.98);
       backdrop-filter: blur(14px);
       z-index: 998;
-      padding: 1.5rem;
+      padding: 1.25rem 1.5rem 2.5rem;
+      box-sizing: border-box;
     }
 
-    .guide-sidebar.active {
-      display: block;
-    }
+    .guide-sidebar.active { display: block; }
+    .doc-stat-strip { grid-template-columns: repeat(2, 1fr); }
+    .inline-cta-banner { flex-direction: column; align-items: flex-start; }
+  }
 
-    .inline-cta-banner {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+  @media (max-width: 640px) {
+    .doc-title { font-size: 1.65rem; }
+    .section-title { font-size: 1.32rem; }
+    .doc-card { padding: 1.2rem; }
   }
 </style>
 
@@ -1487,8 +2105,12 @@ const schemaArticle = JSON.stringify({
     const mobileBtn = document.getElementById('mobile-toc-trigger');
     const sidebar = document.getElementById('guide-sidebar');
     const filterInput = document.getElementById('sidebar-filter-input');
-    const navLinks = document.querySelectorAll('.nav-link, .nav-sub-link');
-    const sections = document.querySelectorAll('.doc-section, .doc-card, .doc-hero');
+    const expandAllBtn = document.getElementById('nav-expand-all-btn');
+    const chapterGroups = Array.from(document.querySelectorAll('.nav-chapter-group'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link, .nav-sub-link'));
+    const targets = Array.from(document.querySelectorAll('.doc-hero, .doc-section, .doc-card'));
+
+    let manualExpandAll = false;
 
     function updateProgress() {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -1496,8 +2118,34 @@ const schemaArticle = JSON.stringify({
       const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
       if (progressBar) progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
     }
-
     window.addEventListener('scroll', updateProgress, { passive: true });
+
+    chapterGroups.forEach(function (group) {
+      const toggleBtn = group.querySelector('.nav-group-toggle');
+      const headerLink = group.querySelector('.nav-chapter-header');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          group.classList.toggle('is-open');
+        });
+      }
+      if (headerLink) {
+        headerLink.addEventListener('click', function () {
+          group.classList.add('is-open');
+        });
+      }
+    });
+
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener('click', function () {
+        manualExpandAll = !manualExpandAll;
+        chapterGroups.forEach(function (g) {
+          g.classList.toggle('is-open', manualExpandAll);
+        });
+        expandAllBtn.textContent = manualExpandAll ? 'Collapse All' : 'Expand All';
+      });
+    }
 
     if (mobileBtn && sidebar) {
       mobileBtn.addEventListener('click', function () {
@@ -1505,7 +2153,7 @@ const schemaArticle = JSON.stringify({
         mobileBtn.setAttribute('aria-expanded', sidebar.classList.contains('active') ? 'true' : 'false');
       });
 
-      navLinks.forEach(link => {
+      navLinks.forEach(function (link) {
         link.addEventListener('click', function () {
           if (window.innerWidth <= 1024) {
             sidebar.classList.remove('active');
@@ -1515,35 +2163,86 @@ const schemaArticle = JSON.stringify({
       });
     }
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          if (!id) return;
-          navLinks.forEach(link => {
-            if (link.getAttribute('data-target') === id) {
-              link.classList.add('active');
-            } else {
-              link.classList.remove('active');
-            }
-          });
+    function activateTarget(id) {
+      if (!id) return;
+      let activeLinkEl = null;
+      let parentGroupEl = null;
+
+      navLinks.forEach(function (link) {
+        const isMatch = link.getAttribute('data-target') === id;
+        link.classList.toggle('active', isMatch);
+        if (isMatch) {
+          activeLinkEl = link;
+          parentGroupEl = link.closest('.nav-chapter-group');
         }
       });
-    }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
 
-    sections.forEach(sec => observer.observe(sec));
+      if (parentGroupEl) {
+        const chHeader = parentGroupEl.querySelector('.nav-chapter-header');
+        if (chHeader) chHeader.classList.add('active');
+        if (!manualExpandAll && (!filterInput || !filterInput.value.trim())) {
+          chapterGroups.forEach(function (g) {
+            g.classList.toggle('is-open', g === parentGroupEl);
+          });
+        } else {
+          parentGroupEl.classList.add('is-open');
+        }
+      }
+
+      if (activeLinkEl && sidebar && window.innerWidth > 1024) {
+        const sbRect = sidebar.getBoundingClientRect();
+        const lkRect = activeLinkEl.getBoundingClientRect();
+        if (lkRect.top < sbRect.top + 40 || lkRect.bottom > sbRect.bottom - 40) {
+          sidebar.scrollTop += lkRect.top - sbRect.top - sbRect.height / 2;
+        }
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            activateTarget(entry.target.getAttribute('id'));
+          }
+        });
+      },
+      { rootMargin: '-88px 0px -62% 0px', threshold: 0 }
+    );
+
+    targets.forEach(function (sec) {
+      observer.observe(sec);
+    });
 
     if (filterInput) {
       filterInput.addEventListener('input', function () {
         const query = this.value.trim().toLowerCase();
-        navLinks.forEach(link => {
-          const text = link.textContent.toLowerCase();
-          const parentGroup = link.closest('.nav-chapter-group');
-          if (!query || text.includes(query)) {
-            link.style.display = '';
-            if (parentGroup) parentGroup.style.display = '';
+        if (!query) {
+          navLinks.forEach(function (l) { l.style.display = ''; });
+          chapterGroups.forEach(function (g, idx) {
+            g.style.display = '';
+            if (!manualExpandAll) g.classList.toggle('is-open', idx === 0);
+          });
+          return;
+        }
+
+        chapterGroups.forEach(function (group) {
+          const header = group.querySelector('.nav-chapter-header');
+          const subs = Array.from(group.querySelectorAll('.nav-sub-link'));
+          const headerMatches = header && header.textContent.toLowerCase().includes(query);
+          let anySubMatches = false;
+
+          subs.forEach(function (sub) {
+            const match = headerMatches || sub.textContent.toLowerCase().includes(query);
+            sub.style.display = match ? '' : 'none';
+            if (match) anySubMatches = true;
+          });
+
+          if (headerMatches || anySubMatches) {
+            group.style.display = '';
+            group.classList.add('is-open');
+            if (header) header.style.display = '';
           } else {
-            link.style.display = 'none';
+            group.style.display = 'none';
           }
         });
       });

@@ -12,20 +12,20 @@ const enUrl = getEnUrl(siteBase, rawPath);
 
 const breadcrumbs = [
   { name: '홈', url: '/' },
-  { name: '스트리머 가이드 데이터뱅크' }
+  { name: '스트리머 완벽 가이드 데이터뱅크' }
 ];
 
 const schemaArticle = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "치지직(CHZZK) 스트리머 완벽 가이드 & 방송 데이터뱅크 — 수익화, OBS 멀티트랙, 스튜디오 마스터",
-  "description": "네이버 치지직 스트리머를 위한 실전 가이드. 투네이션 vs 치즈 프로 계약 규정, 유튜브 저작권 방어용 OBS 오디오 멀티트랙 분리 녹화, 치지직 스튜디오 리모컨 200% 활용, 위플랩 룰렛 세팅, OSMU 영상 편집 파이프라인 정리.",
+  "headline": "치지직(CHZZK) 스트리머 올인원 가이드 & 방송 데이터뱅크 — OBS 첫 세팅부터 4단계 등급·승부예측·팬카페까지",
+  "description": "초보 스트리머의 OBS 첫 송출 규격(8000kbps·키프레임 1초), 무료 마이크 4단 필터, 4트랙 오디오 분리, 치지직 스튜디오 승부예측·투표·룰렛, 매니저 권한·클린봇, 디스코드 vs 네이버 팬카페(친목질 방지), 2026년 4단계 등급(챌린저 포함) 및 트러블슈팅 총정리.",
   "author": {
     "@type": "Organization",
     "name": "ErrorLedger"
   },
   "inLanguage": "ko-KR",
-  "keywords": "치지직 가이드, 치지직 프로 계약, 투네이션 치지직, OBS 멀티트랙 녹화, 치지직 리모컨, 위플랩 룰렛, 치지직 VOD 보관, 치지직 통나무 포인트, 치지직 스트리머 세팅"
+  "keywords": "치지직 스트리머 가이드, 치지직 OBS 설정, 치지직 비트레이트 8000, OBS 마이크 필터, OBS 멀티트랙 녹화, 치지직 승부예측, 치지직 투표 룰렛, 치지직 챌린저 등급, 치지직 디스코드 네이버 카페, 치지직 VOD 보관 기한"
 });
 ---
 
@@ -33,13 +33,13 @@ const schemaArticle = JSON.stringify({
 <html lang="ko" class="dark">
   <head>
     <BaseHead
-      title={`치지직 스트리머 완벽 가이드 & 데이터뱅크 — ${SITE_TITLE}`}
-      description="치지직(CHZZK) 생방송 입문부터 수익화, OBS 4트랙 오디오 분리, 스튜디오 리모컨, 위플랩 룰렛, 유튜브 쇼츠 OSMU 편집 파이프라인까지 검증된 실전 방송 노하우 총정리."
+      title={`치지직 스트리머 완벽 가이드 & 데이터뱅크 (A to Z) — ${SITE_TITLE}`}
+      description="치지직(CHZZK) 첫 방송 OBS 공식 규격(1080p·8000kbps·1초), 마이크 4단 필터, 4트랙 오디오 분리, 승부예측·투표·룰렛, 디스코드 vs 네이버 팬카페, 4단계 등급(루키·프로·챌린저·파트너) 완벽 정리."
       lang="ko"
       hreflangKo={koUrl}
       hreflangEn={enUrl}
       breadcrumb={breadcrumbs}
-      keywords="치지직 스트리머 가이드, 치지직 프로 조건, 투네이션 치즈 비교, OBS 오디오 트랙 분리, 유튜브 저작권 노딱 방어, 치지직 리모컨, 위플랩 치즈 룰렛, OSMU 숏폼 편집, 치지직 다시보기 다운로드, 치지직 통나무 포인트"
+      keywords="치지직 가이드, 초보 스트리머 세팅, 치지직 OBS 권장 설정, OBS 마이크 필터 순서, 유튜브 저작권 노딱 방어, 치지직 승부예측 투표, 위플랩 치즈 룰렛, 디스코드 친목질 네이버 팬카페, 치지직 챌린저 조건, 치지직 다시보기 보관 기한"
     />
     <script type="application/ld+json" set:html={schemaArticle}></script>
   </head>
@@ -56,154 +56,251 @@ const schemaArticle = JSON.stringify({
     <aside class="mobile-toc-bar" id="mobile-toc-bar">
       <button type="button" class="mobile-toc-trigger" id="mobile-toc-trigger" aria-expanded="false" aria-controls="guide-sidebar">
         <span class="toc-icon">📑</span>
-        <span class="toc-label">목차 펼치기 (가이드 목차)</span>
+        <span class="toc-label">가이드 전체 목차 열기 (9개 챕터)</span>
         <span class="toc-chevron">▾</span>
       </button>
     </aside>
 
     <div class="guide-wrapper">
       <!-- ====================================================================
-           LEFT STICKY SIDEBAR (GitBook / Technical Docs Style)
+           LEFT PERMANENTLY STICKY SIDEBAR (GUIDE DIRECTORY)
            ==================================================================== -->
       <aside class="guide-sidebar" id="guide-sidebar" aria-label="가이드 목차 탐색">
         <div class="sidebar-inner">
           <div class="sidebar-header">
             <div class="sidebar-brand-badge">
               <span class="badge-icon">⚡</span>
-              <span class="badge-text">CHZZK STREAM LAB</span>
+              <span class="badge-text">CHZZK STREAM HANDBOOK</span>
             </div>
-            <h2 class="sidebar-title">치지직 가이드 데이터뱅크</h2>
-            <p class="sidebar-desc">검증된 실전 방송 워크플로우</p>
+            <h2 class="sidebar-title">스트리머 가이드 데이터뱅크</h2>
+            <p class="sidebar-desc">입문부터 정착까지 공식 검증 매뉴얼</p>
           </div>
 
           <!-- Quick Filter Input -->
           <div class="sidebar-search-box">
-            <input 
-              type="text" 
-              id="sidebar-filter-input" 
-              class="sidebar-filter-input" 
-              placeholder="챕터 또는 키워드 검색..." 
+            <input
+              type="text"
+              id="sidebar-filter-input"
+              class="sidebar-filter-input"
+              placeholder="키워드 검색 (예: 마이크, 룰렛, 카페)..."
               aria-label="가이드 목차 필터링"
             />
           </div>
 
           <!-- Table of Contents Nav Links -->
           <nav class="sidebar-nav" id="sidebar-nav">
-            <div class="nav-section-title">GUIDE DIRECTORY</div>
+            <div class="nav-dir-head">
+              <span class="nav-section-title">GUIDE DIRECTORY</span>
+              <button type="button" class="nav-expand-all-btn" id="nav-expand-all-btn">전체 펼치기</button>
+            </div>
 
-            <!-- Intro Section -->
             <a href="#intro" class="nav-link active" data-target="intro">
               <span class="nav-num">00</span>
-              <span class="nav-name">가이드 개요 & 핵심 철학</span>
+              <span class="nav-name">가이드 개요 & 한눈에 보기</span>
             </a>
 
-            <!-- Chapter 1 -->
-            <div class="nav-chapter-group">
-              <a href="#chapter-1" class="nav-link nav-chapter-header" data-target="chapter-1">
-                <span class="nav-num">01</span>
-                <span class="nav-name">수익화 기초: 투네이션 vs 치즈</span>
-              </a>
+            <!-- Chapter 01 -->
+            <div class="nav-chapter-group is-open" data-chapter="chapter-1">
+              <div class="nav-chapter-row">
+                <a href="#chapter-1" class="nav-link nav-chapter-header" data-target="chapter-1">
+                  <span class="nav-num">01</span>
+                  <span class="nav-name">첫 생방송 10분 세팅 (OBS 규격)</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="챕터 1 하위 목차 토글">▾</button>
+              </div>
               <div class="nav-sub-list">
-                <a href="#ch1-toonation" class="nav-sub-link" data-target="ch1-toonation">투네이션이란 무엇인가?</a>
-                <a href="#ch1-rookie-reason" class="nav-sub-link" data-target="ch1-rookie-reason">루키가 초기에 쓰는 이유</a>
-                <a href="#ch1-pro-policy" class="nav-sub-link" data-target="ch1-pro-policy">프로 계약 & 서드파티 배너 금지</a>
-                <a href="#ch1-pro-reasons" class="nav-sub-link" data-target="ch1-pro-reasons">프로 전환을 권장하는 이유</a>
-                <a href="#ch1-comparison-table" class="nav-sub-link" data-target="ch1-comparison-table">투네이션 vs 치즈 비교표</a>
+                <a href="#ch1-rtmp" class="nav-sub-link" data-target="ch1-rtmp">RTMP 서버 & 스트림 키 연결</a>
+                <a href="#ch1-obs-spec" class="nav-sub-link" data-target="ch1-obs-spec">치지직 공식 권장 송출 설정표</a>
+                <a href="#ch1-prelive-check" class="nav-sub-link" data-target="ch1-prelive-check">방송 시작 전 30초 체크리스트</a>
               </div>
             </div>
 
-            <!-- Chapter 2 -->
-            <div class="nav-chapter-group">
-              <a href="#chapter-2" class="nav-link nav-chapter-header" data-target="chapter-2">
-                <span class="nav-num">02</span>
-                <span class="nav-name">OBS 오디오 멀티트랙 분리 녹화</span>
-              </a>
+            <!-- Chapter 02 -->
+            <div class="nav-chapter-group" data-chapter="chapter-2">
+              <div class="nav-chapter-row">
+                <a href="#chapter-2" class="nav-link nav-chapter-header" data-target="chapter-2">
+                  <span class="nav-num">02</span>
+                  <span class="nav-name">화면 캡처 · 마이크 필터 · 오버레이</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="챕터 2 하위 목차 토글">▾</button>
+              </div>
               <div class="nav-sub-list">
-                <a href="#ch2-chzzk-truth" class="nav-sub-link" data-target="ch2-chzzk-truth">치지직 서버와 OBS의 진실</a>
-                <a href="#ch2-three-benefits" class="nav-sub-link" data-target="ch2-three-benefits">로컬 분리의 3대 이득</a>
-                <a href="#ch2-step-by-step" class="nav-sub-link" data-target="ch2-step-by-step">Windows 내장 캡처 설정법</a>
-                <a href="#ch2-track-matrix" class="nav-sub-link" data-target="ch2-track-matrix">OBS 고급 오디오 매핑 표</a>
+                <a href="#ch2-capture-modes" class="nav-sub-link" data-target="ch2-capture-modes">화면 캡처 3종 & 버튜버/캠 기초</a>
+                <a href="#ch2-mic-filters" class="nav-sub-link" data-target="ch2-mic-filters">무료 마이크 필터 4단 황금 순서</a>
+                <a href="#ch2-browser-overlay" class="nav-sub-link" data-target="ch2-browser-overlay">OBS 브라우저 소스 & 클린 모드</a>
               </div>
             </div>
 
-            <!-- Chapter 3 -->
-            <div class="nav-chapter-group">
-              <a href="#chapter-3" class="nav-link nav-chapter-header" data-target="chapter-3">
-                <span class="nav-num">03</span>
-                <span class="nav-name">치지직 스튜디오 마스터</span>
-              </a>
+            <!-- Chapter 03 -->
+            <div class="nav-chapter-group" data-chapter="chapter-3">
+              <div class="nav-chapter-row">
+                <a href="#chapter-3" class="nav-link nav-chapter-header" data-target="chapter-3">
+                  <span class="nav-num">03</span>
+                  <span class="nav-name">OBS 오디오 4트랙 분리 녹화</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="챕터 3 하위 목차 토글">▾</button>
+              </div>
               <div class="nav-sub-list">
-                <a href="#ch3-remote-control" class="nav-sub-link" data-target="ch3-remote-control">실시간 '리모컨' 200% 활용</a>
-                <a href="#ch3-anonymous-donor" class="nav-sub-link" data-target="ch3-anonymous-donor">익명 후원자 실명 확인 위치</a>
-                <a href="#ch3-weflab-roulette" class="nav-sub-link" data-target="ch3-weflab-roulette">위플랩 치즈 룰렛 완벽 연동</a>
+                <a href="#ch3-chzzk-truth" class="nav-sub-link" data-target="ch3-chzzk-truth">치지직 다시보기 인코딩의 진실</a>
+                <a href="#ch3-three-benefits" class="nav-sub-link" data-target="ch3-three-benefits">로컬 4트랙 분리의 3대 실익</a>
+                <a href="#ch3-step-by-step" class="nav-sub-link" data-target="ch3-step-by-step">Windows 내장 오디오 분리 설정</a>
+                <a href="#ch3-track-matrix" class="nav-sub-link" data-target="ch3-track-matrix">고급 오디오 속성 매핑 표</a>
               </div>
             </div>
 
-            <!-- Chapter 4 -->
-            <div class="nav-chapter-group">
-              <a href="#chapter-4" class="nav-link nav-chapter-header" data-target="chapter-4">
-                <span class="nav-num">04</span>
-                <span class="nav-name">OSMU 영상 편집 & 방송 생존학</span>
-              </a>
+            <!-- Chapter 04 -->
+            <div class="nav-chapter-group" data-chapter="chapter-4">
+              <div class="nav-chapter-row">
+                <a href="#chapter-4" class="nav-link nav-chapter-header" data-target="chapter-4">
+                  <span class="nav-num">04</span>
+                  <span class="nav-name">스튜디오 · 승부예측 · 투표 · 룰렛</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="챕터 4 하위 목차 토글">▾</button>
+              </div>
               <div class="nav-sub-list">
-                <a href="#ch4-editor-comparison" class="nav-sub-link" data-target="ch4-editor-comparison">영상 편집 프로그램 3대장 비교</a>
-                <a href="#ch4-five-step-pipeline" class="nav-sub-link" data-target="ch4-five-step-pipeline">추천 OSMU 워크플로우 예시</a>
-                <a href="#ch4-vod-retention" class="nav-sub-link" data-target="ch4-vod-retention">치지직 VOD 공식 보관 기한 규정</a>
-                <a href="#ch4-log-theory" class="nav-sub-link" data-target="ch4-log-theory">치지직 통나무 파워 & 팬덤 랭킹</a>
+                <a href="#ch4-remote-control" class="nav-sub-link" data-target="ch4-remote-control">실시간 리모컨 & 영도 사고 방어</a>
+                <a href="#ch4-anonymous-donor" class="nav-sub-link" data-target="ch4-anonymous-donor">익명 후원자 확인 위치 & 화법</a>
+                <a href="#ch4-prediction-vote" class="nav-sub-link" data-target="ch4-prediction-vote">공식 승부예측 vs 실시간 투표</a>
+                <a href="#ch4-roulette-guide" class="nav-sub-link" data-target="ch4-roulette-guide">치즈 룰렛 · 위플랩 · 무료 돌림판</a>
+              </div>
+            </div>
+
+            <!-- Chapter 05 -->
+            <div class="nav-chapter-group" data-chapter="chapter-5">
+              <div class="nav-chapter-row">
+                <a href="#chapter-5" class="nav-link nav-chapter-header" data-target="chapter-5">
+                  <span class="nav-num">05</span>
+                  <span class="nav-name">채팅 치안 · 권한 · 신상 유출 방어</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="챕터 5 하위 목차 토글">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch5-mod-roles" class="nav-sub-link" data-target="ch5-mod-roles">채널 관리자 vs 채팅 운영자 권한</a>
+                <a href="#ch5-cleanbot-chat" class="nav-sub-link" data-target="ch5-cleanbot-chat">클린봇 · 금지어 · 자동연장 채금</a>
+                <a href="#ch5-privacy-defense" class="nav-sub-link" data-target="ch5-privacy-defense">신상 보호 5대 수칙 & 검지직</a>
+              </div>
+            </div>
+
+            <!-- Chapter 06 -->
+            <div class="nav-chapter-group" data-chapter="chapter-6">
+              <div class="nav-chapter-row">
+                <a href="#chapter-6" class="nav-link nav-chapter-header" data-target="chapter-6">
+                  <span class="nav-num">06</span>
+                  <span class="nav-name">커뮤니티: 디스코드 vs 네이버 카페</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="챕터 6 하위 목차 토글">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch6-discord-pros" class="nav-sub-link" data-target="ch6-discord-pros">디스코드의 강점: 알림 & 시참 음성</a>
+                <a href="#ch6-discord-clique" class="nav-sub-link" data-target="ch6-discord-clique">최대 함정 '친목질' 원인과 차단법</a>
+                <a href="#ch6-naver-cafe" class="nav-sub-link" data-target="ch6-naver-cafe">네이버 팬카페 정착 & 공식 연동</a>
+                <a href="#ch6-community-matrix" class="nav-sub-link" data-target="ch6-community-matrix">디스코드 vs 팬카페 하이브리드 공식</a>
+              </div>
+            </div>
+
+            <!-- Chapter 07 -->
+            <div class="nav-chapter-group" data-chapter="chapter-7">
+              <div class="nav-chapter-row">
+                <a href="#chapter-7" class="nav-link nav-chapter-header" data-target="chapter-7">
+                  <span class="nav-num">07</span>
+                  <span class="nav-name">수익화 & 4단계 등급 (챌린저 포함)</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="챕터 7 하위 목차 토글">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch7-toonation-cheese" class="nav-sub-link" data-target="ch7-toonation-cheese">투네이션 vs 네이버 치즈 구조</a>
+                <a href="#ch7-four-tiers" class="nav-sub-link" data-target="ch7-four-tiers">루키·프로·챌린저·파트너 비교표</a>
+                <a href="#ch7-pro-rules" class="nav-sub-link" data-target="ch7-pro-rules">동시송출·배너 금지 & 저작권 규정</a>
+              </div>
+            </div>
+
+            <!-- Chapter 08 -->
+            <div class="nav-chapter-group" data-chapter="chapter-8">
+              <div class="nav-chapter-row">
+                <a href="#chapter-8" class="nav-link nav-chapter-header" data-target="chapter-8">
+                  <span class="nav-num">08</span>
+                  <span class="nav-name">OSMU 편집 · VOD 기한 · 통나무</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="챕터 8 하위 목차 토글">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch8-editor-comparison" class="nav-sub-link" data-target="ch8-editor-comparison">편집 프로그램 3대장 비교</a>
+                <a href="#ch8-five-step-pipeline" class="nav-sub-link" data-target="ch8-five-step-pipeline">5단계 쇼츠 OSMU 파이프라인</a>
+                <a href="#ch4-vod-retention" class="nav-sub-link" data-target="ch4-vod-retention">4단계 공식 VOD 보관 기한표</a>
+                <a href="#ch8-log-theory" class="nav-sub-link" data-target="ch8-log-theory">통나무 파워 적립 & 팬덤 랭킹</a>
+              </div>
+            </div>
+
+            <!-- Chapter 09 -->
+            <div class="nav-chapter-group" data-chapter="chapter-9">
+              <div class="nav-chapter-row">
+                <a href="#chapter-9" class="nav-link nav-chapter-header" data-target="chapter-9">
+                  <span class="nav-num">09</span>
+                  <span class="nav-name">응급 트러블슈팅 & 0명 탈출 로드맵</span>
+                </a>
+                <button type="button" class="nav-group-toggle" aria-label="챕터 9 하위 목차 토글">▾</button>
+              </div>
+              <div class="nav-sub-list">
+                <a href="#ch9-troubleshooting" class="nav-sub-link" data-target="ch9-troubleshooting">검은화면·끊김·에코·싱크 즉시 해결</a>
+                <a href="#ch9-growth-roadmap" class="nav-sub-link" data-target="ch9-growth-roadmap">시청자 0명 극복 & 프로 달성 습관</a>
               </div>
             </div>
           </nav>
 
           <!-- Sidebar Footer Quick Tools Widget -->
           <div class="sidebar-tools-box">
-            <span class="st-label">에러레저 방송 도구 바로가기</span>
+            <span class="st-label">에러레저 무료 방송 도구</span>
             <div class="st-list">
-              <a href="/games/soundboard" class="st-item">🔊 효과음 키패드</a>
-              <a href="/chzzk-downloader" class="st-item">📥 치지직·유튜브 다운로더</a>
-              <a href="/schedule" class="st-item">📅 방송 편성표 메이커</a>
-              <a href="/bzzk" class="st-item">🛡️ 검지직 보안 레이더</a>
+              <a href="/games/soundboard" class="st-item">🔊 효과음 키패드 사운드보드</a>
+              <a href="/games/roulette" class="st-item">🎡 방송용 돌림판 & 구슬 룰렛</a>
+              <a href="/chzzk-downloader" class="st-item">📥 치지직·유튜브 무손실 다운로더</a>
+              <a href="/schedule" class="st-item">📅 10초 주간 방송 편성표 메이커</a>
+              <a href="/bzzk" class="st-item">🛡️ 검지직 48h 치지직 제재 레이더</a>
             </div>
           </div>
         </div>
       </aside>
 
       <!-- ====================================================================
-           MAIN READING AREA (Prose, Comparison Tables, Callouts, Code Blocks)
+           MAIN READING AREA
            ==================================================================== -->
       <main class="guide-main" id="guide-main">
-        <!-- Top Breadcrumbs -->
         <nav class="guide-breadcrumbs" aria-label="Breadcrumb">
           <ol>
             <li><a href="/">에러레저 홈</a></li>
             <li><span class="bc-sep">/</span></li>
-            <li><span class="bc-current">가이드 데이터뱅크</span></li>
+            <li><span class="bc-current">스트리머 완벽 가이드 데이터뱅크</span></li>
           </ol>
         </nav>
 
         <!-- Document Hero Header -->
         <header class="doc-hero" id="intro">
           <div class="hero-tag-row">
-            <span class="hero-badge emerald">CHZZK BROADCASTING FIELD MANUAL</span>
-            <span class="hero-meta-item">⏱️ 완독 12분</span>
-            <span class="hero-meta-item">업데이트: 2026년 최신 개정판</span>
+            <span class="hero-badge emerald">CHZZK A-TO-Z FIELD MANUAL</span>
+            <span class="hero-meta-item">📖 총 9개 챕터 올인원 북마크</span>
+            <span class="hero-meta-item">업데이트: 2026년 11월 공식 정책 반영판</span>
           </div>
-          <h1 class="doc-title">치지직 스트리머 실전 가이드 & 데이터뱅크</h1>
+          <h1 class="doc-title">치지직 신입·현역 스트리머 완벽 가이드 데이터뱅크</h1>
           <p class="doc-lead">
-            네이버 치지직(CHZZK) 루키 스트리머부터 중견 파트너까지, 방송 현장에서 직면하는 <strong>수익화 규정 분쟁, 유튜브 저작권 노딱 방어, OBS 오디오 세팅, 스튜디오 리모컨 및 OSMU 쇼츠 편집 파이프라인</strong>의 정답만을 명쾌하게 정리한 무설치 방송 지식 베이스입니다.
+            방송을 처음 켜는 입문자가 검색창을 수십 번 헤매지 않도록, <strong>OBS 첫 송출 공식 규격(8,000kbps·키프레임 1초)부터 무료 마이크 4단 필터, 유튜브 노딱 방어용 4트랙 분리, 치지직 스튜디오 승부예측·투표·룰렛, 디스코드 vs 네이버 팬카페 운영, 4단계 등급(챌린저 포함), 응급 트러블슈팅</strong>까지 공식 도움말 기준으로 정확하게 집대성한 실전 백과사전입니다.
           </p>
 
           <div class="doc-stat-strip">
             <div class="stat-pill">
-              <span class="stat-num">4개</span>
-              <span class="stat-lbl">핵심 챕터</span>
+              <span class="stat-num">9 CH</span>
+              <span class="stat-lbl">입문~수익화 전 과정</span>
             </div>
             <div class="stat-pill">
-              <span class="stat-num">0%</span>
-              <span class="stat-lbl">외주 비용 절약</span>
+              <span class="stat-num">8,000k</span>
+              <span class="stat-lbl">치지직 최대 CBR 규격</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">4단계</span>
+              <span class="stat-lbl">루키·프로·챌린저·파트너</span>
             </div>
             <div class="stat-pill">
               <span class="stat-num">100%</span>
-              <span class="stat-lbl">클라이언트 사이드 검증</span>
+              <span class="stat-lbl">공식 고객센터 기준 검증</span>
             </div>
           </div>
         </header>
@@ -211,277 +308,322 @@ const schemaArticle = JSON.stringify({
         <hr class="doc-divider" />
 
         <!-- ==================================================================
-             CHAPTER 1
+             CHAPTER 1: 첫 생방송 10분 세팅 (OBS → 치지직 공식 규격)
              ================================================================== -->
         <section class="doc-section" id="chapter-1">
           <div class="section-badge-row">
             <span class="section-num-tag">CHAPTER 01</span>
-            <span class="section-topic-tag">MONETIZATION & POLICY</span>
+            <span class="section-topic-tag">DAY-0 QUICKSTART & OFFICIAL ENCODING</span>
           </div>
-          <h2 class="section-title">치지직 수익화 기초: 투네이션 vs 네이버 치즈 & 프로 계약 완벽 정리</h2>
+          <h2 class="section-title">첫 생방송 10분 세팅: OBS Studio 연결 & 치지직 공식 권장 규격</h2>
           <p class="section-desc">
-            방송 초기 많은 스트리머가 "투네이션을 달아야 할까, 치즈만 받아야 할까?"라는 고민에 빠집니다. 각 시스템의 본질적인 작동 방식과 치지직 프로(Pro) 계약 시 반드시 숙지해야 할 운영 정책을 정리합니다.
+            치지직은 타 플랫폼과 달리 초저지연 스트리밍 환경을 위해 엄격한 인코딩 규격을 요구합니다. 잘못된 블로그 정보를 따라 했다가 방송이 5분간 강제 일시 정지되거나 시청자 화면에 무한 버퍼링이 걸리지 않도록 공식 기준값으로 세팅하세요.
           </p>
 
-          <!-- 1.1 투네이션이란 무엇인가? -->
-          <article class="doc-card" id="ch1-toonation">
-            <h3 class="card-heading">1. 투네이션(Toonation)이란 무엇인가?</h3>
-            <p>
-              <strong>투네이션(Toonation)</strong>은 네이버 치지직 공식 시스템이 아닌 <em>제3자 외부 서드파티 후원 중개 플랫폼</em>입니다. 스트리머가 투네이션 웹사이트에서 고유한 위젯 URL을 발급받아 OBS 브라우저 소스로 등록하면, 시청자가 투네이션 캐시를 충전하여 전송한 <strong>TTS(음성 메시지), 영상 도네이션, 음성 녹음, 미션/룰렛</strong>이 방송 화면에 실시간으로 출력되는 구조입니다.
-            </p>
-          </article>
-
-          <!-- 1.2 루키가 초기에 투네이션을 쓰는 현실적 이유 -->
-          <article class="doc-card" id="ch1-rookie-reason">
-            <h3 class="card-heading">2. 루키 스트리머가 초기에 투네이션을 쓰는 현실적 이유</h3>
-            <p>
-              치지직 공식 후원 수단인 '치즈'가 있음에도 불구하고, 갓 방송을 시작한 루키(Rookie) 등급 스트리머들이 투네이션을 병행하는 데에는 명확한 이유가 있습니다:
-            </p>
-            <div class="feature-grid">
-              <div class="feature-item">
-                <div class="fi-icon">💰</div>
-                <div class="fi-title">매우 저렴한 수수료 (정산 효율 극대화)</div>
-                <div class="fi-desc">
-                  투네이션은 플랫폼 수수료가 매우 저렴하여 스트리머가 실제로 손에 쥐는 실수령 정산 효율이 매우 높습니다. 초반 후원 금액이 적더라도 수수료로 많이 깎이지 않고 온전하게 내 몫으로 챙길 수 있습니다.
-                </div>
-              </div>
-              <div class="feature-item">
-                <div class="fi-icon">💵</div>
-                <div class="fi-title">소액 정산 가능 (초기 장비 충당)</div>
-                <div class="fi-desc">
-                  치지직 공식 치즈 정산은 사업자/개인 세무 검증 및 최소 정산 기준 금액이 설정되어 있지만, 투네이션은 소액 후원금도 비교적 빠른 주기로 스트리머 계좌로 출금할 수 있어 마이크나 조명 등 초기 장비 업그레이드 비용을 빠르게 충당할 수 있습니다.
-                </div>
-              </div>
-              <div class="feature-item">
-                <div class="fi-icon">🎙️</div>
-                <div class="fi-title">다양한 AI 보이스 & 영상 도네 위젯</div>
-                <div class="fi-desc">
-                  수백 가지의 개성 넘치는 AI 캐릭터 TTS 음성과 시청자 참여형 미션, 룰렛 등 서드파티 특유의 풍부한 리액션 위젯을 활용해 초반 시청자와의 오디오 티키타카를 극대화할 수 있습니다.
-                </div>
-              </div>
-              <div class="feature-item">
-                <div class="fi-icon">🔄</div>
-                <div class="fi-title">타 플랫폼 동시송출 시 후원 창구 단일화</div>
-                <div class="fi-desc">
-                  루키 등급에서는 치지직과 유튜브 동시송출이 자유롭기 때문에, 두 플랫폼 시청자의 도네이션 알림 창구를 투네이션 화면 하나로 통일할 수 있다는 강점이 있습니다.
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 1.3 프로 계약 & 서드파티 배너 전면 금지 규정 -->
-          <article class="doc-card" id="ch1-pro-policy">
-            <h3 class="card-heading">3. 치지직 프로(Pro) 계약 조건과 서드파티 배너 금지 규정</h3>
-
-            <div class="callout-box warning">
-              <div class="callout-icon">⚠️</div>
-              <div class="callout-body">
-                <strong>[중요] 치지직 운영 정책 위반 주의:</strong>
-                <p>
-                  치지직 프로(Pro) 계약을 체결한 스트리머는 공식 운영 정책상 <strong>투네이션/트윕 등 외부 서드파티 후원 서비스의 사용 및 방송 화면/채널 하단 소개란 배너 등록이 전면 금지</strong>됩니다. 이를 어기고 외부 배너 링크를 남겨둘 경우, 운영 정책 위반으로 경고 조치를 받게 되며, 위반이 지속되거나 심할 경우 수익 창출 권한 박탈 및 계정이 정지될 수 있습니다.
-                </p>
-              </div>
-            </div>
-
-            <h4 class="sub-heading">치지직 프로(Pro) 계약 달성 조건</h4>
-            <ul class="styled-list">
-              <li><strong>팔로워 수:</strong> 150명 이상</li>
-              <li><strong>총 시청자 수:</strong> 최근 1년간 총 시청자 수 500명 이상</li>
-              <li><strong>총 방송 시간:</strong> 최근 1년간 총 방송 시간 20시간 이상 생방송 진행</li>
-              <li><strong>신청 경로:</strong> 치지직 스튜디오 > 수익 관리 > 수익 창출에서 프로 전환 신청</li>
-            </ul>
-          </article>
-
-          <!-- 1.4 프로 전환을 권장하는 이유 -->
-          <article class="doc-card" id="ch1-pro-reasons">
-            <h3 class="card-heading">4. 외부 후원을 포기하고 프로(Pro)로 전환해야 하는 이유</h3>
-            <p>
-              서드파티 후원 배너가 금지됨에도 불구하고 상위 스트리머들이 프로 계약을 필수적으로 체결하는 이유는 다음과 같습니다:
-            </p>
+          <div class="doc-card" id="ch1-rtmp">
+            <h3 class="card-heading">1. 치지직 스튜디오 스트림 키 발급 & OBS 연결</h3>
             <ol class="step-list">
               <li>
-                <div class="step-title">네이버페이(NPay) 결제 편의성으로 인한 높은 후원 접근성</div>
+                <div class="step-title">치지직 스튜디오 접속 및 본인 인증</div>
                 <p class="step-desc">
-                  국내 시청자의 대다수가 이미 등록하고 사용하는 네이버페이 간편결제 및 보유 포인트 덕분에, 결제 절차가 매우 간편하여 시청자가 부담 없이 훨씬 쉽게 도네이션에 참여하게 됩니다.
+                  네이버 로그인 후 <strong>[치지직 스튜디오] > 좌측 [방송 관리] > [방송하기]</strong> 메뉴로 이동합니다. 화면 하단에서 내 채널 전용 <strong>[스트림 URL]</strong>과 <strong>[스트림 키]</strong>를 확인할 수 있습니다.
                 </p>
               </li>
               <li>
-                <div class="step-title">정기 구독(월간 멤버십) & 전용 이모티콘/뱃지 활성화</div>
+                <div class="step-title">OBS Studio 방송 서비스 등록</div>
                 <p class="step-desc">
-                  스트리머 고유의 월간 구독 시스템(티어별 구독료)이 열려 고정적인 월 수익이 창출되며, 채팅창에서 팬덤을 결속시키는 전용 구독자 뱃지와 이모티콘 팩을 등록할 수 있습니다.
+                  OBS 실행 > 우측 하단 <strong>[설정] > [방송]</strong> 탭 진입 > 서비스를 <strong>[사용자 지정... (Custom)]</strong>으로 선택한 뒤, 복사한 치지직 <code>스트림 URL(서버)</code>과 <code>스트림 키</code>를 각각 붙여넣고 [적용]을 누릅니다.
                 </p>
               </li>
             </ol>
-          </article>
 
-          <!-- 1.5 비교표 -->
-          <article class="doc-card" id="ch1-comparison-table">
-            <h3 class="card-heading">5. [비교 요약] 투네이션 vs 네이버 치즈(프로)</h3>
+            <div class="callout-box danger">
+              <div class="callout-icon">🔐</div>
+              <div class="callout-body">
+                <strong>[절대 주의] 스트림 키는 비밀번호와 같습니다:</strong>
+                <p>
+                  스트림 키만 있으면 로그인 없이도 타인이 내 채널로 생방송을 강제 송출할 수 있습니다. 방송 중 스튜디오 화면을 모니터 전체 캡처로 띄울 때 <code>보기(눈 아이콘)</code>를 절대 누르지 마시고, 실수로 노출됐다면 즉시 우측 <strong>[재발급]</strong> 버튼을 눌러 기존 키를 폐기하세요.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch1-obs-spec">
+            <h3 class="card-heading">2. 치지직 고객센터 공식 권장 OBS 송출 설정표</h3>
+            <p>
+              OBS <strong>[설정] > [출력]</strong>에서 상단 출력 방식을 반드시 <strong>[고급(Advanced)]</strong>으로 변경한 뒤, 아래 공식 권장 규격과 일치하도록 입력합니다:
+            </p>
+
             <div class="table-responsive">
               <table class="doc-table">
                 <thead>
                   <tr>
-                    <th>비교 항목</th>
-                    <th>투네이션 (서드파티)</th>
-                    <th>네이버 치즈 (치지직 프로)</th>
+                    <th>OBS 설정 탭 / 항목</th>
+                    <th>치지직 공식 권장 설정값</th>
+                    <th>실전 주의사항 및 이유</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>이용 등급</strong></td>
-                    <td>루키(Rookie) 권장 (프로 불가)</td>
-                    <td>프로(Pro) 및 파트너(Partner) 전용</td>
+                    <td><strong>비디오 인코더</strong></td>
+                    <td><strong>GPU 하드웨어 인코더 권장</strong><br/><span class="sub-th">(NVIDIA NVENC H.264 / QuickSync / VideoToolbox)</span></td>
+                    <td>CPU 기반 <code>x264</code>는 화면 급변 시 순단·버퍼링을 유발할 수 있습니다. 부득이 <code>x264</code> 사용 시 인코더 옵션에 <code>scenecut=0 min-keyint=60</code> 입력이 권장됩니다.</td>
                   </tr>
                   <tr>
-                    <td><strong>결제 편의성</strong></td>
-                    <td>전용 캐시 충전 필요 (계좌, 카드 등)</td>
-                    <td>네이버페이(NPay) 간편결제 & 보유 포인트 연동</td>
+                    <td><strong>데이터율 제어</strong></td>
+                    <td><strong>CBR (고정 비트레이트)</strong></td>
+                    <td>VBR(가변) 사용 시 순간 대역폭 급증으로 버퍼링이 발생할 수 있습니다.</td>
                   </tr>
                   <tr>
-                    <td><strong>방송 배너 게시</strong></td>
-                    <td>루키만 가능 (프로 계약 시 전면 금지)</td>
-                    <td>치지직 공식 후원 버튼 기본 연동</td>
+                    <td><strong>비트레이트 (최대치)</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">8,000 kbps</strong></td>
+                    <td>치지직 최대 허용 상한선입니다. 초과 송출 시 자동 제재 대상이 됩니다.</td>
                   </tr>
                   <tr>
-                    <td><strong>정기 구독 지원</strong></td>
-                    <td>외부 멤버십 링크 별도 운영</td>
-                    <td>치지직 자체 월간 구독 & 이모티콘 지원</td>
+                    <td><strong>키프레임 간격</strong></td>
+                    <td><strong style="color: var(--doc-yellow);">1초 (1 s)</strong></td>
+                    <td><strong>가장 많이 틀리는 항목!</strong> (타 플랫폼처럼 2초가 아닙니다. 치지직 초저지연 환경에서는 <code>1초</code>가 공식 권장값입니다.)</td>
                   </tr>
                   <tr>
-                    <td><strong>수수료 및 정산</strong></td>
-                    <td>수수료가 매우 저렴하여 높은 실수령 정산 효율</td>
-                    <td>네이버페이 및 치지직 공식 정산 정책 적용</td>
+                    <td><strong>출력 해상도 / FPS</strong></td>
+                    <td><strong>1920×1080 (1080p) / 60 fps</strong></td>
+                    <td>저사양 PC나 고사양 스팀 게임 동시 구동 시에는 <code>720p 60fps</code> 또는 <code>1080p 30fps</code>로 타협하세요.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>오디오 샘플 레이트</strong></td>
+                    <td><strong>48 kHz / 스테레오 (Stereo)</strong></td>
+                    <td>OBS 설정 > 오디오 탭에서 48kHz로 통일해야 간헐적인 소리 틱 노이즈를 예방합니다.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <!-- Tool CTA Link -->
-            <div class="inline-cta-banner">
-              <div class="cta-info">
-                <span class="cta-tag">추천 도구</span>
-                <strong>방송 미션이나 벌칙 추첨이 필요하신가요?</strong>
-                <p>설치 없이 브라우저에서 1초 만에 돌리는 무료 에러레저 돌림판 룰렛을 사용해 보세요.</p>
+            <div class="callout-box warning">
+              <div class="callout-icon">⚠️</div>
+              <div class="callout-body">
+                <strong>[송출 규격 초과 시 5분 일시 정지 주의]:</strong>
+                <p>
+                  치지직은 최대 지원 범위인 <strong>1080p / 60fps / 8,000kbps</strong>를 초과하여 송출할 경우 시스템 보호를 위해 <strong>5분간 라이브 방송 이용이 자동 일시 정지</strong>될 수 있습니다. 반드시 비트레이트를 8,000kbps 이하로 고정하세요.
+                </p>
               </div>
-              <a href="/games/roulette" class="cta-btn">🎡 돌림판 룰렛 열기 →</a>
             </div>
-          </article>
+          </div>
+
+          <div class="doc-card" id="ch1-prelive-check">
+            <h3 class="card-heading">3. 첫 방송 시작 버튼 누르기 전 30초 체크리스트</h3>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="fi-icon">🏷️</div>
+                <div class="fi-title">제목 · 카테고리 · 태그 입력</div>
+                <div class="fi-desc">카테고리를 비워두면 유입이 급감합니다. 플레이할 정확한 게임명이나 <code>토크/캠방</code> 카테고리를 반드시 지정하세요.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🔞</div>
+                <div class="fi-title">연령 제한(19+) 여부 확인</div>
+                <div class="fi-desc">청소년 이용불가 게임을 연령 제한 없이 송출하면 운영정책 제재를 받습니다. 스튜디오 방송 정보에서 연령 제한 스위치를 꼭 확인하세요.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🔇</div>
+                <div class="fi-title">내 스튜디오 미리보기 창 음소거</div>
+                <div class="fi-desc">스튜디오 미리보기 플레이어 소리를 켜두면 내 목소리가 무한 메아리치는 에코 사고가 발생합니다. 미리보기 스피커는 항상 음소거하세요.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">⏺️</div>
+                <div class="fi-title">10초 로컬 녹화 사전 테스트</div>
+                <div class="fi-desc">[방송 시작] 대신 [녹화 시작]을 눌러 10초간 말하고 게임 소리를 낸 뒤, 녹화 파일을 열어 목소리와 게임 볼륨 비율(약 7:3)을 먼저 점검하세요.</div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <hr class="doc-divider" />
 
         <!-- ==================================================================
-             CHAPTER 2
+             CHAPTER 2: 화면 캡처 · 무료 마이크 필터 · 오버레이
              ================================================================== -->
         <section class="doc-section" id="chapter-2">
           <div class="section-badge-row">
             <span class="section-num-tag">CHAPTER 02</span>
-            <span class="section-topic-tag">OBS AUDIO & YOUTUBE DEFENSE</span>
+            <span class="section-topic-tag">SCENE CAPTURE, MIC AUDIO & OVERLAYS</span>
+          </div>
+          <h2 class="section-title">OBS 화면 캡처 3종 · 무료 마이크 4단 필터 · 오버레이 기초</h2>
+          <p class="section-desc">
+            비싼 오디오 인터페이스나 콘덴서 마이크를 사기 전에 OBS 기본 필터만 제대로 걸어도 깔끔한 라디오급 음질을 만들 수 있으며, 올바른 화면 캡처 방식을 써야 사생활 노출 사고를 막을 수 있습니다.
+          </p>
+
+          <div class="doc-card" id="ch2-capture-modes">
+            <h3 class="card-heading">1. 화면 캡처 소스 3종 차이점 & 캠/버튜버 입문 세팅</h3>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>OBS 캡처 방식</th>
+                    <th>작동 특징 및 성능</th>
+                    <th>사생활 안전도 & 추천 용도</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>게임 캡처 (Game Capture)</strong></td>
+                    <td>DirectX/OpenGL 게임 화면만 직접 후킹 (프레임 저하 최소, 투명 배경 지원)</td>
+                    <td><strong style="color: var(--doc-cyan);">가장 안전 (1순위 권장)</strong> — 알트탭을 해도 카카오톡·바탕화면이 절대 송출되지 않음.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>윈도우 캡처 (Window Capture)</strong></td>
+                    <td>지정한 프로그램 창 1개만 캡처 (안티치트로 게임 캡처가 막힌 게임이나 웹 브라우저용)</td>
+                    <td><strong>안전 (2순위 권장)</strong> — 인터넷 방송·노래책·그림판 등 특정 창 1개만 보여줄 때 필수.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>디스플레이 캡처 (Display Capture)</strong></td>
+                    <td>모니터 화면 전체를 있는 그대로 송출</td>
+                    <td><strong style="color: #f87171;">위험 (최소 사용)</strong> — 메신저 알림, 브라우저 북마크, 실명·주소·비밀번호가 그대로 노출될 수 있음.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="sub-heading">💡 캠방 & 버튜버(PNGTuber / 2D / 3D) 0원 입문 팁</h4>
+            <ul class="styled-list">
+              <li><strong>웹캠 버벅임 해결:</strong> OBS [비디오 캡처 장치] 속성 > [비디오 구성]에서 <strong>자동 노출(Auto Exposure)과 자동 초점(Auto Focus) 체크를 해제</strong>해야 웹캠 프레임이 30~60fps로 부드럽게 유지됩니다.</li>
+              <li><strong>0원 버튜버 입문 루트:</strong> 그림 2~4장(입 다문/벌린 표정)만 있다면 무료 프로그램 <code>Veadotube Mini</code>로 5분 만에 PNG튜버 방송이 가능합니다. Live2D(<code>VTube Studio</code>)나 3D VRM(<code>VSeeFace</code> / <code>Warudo</code>)은 OBS <strong>[게임 캡처] 추가 후 [투명도 허용(Allow Transparency)]을 체크</strong>하면 크로마키 색 번짐 없이 아바타만 깔끔하게 따집니다.</li>
+            </ul>
+          </div>
+
+          <div class="doc-card" id="ch2-mic-filters">
+            <h3 class="card-heading">2. 장비 값 아끼는 OBS 무료 마이크 4단 필터 (황금 순서)</h3>
+            <p>
+              OBS 오디오 믹서의 <strong>[마이크/보조 오디오] 톱니바퀴(⚙️) > [필터]</strong>를 열고, 좌측 하단 [+] 버튼을 눌러 <strong>반드시 아래 위에서 아래 순서대로</strong> 4개를 추가하세요 (필터는 위에서부터 순서대로 소리를 가공합니다):
+            </p>
+
+            <div class="timeline-container">
+              <div class="timeline-step">
+                <div class="tl-marker">1</div>
+                <div class="tl-content">
+                  <h4>1단계: 소음 억제 (Noise Suppression) — 방식: <code>RNNoise (고품질)</code></h4>
+                  <p>AI 기반으로 컴퓨터 팬 소리, 에어컨 바람 소리, 잔잔한 키보드 타건음을 가장 먼저 제거합니다. (노래 방송 시 고음이 깎인다면 노래 부를 때만 눈 아이콘을 꺼두세요.)</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-marker">2</div>
+                <div class="tl-content">
+                  <h4>2단계: 노이즈 게이트 (Noise Gate) — 폐쇄 <code>-32dB</code> / 개방 <code>-26dB</code></h4>
+                  <p>말을 하지 않는 침묵 구간에서 마우스 딸깍거림이나 숨소리가 아예 마이크로 들어가지 않도록 문을 닫아줍니다.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-marker">3</div>
+                <div class="tl-content">
+                  <h4>3단계: 컴프레서 (Compressor) — 비율 <code>4:1</code> / 임계값 <code>-18dB</code></h4>
+                  <p>작게 혼잣말할 때와 깜짝 놀라 크게 외칠 때의 소리 크기 격차를 부드럽게 압축해 시청자가 볼륨을 계속 줄였다 키웠다 하지 않게 만들어 줍니다.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="tl-marker">4</div>
+                <div class="tl-content">
+                  <h4>4단계: 리미터 (Limiter) — 임계값 <code>-2.0 dB</code></h4>
+                  <p>공포 게임 비명이나 급발진 리액션 시에도 절대 <code>0dB</code>를 넘어 소리가 찢어지지(클리핑) 않도록 막아주는 최종 안전장치입니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch2-browser-overlay">
+            <h3 class="card-heading">3. OBS 브라우저 소스 오버레이 & 에러레저 클린 스트리머 모드</h3>
+            <p>
+              후원 알림, 채팅창, 돌림판, 타이머 등 모든 웹 오버레이는 OBS 소스 목록 <strong>[+] > [브라우저(Browser)]</strong>로 추가합니다.
+            </p>
+            <ul class="styled-list">
+              <li><strong>권장 크기:</strong> 전체 화면형 알림(치즈 알림·위플랩 등)은 너비 <code>1920</code> × 높이 <code>1080</code>으로 맞춥니다.</li>
+              <li><strong>알림 씹힘 방지:</strong> 후원 알림 소스는 속성 하단의 <strong>[표시되지 않을 때 소스 종료]를 체크 해제</strong>해 두어야 장면을 전환해도 도네이션 알림이 누락되지 않습니다.</li>
+              <li><strong>에러레저 방송 전용 URL(<code>?stream=true</code>):</strong> 에러레저의 모든 게임·운세·MBTI·도구 주소 뒤에 <code>?stream=true</code> (또는 상단 <code>[🎥 OBS 소스 복사]</code> 버튼 클릭)를 붙여 OBS 브라우저 소스로 등록하면 <strong>상단 메뉴바·푸터·광고가 100% 제거된 방송 전용 클린 화면</strong>으로 즉시 구동됩니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="doc-divider" />
+
+        <!-- ==================================================================
+             CHAPTER 3: OBS 오디오 멀티트랙 4트랙 분리 녹화
+             ================================================================== -->
+        <section class="doc-section" id="chapter-3">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 03</span>
+            <span class="section-topic-tag">OBS 4-TRACK AUDIO & YOUTUBE DEFENSE</span>
           </div>
           <h2 class="section-title">OBS 오디오 멀티트랙 분리 녹화 (유튜브 저작권 노딱 방어)</h2>
           <p class="section-desc">
-            생방송 중 최신 K-POP이나 팝송을 신나게 틀며 텐션을 올렸다가, 유튜브에 녹화본을 올릴 때 음원 저작권 경고(노란 딱지, 수익 창출 제한, 영상 차단)를 받는 비극을 원천 차단하는 OBS 멀티트랙 세팅법입니다.
+            생방송 중 최신 K-POP이나 팝송을 틀었다가, 나중에 유튜브 편집본을 올릴 때 음원 저작권 경고(수익 창출 제한·차단)를 받는 문제를 원천 해결하는 OBS 멀티트랙 녹화 세팅입니다.
           </p>
 
-          <!-- 2.1 치지직 서버와 OBS의 진실 -->
-          <article class="doc-card" id="ch2-chzzk-truth">
+          <div class="doc-card" id="ch3-chzzk-truth">
             <h3 class="card-heading">1. 치지직 서버와 OBS 멀티트랙 녹화의 진실</h3>
             <div class="callout-box info">
               <div class="callout-icon">💡</div>
               <div class="callout-body">
-                <strong>치지직 서버는 VOD 트랙 분리를 지원하지 않습니다:</strong>
+                <strong>치지직 서버는 다시보기(VOD) 별도 음소거 트랙을 지원하지 않습니다:</strong>
                 <p>
-                  과거 트위치(Twitch)에서는 '트랙 1은 생방송, 트랙 6은 VOD 트랙'으로 설정하여 방송 다시보기에서만 음악을 무음 처리하는 기능이 있었습니다. 그러나 <strong>치지직 서버는 생방송에 송출된 오디오(트랙 1)를 그대로 단일 인코딩하여 다시보기 영상으로 생성</strong>합니다.
-                </p>
-                <p>
-                  특히 치지직 다시보기(VOD)는 등급 및 시청자 수 기준에 따라 보관 기한이 상이하며(루키 30일/조건부 7일, 프로 60일/조건부 14일, 미게시 2일), 기한이 지나면 자동 삭제되므로 주의가 필요합니다. (<a href="#ch4-vod-retention" style="color: var(--doc-cyan); text-decoration: underline;">치지직 공식 다시보기(VOD) 보관 기한 규정</a> 참고)
-                </p>
-                <p>
-                  따라서 스트리머가 OBS 오디오 트랙을 분리하는 진짜 이유는 <strong>"유튜브 편집 및 영구 보관용 로컬 다중 트랙 동시 녹화(Local Multi-track Recording)"</strong> 때문입니다.
+                  과거 트위치의 '트랙 6 VOD 전용 트랙'과 달리, <strong>치지직 서버는 생방송에 송출된 오디오(트랙 1)를 그대로 단일 인코딩하여 다시보기 영상으로 생성</strong>합니다. 또한 치지직 VOD는 등급별로 보관 만료 기한이 존재하므로(<a href="#ch4-vod-retention" style="color: var(--doc-cyan); text-decoration: underline;">챕터 08 공식 VOD 보관 기한표</a> 참고), 유튜브 편집 및 영구 백업을 위해 <strong>PC 로컬 다중 트랙 동시 녹화(Local Multi-track Recording)</strong>를 세팅하는 것이 핵심입니다.
                 </p>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- 2.2 로컬 멀티트랙 분리의 3대 이득 -->
-          <article class="doc-card" id="ch2-three-benefits">
+          <div class="doc-card" id="ch3-three-benefits">
             <h3 class="card-heading">2. 로컬 멀티트랙 분리가 가져오는 3대 이득</h3>
             <div class="feature-grid">
               <div class="feature-item">
                 <div class="fi-icon">🛡️</div>
-                <div class="fi-title">유튜브 저작권 노딱 방어</div>
-                <div class="fi-desc">
-                  생방송 중 저작권 가요를 틀었더라도, 영상 편집기(프리미어/다빈치)에서 <strong>음악 트랙(트랙 4)만 타임라인에서 음소거(Mute)하거나 삭제</strong>한 뒤 무료 BGM을 얹으면 저작권 침해 없이 깨끗하게 수익을 창출할 수 있습니다.
-                </div>
+                <div class="fi-title">유튜브 저작권 노딱 완벽 방어</div>
+                <div class="fi-desc">생방송 중 가요를 틀었더라도 편집기 타임라인에서 <strong>음악 트랙(트랙 4)만 삭제</strong>하고 무료 BGM을 깔면 내 목소리와 게임 소리는 그대로 살릴 수 있습니다.</div>
               </div>
               <div class="feature-item">
                 <div class="fi-icon">🎚️</div>
                 <div class="fi-title">사운드 밸런스 사후 자유 보정</div>
-                <div class="fi-desc">
-                  배틀그라운드나 발로란트 플레이 중 총소리가 너무 커서 내 마이크 목소리가 묻혔을 때, 이미 녹화된 영상이라도 편집기에서 게임 볼륨만 낮추고 마이크 트랙만 증폭할 수 있습니다.
-                </div>
+                <div class="fi-desc">FPS 총소리가 너무 커서 목소리가 묻혔을 때, 녹화 후에도 편집기에서 게임 트랙 볼륨만 낮추고 마이크 트랙만 키울 수 있습니다.</div>
               </div>
               <div class="feature-item">
                 <div class="fi-icon">🤐</div>
-                <div class="fi-title">합방 멤버 돌발 실언 & 디스코드 검열</div>
-                <div class="fi-desc">
-                  디스코드 통화 멤버가 사적인 이야기나 실언을 했을 때, 디스코드 트랙만 골라서 잘라내면 게임 소리와 내 목소리는 끊기지 않고 자연스럽게 유튜브 영상으로 살릴 수 있습니다.
-                </div>
+                <div class="fi-title">합방 디스코드 돌발 발언 컷편집</div>
+                <div class="fi-desc">디스코드 파티원이 실언을 했을 때 디스코드 트랙만 부분 음소거하면 인게임 사운드와 내 리액션은 끊김 없이 보존됩니다.</div>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- 2.3 스텝 바이 스텝 설정법 -->
-          <article class="doc-card" id="ch2-step-by-step">
-            <h3 class="card-heading">3. 가상 오디오 케이블 없이 Windows 내장 기능으로 분리하기</h3>
-            <p>
-              과거처럼 Voicemeeter 같은 복잡하고 블루스크린을 유발하는 가상 오디오 케이블을 설치할 필요가 없습니다. 최신 OBS는 Windows 10/11의 내장 <strong>[응용 프로그램 오디오 캡처(베타)]</strong> 소스를 지원합니다.
-            </p>
-
+          <div class="doc-card" id="ch3-step-by-step">
+            <h3 class="card-heading">3. 가상 케이블 없이 Windows 10/11 내장 기능으로 3분 세팅</h3>
             <ol class="step-list">
               <li>
-                <div class="step-title">기본 데스크톱 오디오 비활성화</div>
+                <div class="step-title">전역 데스크톱 오디오 비활성화</div>
+                <p class="step-desc">OBS 설정 > [오디오] > 전역 오디오 장치에서 <strong>[데스크톱 오디오]를 [사용 안 함]</strong>으로 변경합니다 (소리가 하나로 섞이는 현상 방지).</p>
+              </li>
+              <li>
+                <div class="step-title">응용 프로그램 오디오 캡처 소스 개별 추가</div>
                 <p class="step-desc">
-                  OBS 설정 > 오디오 > 전역 오디오 장치에서 [데스크톱 오디오]를 <strong>[사용 안 함]</strong>으로 설정합니다. (모든 소리가 하나로 합쳐지는 것을 방지)
+                  OBS 소스 목록 [+] > <strong>[응용 프로그램 오디오 캡처(베타)]</strong>를 각각 생성합니다:<br/>
+                  &bull; <code>오디오_게임</code> (실행 중인 게임 프로세스 선택)<br/>
+                  &bull; <code>오디오_디스코드</code> (<code>Discord.exe</code> 선택)<br/>
+                  &bull; <code>오디오_음악</code> (음악 재생 브라우저 또는 플레이어 선택)
                 </p>
               </li>
               <li>
-                <div class="step-title">소스 목록에서 개별 오디오 캡처 추가</div>
-                <p class="step-desc">
-                  OBS 소스 목록 [+] 버튼 클릭 > <strong>[응용 프로그램 오디오 캡처]</strong>를 3개 생성합니다:
-                  <br/>&bull; 소스 1: <code>오디오_게임</code> (실행 중인 게임 exe 선택)
-                  <br/>&bull; 소스 2: <code>오디오_디스코드</code> (Discord.exe 선택)
-                  <br/>&bull; 소스 3: <code>오디오_음악</code> (크롬 브라우저 또는 멜론/스포티파이 선택)
-                  <br/>&bull; 기존 [마이크/보조 오디오]는 스트리머 본인의 마이크 입력으로 설정.
-                </p>
-              </li>
-              <li>
-                <div class="step-title">OBS 출력 설정에서 녹화 트랙 1, 2, 3, 4 모두 체크</div>
-                <p class="step-desc">
-                  OBS 설정 > <strong>[출력]</strong> > 출력 방식을 <strong>[고급]</strong>으로 변경 > <strong>[녹화]</strong> 탭 클릭:
-                  <br/>&bull; 녹화 형식: <strong>MP4</strong> 또는 <strong>MKV</strong> 권장
-                  <br/>&bull; <strong>오디오 트랙 체크박스: 1, 2, 3, 4 모두 체크</strong>
-                </p>
+                <div class="step-title">녹화 출력 트랙 1 · 2 · 3 · 4 체크</div>
+                <p class="step-desc">OBS 설정 > [출력(고급)] > <strong>[녹화]</strong> 탭 > 녹화 형식 <strong>MKV</strong>(튕김에도 파일 보존, OBS에서 MP4 자동 재다중화 가능) 또는 <strong>MP4</strong> 선택 후 <strong>오디오 트랙 [1] [2] [3] [4]를 모두 체크</strong>합니다.</p>
               </li>
             </ol>
-          </article>
+          </div>
 
-          <!-- 2.4 오디오 매핑 표 -->
-          <article class="doc-card" id="ch2-track-matrix">
-            <h3 class="card-heading">4. [완벽 매핑] OBS 고급 오디오 속성 체크리스트</h3>
-            <p>
-              OBS 하단 오디오 믹서의 아무 톱니바퀴나 우클릭 > <strong>[고급 오디오 속성]</strong>을 열고, 아래 표와 정확히 일치하도록 체크박스를 설정하세요:
-            </p>
-
+          <div class="doc-card" id="ch3-track-matrix">
+            <h3 class="card-heading">4. OBS 고급 오디오 속성 매핑 체크리스트</h3>
+            <p>오디오 믹서 톱니바퀴(⚙️) > <strong>[고급 오디오 속성]</strong>을 열고 아래 표와 똑같이 체크하세요:</p>
             <div class="table-responsive">
               <table class="doc-table matrix-table">
                 <thead>
                   <tr>
                     <th>오디오 소스 이름</th>
-                    <th>트랙 1<br/><span class="sub-th">생방송 송출</span></th>
+                    <th>트랙 1<br/><span class="sub-th">생방송 통합 송출</span></th>
                     <th>트랙 2<br/><span class="sub-th">마이크 단독</span></th>
-                    <th>트랙 3<br/><span class="sub-th">인게임 단독</span></th>
-                    <th>트랙 4<br/><span class="sub-th">음악/디코(삭제용)</span></th>
+                    <th>트랙 3<br/><span class="sub-th">게임음 단독</span></th>
+                    <th>트랙 4<br/><span class="sub-th">음악/디코 (분리·삭제용)</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -493,7 +635,7 @@ const schemaArticle = JSON.stringify({
                     <td class="check-no">❌ 해제</td>
                   </tr>
                   <tr>
-                    <td><strong>오디오_게임 (Game Sound)</strong></td>
+                    <td><strong>오디오_게임 (Game)</strong></td>
                     <td class="check-yes">✅ 체크</td>
                     <td class="check-no">❌ 해제</td>
                     <td class="check-yes">✅ 체크</td>
@@ -506,8 +648,8 @@ const schemaArticle = JSON.stringify({
                     <td class="check-no">❌ 해제</td>
                     <td class="check-yes">✅ 체크</td>
                   </tr>
-                  <tr>
-                    <td><strong>오디오_음악 (BGM / Music)</strong></td>
+                <tr>
+                    <td><strong>오디오_음악 (BGM)</strong></td>
                     <td class="check-yes">✅ 체크</td>
                     <td class="check-no">❌ 해제</td>
                     <td class="check-no">❌ 해제</td>
@@ -517,369 +659,741 @@ const schemaArticle = JSON.stringify({
               </table>
             </div>
 
-            <div class="callout-box success">
-              <div class="callout-icon">✨</div>
-              <div class="callout-body">
-                <strong>결과:</strong> 생방송 시청자는 트랙 1을 통해 모든 소리를 완벽하게 듣고, 녹화된 MP4 파일을 프리미어/다빈치에 불러오면 오디오 트랙이 4줄로 분리되어 음악/디스코드 트랙만 딸깍 클릭하여 삭제할 수 있습니다!
-              </div>
-            </div>
-
-            <!-- Tool CTA Link -->
             <div class="inline-cta-banner">
               <div class="cta-info">
                 <span class="cta-tag">추천 도구</span>
-                <strong>방송 중 찰진 리액션 효과음이 필요하신가요?</strong>
-                <p>숫자 키패드로 0초 즉각 재생되는 100% 무료 에러레저 효과음 사운드보드를 띄워보세요.</p>
+                <strong>방송 중 지연 시간 0초의 리액션 효과음이 필요하신가요?</strong>
+                <p>숫자 키패드 배열과 1:1 매칭되는 무설치 웹 효과음 사운드보드를 바로 띄워보세요.</p>
               </div>
               <a href="/games/soundboard" class="cta-btn">🔊 효과음 키패드 열기 →</a>
             </div>
-          </article>
+          </div>
         </section>
 
         <hr class="doc-divider" />
 
         <!-- ==================================================================
-             CHAPTER 3
+             CHAPTER 4: 치지직 스튜디오 · 승부예측 · 투표 · 룰렛 총정리
              ================================================================== -->
-        <section class="doc-section" id="chapter-3">
+        <section class="doc-section" id="chapter-4">
           <div class="section-badge-row">
-            <span class="section-num-tag">CHAPTER 03</span>
-            <span class="section-topic-tag">STUDIO MASTER & WIDGETS</span>
+            <span class="section-num-tag">CHAPTER 04</span>
+            <span class="section-topic-tag">CHZZK STUDIO, PREDICTIONS, POLLS & ROULETTE</span>
           </div>
-          <h2 class="section-title">치지직 스튜디오 기능 마스터: 리모컨 200% 활용 & 익명 후원 추적 & 위플랩 룰렛</h2>
+          <h2 class="section-title">치지직 스튜디오 마스터: 리모컨 · 공식 승부예측 · 투표 · 룰렛 총정리</h2>
           <p class="section-desc">
-            치지직 공식 대시보드인 '치지직 스튜디오'의 숨겨진 강력한 기능들과, 많은 스트리머들이 헷갈려하는 익명 후원 추적 및 위플랩(Weflab) 치즈 룰렛 연동 노하우를 공개합니다.
+            치지직 스튜디오가 자체적으로 공식 지원하는 기능(리모컨, 통나무 파워 승부예측, 4종 공식 후원)과 서드파티 웹 도구로 연동해야 하는 기능(실시간 채팅 투표, 치즈 룰렛)을 100% 정확하게 구분해 정리합니다.
           </p>
 
-          <!-- 3.1 리모컨 기능 -->
-          <article class="doc-card" id="ch3-remote-control">
-            <h3 class="card-heading">1. 치지직 실시간 '리모컨' 기능 200% 활용법</h3>
-            <p>
-              방송 중 게임 플레이나 토크에 집중하다 보면 시청자의 영상 후원을 놓치거나, 부적절한 영상이 송출되는 방송 사고의 위험이 있습니다. 이때 치지직 스튜디오의 <strong>[리모컨]</strong>이 필수 무기가 됩니다.
-            </p>
-
+          <div class="doc-card" id="ch4-remote-control">
+            <h3 class="card-heading">1. 실시간 스튜디오 '리모컨' & 2026 편의 기능 활용</h3>
             <ul class="styled-list">
-              <li>
-                <strong>리모컨 위치:</strong> 치지직 스튜디오 > 좌측 [방송하기] 대시보드 진입 > 우측 상단 뉴스피드/알림 탭의 <strong>[리모컨]</strong> 버튼 클릭 (별도 팝업창으로 분리 가능하여 보조 모니터나 스마트폰에 띄워두기 최적).
-              </li>
-              <li>
-                <strong>영상 후원 놓쳤을 때 즉시 재시청:</strong> 게임 중 집중하느라 시청자가 보낸 영도를 못 봤다면, 리모컨 후원 내역에서 <strong>[방송에 재생]</strong>을 클릭하면 화면에 즉시 재송출되어 깔끔한 리액션이 가능합니다.
-              </li>
-              <li>
-                <strong>치명적 방송사고 사전 방어:</strong> 치지직 스튜디오 설정에서 '영상 후원 자동 재생'을 끄고 <strong>[수동 승인 모드]</strong>로 변경하세요. 리모컨에서 스트리머가 썸네일과 제목을 먼저 검수한 뒤 [승인]을 눌러야만 방송에 나가므로, 테러성 유해 영상을 사전에 어느 정도 방지할 수 있습니다.
-              </li>
-              <li>
-                <strong>미션 후원 실시간 승인 & 판정:</strong> 시청자가 건 킬 미션, 노데스 미션의 수락/거절 및 성공/실패 판정을 게임 창을 내리지 않고 리모컨 팝업에서 원클릭으로 제어할 수 있습니다.
-              </li>
+              <li><strong>리모컨 팝업 분리:</strong> <code>치지직 스튜디오 > 방송 관리 > 방송하기</code> 우측 상단 알림 영역의 <strong>[리모컨]</strong>을 클릭하면 별도 팝업창으로 분리되어 보조 모니터나 태블릿에 띄워두기 좋습니다.</li>
+              <li><strong>영상 후원 수동 승인 (방송사고 예방 필수):</strong> 스튜디오 알림 설정에서 영상 후원 자동 재생을 끄고 <strong>[수동 승인]</strong>으로 설정하면, 리모컨에서 제목·썸네일을 먼저 확인한 뒤 내보낼 수 있어 테러성 영상을 사전에 차단합니다. 놓친 후원도 <strong>[방송에 재생]</strong>으로 즉시 재송출할 수 있습니다.</li>
+              <li><strong>미션 후원 원클릭 판정:</strong> 시청자가 등록한 미션 수락·거절 및 성공·실패 정산을 알트탭 없이 리모컨에서 즉시 처리합니다.</li>
+              <li><strong>알아두면 좋은 최신 스튜디오 기능:</strong> 내 채널에 처음 글을 쓴 신규 시청자를 알려주는 <strong>‘첫 채팅’ 하이라이트 표시</strong>(켜기/끄기 가능), 방송 시작 전 문구를 점검하는 <strong>전광판 설정 미리보기</strong>, 방송 직후 지표를 요약해 주는 <strong>최근 방송 리포트</strong>를 적극 활용하세요.</li>
             </ul>
-          </article>
+          </div>
 
-          <!-- 3.2 익명 후원자 실명 확인 -->
-          <article class="doc-card" id="ch3-anonymous-donor">
-            <h3 class="card-heading">2. '익명 후원자'의 실제 네이버 닉네임 확인 위치와 방송 매너</h3>
-            <p>
-              시청자가 치즈 후원 창에서 <em>[익명으로 후원]</em> 체크박스를 켜고 후원하면, 방송 화면과 채팅창에는 "익명의 후원자"로 표시됩니다. 하지만 스트리머는 이 사람이 누구인지 알 수 있을까요?
-            </p>
-
+          <div class="doc-card" id="ch4-anonymous-donor">
+            <h3 class="card-heading">2. '익명 후원자' 실제 닉네임 확인 위치와 방송 에티켓</h3>
             <div class="callout-box info">
               <div class="callout-icon">🔍</div>
               <div class="callout-body">
                 <strong>네이버 치지직 공식 시스템 정책:</strong>
                 <p>
-                  네이버 정책상 시청자가 익명을 켜더라도, 스트리머 전용 대시보드인 <strong>[치지직 스튜디오 > 후원 관리 > 후원 내역]</strong> 및 <strong>[리모컨 알림창]</strong>에는 해당 시청자의 <strong>실제 네이버 닉네임과 프로필 사진이 100% 실시간 노출</strong>됩니다!
+                  시청자가 <em>[익명으로 후원]</em>을 체크하더라도 채팅창·화면 알림에만 익명으로 표기될 뿐, 스트리머 본인의 <strong>[스튜디오 > 후원 관리 > 후원 내역] 및 [리모컨]에는 실제 네이버 닉네임과 프로필 사진이 100% 표시</strong>됩니다.
                 </p>
               </div>
             </div>
-
-            <h4 class="sub-heading">💡 센스 있는 스트리머의 리액션 화법</h4>
-            <p>
-              시청자가 굳이 익명을 켠 데에는 쑥스러움이나 조용한 응원 등의 이유가 있습니다. 따라서 방송에서 <em>"어? 철수님이네? 철수님 왜 익명 켜셨어요?"</em>라고 실명을 폭로하는 것은 시청자를 당황하게 만듭니다.
-            </p>
             <div class="snippet-box">
-              <div class="snippet-header">
-                <span>추천 리액션 멘트</span>
-              </div>
+              <div class="snippet-header"><span>💡 시청자를 배려하는 추천 리액션 멘트</span></div>
               <p class="snippet-content">
-                "익명의 후원자님 5,000치즈 후원 정말 감사드립니다! 사실 제 스튜디오 모니터엔 누군지 다 보이지만~ 우리 의리 지켜서 비밀로 해드릴게요! 익명님 고마워요!"
+                "익명의 후원자님 치즈 정말 감사합니다! 제 스튜디오 화면엔 누구신지 보이지만, 부끄러우실 수 있으니 우리끼리 비밀 지켜드릴게요! 고마워요 익명님!"
               </p>
             </div>
-          </article>
+          </div>
 
-          <!-- 3.3 위플랩 룰렛 연동 -->
-          <article class="doc-card" id="ch3-weflab-roulette">
-            <h3 class="card-heading">3. 위플랩(Weflab) 연동 치즈 룰렛 완벽 세팅</h3>
+          <div class="doc-card" id="ch4-prediction-vote">
+            <h3 class="card-heading">3. 치지직 공식 '승부예측' vs 실시간 채팅 '투표' 설정법</h3>
             <p>
-              치지직 공식 후원 시스템과 연동되는 대표적인 서드파티 룰렛 플랫폼인 <strong>위플랩(Weflab)</strong> 세팅 시 가장 많은 스트리머가 실수하는 핵심 포인트를 정리합니다.
+              방송 중 시청자 의견을 묻거나 승패 예측 콘텐츠를 열 때는 <strong>치지직 공식 내장 ‘승부예측’</strong>과 <strong>채팅 연동형 ‘투표 툴’</strong> 두 가지를 목적에 맞게 구분해 사용합니다.
             </p>
 
+            <h4 class="sub-heading">✅ 방법 A: 치지직 공식 내장 「통나무 파워 승부예측」 (스튜디오 기본 탑재)</h4>
+            <p>
+              시청자들이 보유한 채널 활동 포인트(통나무 파워)를 걸고 이번 판 승리/실패, 보스 클리어 여부 등을 예측해 배당률만큼 파워를 획득하는 <strong>치지직 공식 투표·예측 시스템</strong>입니다.
+            </p>
             <ol class="step-list">
               <li>
-                <div class="step-title">위플랩 치지직 계정 로그인 & 치즈 룰렛 활성화</div>
-                <p class="step-desc">
-                  위플랩 공식 사이트 접속 > 치지직 계정으로 간편 로그인 > 좌측 메뉴 <strong>[후원 관리] > [후원 알림]</strong> 진입 > <strong>[룰렛 후원 사용]</strong> 옵션을 활성화(체크)합니다.
-                </p>
+                <div class="step-title">사전 조건: 통나무 파워 ON</div>
+                <p class="step-desc"><code>치지직 스튜디오 > 채널/권한 관리 > 통나무 파워 관리</code>에서 채널 통나무 파워 사용이 <strong>ON</strong>이어야 열 수 있습니다.</p>
               </li>
               <li>
-                <div class="step-title">룰렛 항목 및 금액, 확률 세팅</div>
-                <p class="step-desc">
-                  [룰렛 후원 설정]으로 이동하여 최소 실행 금액(예: 1,000치즈 또는 3,000치즈)을 정하고, 당첨 항목(음료수 마시기, 노래 부르기, 애교, 꽝 등)의 확률 가중치를 입력합니다.
-                </p>
+                <div class="step-title">승부예측 오픈 (선택지 최대 10개)</div>
+                <p class="step-desc"><code>스튜디오 > 방송 관리 > 방송하기 > 빠른 설정 > [승부예측]</code> 클릭(브라우저 팝업 허용 필요) > 예측 제목, <strong>결과 항목(최대 10개)</strong>, 참여 가능 시간을 입력하고 <strong>[시작]</strong>을 누릅니다. 시청자는 채팅창 상단 배너에서 <code>10 ~ 10,000,000 파워</code>를 걸어 참여합니다.</p>
               </li>
               <li>
-                <div class="step-title">가장 중요한 URL 복사 (실수 방지!)</div>
+                <div class="step-title">마감 및 결과 정산 (규칙 숙지 필수!)</div>
                 <p class="step-desc">
-                  많은 분들이 메뉴의 [룰렛] 페이지에 있는 URL을 복사하여 OBS에 넣었다가 화면이 안 뜨는 문제를 겪습니다. <strong>반드시 [후원 관리] > [후원 알림] 상단에 있는 [후원 알림 URL]을 복사</strong>해야 룰렛과 도네이션이 정상 작동합니다!
-                </p>
-              </li>
-              <li>
-                <div class="step-title">OBS 브라우저 소스 등록</div>
-                <p class="step-desc">
-                  OBS 소스 목록 [+] > [브라우저] 추가 > URL에 복사한 [후원 알림 URL] 붙여넣기 > 너비 <strong>1920</strong>, 높이 <strong>1080</strong> 입력 > [종료할 때 소스 끄기] 체크 해제 후 확인.
+                  &bull; 시작된 승부예측은 도중 내용 수정이 불가하며, 동시에 <strong>1개만 진행</strong>할 수 있습니다.<br/>
+                  &bull; 참여 마감 후 <strong>24시간 이내에 정답 항목을 선택</strong>해야 분배율대로 정산됩니다 (24시간 미선택 또는 취소 시 전액 자동 반환).<br/>
+                  &bull; 직전 승부예측 종료 후 <strong>5분 뒤부터</strong> 새 승부예측을 다시 열 수 있습니다.
                 </p>
               </li>
             </ol>
 
-            <!-- Tool CTA Link -->
+            <h4 class="sub-heading">🗳️ 방법 B: 포인트 베팅 없는 일반 실시간 채팅 투표 & 시청자 추첨</h4>
+            <p>
+              단순히 오늘 먹을 메뉴나 다음 게임을 고르는 일반 설문 투표(포인트 차감 없음)나 채팅 참여자 랜덤 추첨은 치지직 스튜디오에 별도 설문 위젯이 내장되어 있지 않으므로, 치지직 오픈 API/채팅 연동 웹 도구(<strong>CHZZK VOTE, 치표소, 아인봇</strong> 등)에 로그인 후 제공되는 오버레이 URL을 OBS 브라우저 소스로 띄워 <code>!투표 1</code> 형태로 집계합니다.
+            </p>
+          </div>
+
+          <div class="doc-card" id="ch4-roulette-guide">
+            <h3 class="card-heading">4. 치지직 '룰렛' 완벽 가이드 (공식 후원 범위 vs 위플랩 · 챗봇 · 무료 돌림판)</h3>
+
+            <div class="callout-box info">
+              <div class="callout-icon">📌</div>
+              <div class="callout-body">
+                <strong>[정확한 팩트체크] 치지직 스튜디오 공식 후원 기능 범위:</strong>
+                <p>
+                  치지직 스튜디오가 기본 내장하여 공식 제공하는 후원은 <strong>채팅 후원 · 영상 후원 · 미션 후원 · 파티 후원</strong> 4가지입니다. 사행성 방지 가이드라인 등으로 인해 스튜디오 자체에 기본 내장된 '공식 치즈 룰렛'은 없으며, 스트리머 상황에 따라 아래 <strong>3가지 표준 방식</strong>으로 룰렛을 운영합니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>룰렛 운영 방식</th>
+                    <th>사용 가능 등급</th>
+                    <th>작동 원리 및 세팅 핵심</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>① 공식 치즈 연동 오버레이<br/>(위플랩 · 아인봇 · 뚜봇)</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">전 등급 가능<br/>(프로·챌린저·파트너 필수 방식)</strong></td>
+                    <td>결제는 100% <strong>치지직 공식 '치즈'</strong>로 받고, 후원 신호만 서드파티 오버레이가 감지해 돌림판을 돌립니다. 외부 결제창을 쓰지 않아 <strong>프로 이상 등급의 서드파티 후원 금지 규정에 위배되지 않습니다.</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>② 외부 후원 플랫폼 룰렛<br/>(투네이션 등)</strong></td>
+                    <td><strong>루키(Rookie) 전용</strong><br/><span class="sub-th">(프로 이상 전면 금지)</span></td>
+                    <td>투네이션 <code>[통합 알림창 > 룰렛 후원 알림]</code>에서 최대 20개 항목·확률 합 100%로 생성. 프로 전환 즉시 배너와 위젯을 모두 제거해야 합니다.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>③ 무설치 무료 방송용 룰렛<br/>(에러레저 돌림판 · 구슬 레이스)</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">전 등급 100% 무료</strong></td>
+                    <td>후원 금액과 무관하게 벌칙, 시참 당첨자, 점심 메뉴를 즉석에서 추첨할 때 URL 하나로 즉시 실행합니다 (<code>?stream=true</code> OBS 모드 지원).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="sub-heading">⚙️ 가장 많이 쓰는 '위플랩(Weflab) 치즈 룰렛' 1분 실수 방지 세팅</h4>
+            <ol class="step-list">
+              <li>
+                <div class="step-title">위플랩 치지직 로그인 & 룰렛 후원 활성화</div>
+                <p class="step-desc">위플랩 접속 > 치지직 계정 연동 > 좌측 <strong>[후원 관리] > [후원 알림]</strong>에서 <strong>[룰렛 후원 사용]</strong>을 켠 뒤, [룰렛 후원 설정]에서 치즈 단가(예: 1,000치즈)와 항목별 확률 가중치를 입력합니다.</p>
+              </li>
+              <li>
+                <div class="step-title">핵심 주의: URL 복사 위치!</div>
+                <p class="step-desc">메뉴의 별도 [룰렛] 페이지 주소가 아니라, 반드시 <strong>[후원 관리 > 후원 알림] 최상단의 [후원 알림 URL]</strong>을 복사해 OBS 브라우저 소스(1920×1080)에 넣어야 치즈 후원 시 룰렛이 정상 작동합니다.</p>
+              </li>
+            </ol>
+
+            <div class="callout-box warning">
+              <div class="callout-icon">⚖️</div>
+              <div class="callout-body">
+                <strong>치지직 사행성 콘텐츠 가이드라인 주의:</strong>
+                <p>
+                  유료 후원 룰렛 결과에 따라 현금, 고액 상품권·기프티콘 등 금전적 재화를 확률적으로 지급하는 행위는 <strong>사행심 조장 운영정책 위반</strong>으로 제재될 수 있습니다. 룰렛 보상은 노래, 애교, 인게임 벌칙, 방종 연장 등 건전한 방송 리액션 미션으로 구성하세요.
+                </p>
+              </div>
+            </div>
+
             <div class="inline-cta-banner">
               <div class="cta-info">
                 <span class="cta-tag">추천 도구</span>
-                <strong>악성 어그로나 분탕 시청자가 걱정되시나요?</strong>
-                <p>치지직 다중 방송 제재 이력을 실시간 교차 검증하는 무료 검지직 레이더를 켜두세요.</p>
+                <strong>후원 연동 없이 지금 바로 돌릴 깔끔한 벌칙 돌림판·구슬 추첨기가 필요하다면?</strong>
+                <p>로그인·설치 없이 1초 만에 실행되는 에러레저 돌림판 & 7,200px 구슬 레이스를 사용해 보세요.</p>
               </div>
-              <a href="/bzzk" class="cta-btn">🛡️ 검지직 보안 레이더 열기 →</a>
+              <a href="/games/marble-roulette" class="cta-btn">🔮 구슬 레이스 룰렛 열기 →</a>
             </div>
-          </article>
+          </div>
         </section>
 
         <hr class="doc-divider" />
 
         <!-- ==================================================================
-             CHAPTER 4
+             CHAPTER 5: 채팅 치안 · 매니저 권한 · 방송 사고/분탕 방어
              ================================================================== -->
-        <section class="doc-section" id="chapter-4">
+        <section class="doc-section" id="chapter-5">
           <div class="section-badge-row">
-            <span class="section-num-tag">CHAPTER 04</span>
-            <span class="section-topic-tag">OSMU WORKFLOW & SURVIVAL</span>
+            <span class="section-num-tag">CHAPTER 05</span>
+            <span class="section-topic-tag">MODERATION ROLES, CLEANBOT & PRIVACY</span>
           </div>
-          <h2 class="section-title">원소스 멀티유즈(OSMU) 영상 편집 & 방송 생존학</h2>
+          <h2 class="section-title">채팅창 치안 · 매니저 권한 분리 · 신상 유출(도킹) 완벽 방어</h2>
           <p class="section-desc">
-            생방송만 켜놓는 스트리머는 알고리즘의 유입을 받기 어렵습니다. 생방송 1회의 원본으로 유튜브 롱폼 1편, 쇼츠 3편을 쏟아내는 OSMU(One Source Multi-Use) 파이프라인과 스트리머 필수 생존 지식을 전수합니다.
+            초보 스트리머가 시청자에게 무심코 '채널 관리자' 권한을 줬다가 스트림 키나 다시보기가 테러당하는 사고가 빈번합니다. 공식 권한 체계를 정확히 이해하고 안전한 방송 방어막을 구축하세요.
           </p>
 
-          <!-- 4.1 영상 편집 프로그램 비교 -->
-          <article class="doc-card" id="ch4-editor-comparison">
-            <h3 class="card-heading">1. 영상 편집 프로그램 3대장 선택 가이드</h3>
+          <div class="doc-card" id="ch5-mod-roles">
+            <h3 class="card-heading">1. 채널 관리자 vs 채팅 운영자 공식 권한 차이 (필독!)</h3>
+            <p>
+              <code>치지직 스튜디오 > 채널/권한 관리 > 권한 관리</code>에서 네이버 게임 닉네임 또는 UID로 매니저를 임명할 때, 두 등급의 권한 차이는 하늘과 땅 차이입니다:
+            </p>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>구분</th>
+                    <th>채널 관리자 (종합 매니저)</th>
+                    <th>채팅 운영자 (일반 채팅 매니저)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>접근 가능 메뉴</strong></td>
+                    <td>수익·내 정보·탈퇴를 제외한 <strong>거의 모든 스튜디오 메뉴</strong></td>
+                    <td><strong>오직 [활동 제한] 메뉴만 접근 가능</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>주요 권한 범위</strong></td>
+                    <td>&bull; <strong>라이브 스트림 키 조회 및 재발급</strong><br/>&bull; 다시보기/동영상 업로드·수정·삭제<br/>&bull; <strong>타인에게 채널 권한 추가/삭제</strong><br/>&bull; 방송 정보 변경 및 채팅 제재</td>
+                    <td>&bull; 실시간 악성 채팅 블라인드(가리기)<br/>&bull; 분탕 시청자 임시 제한(채금) 및 활동 제한(강퇴)<br/>&bull; 활동 제한 해제 요청 처리</td>
+                  </tr>
+                  <tr>
+                    <td><strong>추천 임명 대상</strong></td>
+                    <td><strong style="color: #f87171;">본인 부계정 또는 소속사·실제 지인 스태프 한정</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">시청자 중 선발한 일반 방송 매니저 (강력 권장)</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch5-cleanbot-chat">
+            <h3 class="card-heading">2. AI 클린봇 · 금지어 · 자동 연장 임시제한 활용법</h3>
+            <ul class="styled-list">
+              <li><strong>AI 클린봇 활성화:</strong> <code>스튜디오 > 채널 관리 > 채팅 설정</code>에서 클린봇을 켜두면 욕설·비속어가 실시간으로 자동 블라인드 처리됩니다 (실제로 치지직 전체 제재의 약 90% 이상을 AI 클린봇이 1차 방어합니다).</li>
+              <li><strong>금지어 & 채팅 모드 제어:</strong> 타 스트리머 비하 은어나 분쟁 유도 키워드는 <strong>[금지어]</strong>에 직접 등록하고, 갑작스러운 좌표 찍기(레이드 테러) 발생 시 스튜디오 빠른 설정에서 즉시 <strong>[팔로워 전용(예: 10분 이상)]</strong> 또는 <strong>[실명 인증 시청자 전용]</strong> 모드로 전환하세요.</li>
+              <li><strong>임시 제한 시간 자동 연장 시스템:</strong> 치지직은 동일 시청자가 반복해서 임시 제한(채금)을 받을 경우 횟수에 따라 제한 시간이 길어지도록 개선되어(1회 30초 ~ 반복 누적 시 최대 1시간), 상습 어그로 계정을 효과적으로 억제합니다.</li>
+            </ul>
+          </div>
+
+          <div class="doc-card" id="ch5-privacy-defense">
+            <h3 class="card-heading">3. 초보 스트리머 신상 유출(도킹) 방지 5대 철칙</h3>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="fi-icon">🔕</div>
+                <div class="fi-title">1. Windows 방해 금지 모드 ON</div>
+                <div class="fi-desc">방송 전 윈도우 우측 하단 알림 센터에서 <strong>[방해 금지]</strong>를 켜 카카오톡 실명 팝업, 이메일 미리보기 노출을 원천 차단하세요.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🌐</div>
+                <div class="fi-title">2. 방송 전용 브라우저 프로필 분리</div>
+                <div class="fi-desc">크롬/엣지에서 개인 계정이 아닌 '방송용 새 프로필'을 만들어 북마크바(<code>Ctrl+Shift+B</code>)와 주소창 자동완성 기록 노출을 막으세요.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">⏸️</div>
+                <div class="fi-title">3. '잠시 가림' 장면 단축키 지정</div>
+                <div class="fi-desc">로그인, 본인인증, 배달앱 주문, 스팀 결제를 할 때는 반드시 OBS 단축키로 '화면 가림(BRB)' 장면으로 먼저 전환하는 습관을 들이세요.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🎮</div>
+                <div class="fi-title">4. 디스코드·스팀 스트리머 모드</div>
+                <div class="fi-desc">디스코드 설정 > [스트리머 모드]를 켜두면 OBS가 실행 중일 때 자동으로 초대 코드·계정 태그·알림음을 숨겨줍니다.</div>
+              </div>
+            </div>
+
+            <div class="inline-cta-banner">
+              <div class="cta-info">
+                <span class="cta-tag">실시간 방어 레이더</span>
+                <strong>여러 방송을 돌며 동시다발로 분탕을 치는 악성 계정을 미리 파악하고 싶다면?</strong>
+                <p>최근 48시간 치지직 채팅 기상도와 다중 채널 제재 계정을 분석하는 검지직(Bzzk) 레이더를 확인하세요.</p>
+              </div>
+              <a href="/bzzk" class="cta-btn">🛡️ 검지직 48h 제재 레이더 열기 →</a>
+            </div>
+          </div>
+        </section>
+
+        <hr class="doc-divider" />
+
+        <!-- ==================================================================
+             CHAPTER 6: 팬덤 커뮤니티 운영 — 디스코드 vs 네이버 팬카페
+             ================================================================== -->
+        <section class="doc-section" id="chapter-6">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 06</span>
+            <span class="section-topic-tag">COMMUNITY STRATEGY: DISCORD VS NAVER CAFE</span>
+          </div>
+          <h2 class="section-title">팬덤 커뮤니티 설계: 디스코드(Discord) vs 네이버 팬카페 완벽 비교</h2>
+          <p class="section-desc">
+            방송 외 시간에 공지를 올리고 팬들과 소통할 거점을 만들 때, 많은 스트리머가 초기에 가볍게 <strong>디스코드</strong>로 시작했다가 채널이 성장하면 <strong>네이버 팬카페</strong>로 메인 거점을 옮깁니다. 두 플랫폼의 명확한 장단점과 '친목질' 방어 노하우를 정리합니다.
+          </p>
+
+          <div class="doc-card" id="ch6-discord-pros">
+            <h3 class="card-heading">1. 디스코드를 쓰는 이유: 즉각적인 알림과 '시참' 음성 채팅</h3>
+            <ul class="styled-list">
+              <li><strong>5분 만의 초간편 개설 & 뱅온 알림:</strong> 복잡한 게시판 디자인 없이 서버 템플릿 하나로 즉시 개설할 수 있으며, 치지직 알림 봇을 연결해 방송이 켜지자마자 모바일 푸시(<code>@everyone</code>)를 쏠 수 있습니다.</li>
+              <li><strong>시참(시청자 참여) 게임의 대체 불가능한 강점:</strong> 리그 오브 레전드 내전, 발로란트, 배틀그라운드, 리썰 컴퍼니 등 시청자와 같은 파티로 게임을 진행할 때 <strong>대기실 음성 채널 → 생방송 파티 음성 채널로 시청자를 드래그해 즉시 합류</strong>시킬 수 있는 최고의 도구입니다.</li>
+            </ul>
+          </div>
+
+          <div class="doc-card" id="ch6-discord-clique">
+            <h3 class="card-heading">2. 디스코드의 최대 고질병: '친목질'은 왜 위험하며 어떻게 막을까?</h3>
+            <div class="callout-box warning">
+              <div class="callout-icon">🚧</div>
+              <div class="callout-body">
+                <strong>왜 디스코드에서는 '친목질(시청자 간 사적 친목)'이 쉽게 생길까요?</strong>
+                <p>
+                  디스코드는 본질적으로 <strong>24시간 열려 있는 실시간 단체 메신저</strong>입니다. 스트리머가 방송을 끈 새벽이나 낮 시간에도 고정 시청자들끼리 잡담방과 음성방에 모여 매일 수다를 떨다 보면, 자연스럽게 그들만의 은어·서열·사적 DM 교류가 생깁니다. 결국 <strong>새로 유입된 시청자가 생방송 채팅창에서 소외감("고인물 방이네")을 느끼고 이탈</strong>하거나, 시청자 간 다툼이 방송으로 번지는 치명적인 원인이 됩니다.
+                </p>
+              </div>
+            </div>
+
+            <h4 class="sub-heading">🛡️ 디스코드 운영 시 친목질 원천 차단 세팅법</h4>
+            <ul class="styled-list">
+              <li><strong>자유 잡담 텍스트 채널 과감히 없애기:</strong> 디스코드를 열더라도 <code>#공지사항</code>, <code>#방송알림</code>(스트리머만 글쓰기 권한 허용)과 <strong>시참 진행 시간에만 열리는 <code>🔊 시참 대기/게임 음성방</code></strong>만 남겨두면 친목질의 95%가 사라집니다.</li>
+              <li><strong>명확한 규칙 공지:</strong> <em>"타 시청자 닉네임 언급 금지, 시청자 간 개인 DM 및 별도 디코방 개설 금지"</em>를 서버 규칙 첫 줄에 명시하세요.</li>
+            </ul>
+          </div>
+
+          <div class="doc-card" id="ch6-naver-cafe">
+            <h3 class="card-heading">3. 많은 스트리머가 결국 '네이버 팬카페'로 정착하는 이유 & 공식 연동법</h3>
+            <p>
+              치지직 생태계에서 방송 규모가 커질수록 스트리머들이 <strong>네이버 카페(크리에이터 카페)</strong>를 메인 본진으로 선택하는 데에는 확실한 이유가 있습니다:
+            </p>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="fi-icon">🗂️</div>
+                <div class="fi-title">한눈에 보이는 콘텐츠 아카이빙</div>
+                <div class="fi-desc">채팅처럼 위로 흘러가 묻히지 않고 주간 방송 편성표, 팬아트, 클립 추천, 게임 건의가 게시판별로 깔끔하게 누적되어 방송 중 '카페 탐방' 콘텐츠로 쓰기 완벽합니다.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🔗</div>
+                <div class="fi-title">치지직 공식 직결 연동 (크리에이터 카페)</div>
+                <div class="fi-desc">별도 가입 없이 시청자가 쓰던 네이버 ID 그대로 가입하며, 치지직 라이브 방송 중 표시·최신 다시보기·클립이 팬카페 홈에 실시간으로 자동 연결됩니다.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🧹</div>
+                <div class="fi-title">친목질이 구조적으로 억제됨</div>
+                <div class="fi-desc">실시간 단체 수다방이 아닌 <em>'시청자 ➔ 스트리머에게 쓰는 게시글'</em> 구조이므로 시청자끼리 뭉치는 친목질이 훨씬 적고 건전한 팬덤 문화가 유지됩니다.</div>
+              </div>
+            </div>
+
+            <h4 class="sub-heading">⚙️ 치지직 채널 ↔ 네이버 팬카페 공식 연동 순서</h4>
+            <ol class="step-list">
+              <li>
+                <div class="step-title">카페 주제를 '스트리머/유튜버 팬카페'로 설정</div>
+                <p class="step-desc">네이버 카페 개설 후 <strong>[카페 관리 > 기본 정보]</strong>에서 카페 주제를 <strong>[팬 카페 > 스트리머/유튜버]</strong>로 지정해야 치지직 공식 연동 메뉴가 활성화됩니다.</p>
+              </li>
+              <li>
+                <div class="step-title">치지직 채널 연결 & 소셜 링크 등록</div>
+                <p class="step-desc">카페 관리 또는 치지직 스튜디오 채널 설정에서 내 치지직 채널을 연결하고, 스튜디오 채널 소개의 <strong>소셜 링크</strong>에도 팬카페 주소를 등록합니다. 연동 후에는 스트리머가 <strong>크리에이터 모드(PICK·좋아요·댓글 표시)</strong>를 쓸 수 있고, 팬들도 치지직 구독·팔로우 인증을 카페 프로필에 연동할 수 있습니다.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="doc-card" id="ch6-community-matrix">
+            <h3 class="card-heading">4. [결론] 디스코드 vs 네이버 팬카페 비교 & 추천 하이브리드 공식</h3>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>비교 항목</th>
+                    <th>네이버 팬카페 (크리에이터 카페)</th>
+                    <th>디스코드 (Discord)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>핵심 강점</strong></td>
+                    <td><strong>공지·팬아트·클립 한눈에 정리, 치지직 공식 직결 연동</strong></td>
+                    <td><strong>실시간 방송 푸시 알림, 시참(파티 게임) 음성 채팅</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>친목질 발생 위험</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">낮음</strong> (스트리머 중심 게시판 구조)</td>
+                    <td><strong style="color: #f87171;">매우 높음</strong> (자유 채팅방 방치 시 고인물화 주의)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>시청자 진입 장벽</strong></td>
+                    <td>매우 낮음 (치지직과 동일한 네이버 계정 즉시 사용)</td>
+                    <td>게이머에겐 익숙하나 라이트 시청자에겐 별도 앱 진입 장벽 존재</td>
+                  </tr>
+                  <tr>
+                    <td><strong>실전 추천 역할</strong></td>
+                    <td><strong>메인 팬덤 본진</strong> (공지·편성표·팬아트·카페 탐방)</td>
+                    <td><strong>기능성 보조 서버</strong> (뱅온 알림 + 시참 음성방 전용)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="inline-cta-banner">
+              <div class="cta-info">
+                <span class="cta-tag">커뮤니티 필수템</span>
+                <strong>팬카페와 디스코드 공지방에 올릴 깔끔한 주간 방송 시간표가 필요하신가요?</strong>
+                <p>포토샵 없이 10초 만에 고화질 PNG 이미지와 디스코드 마크다운을 동시에 뽑아주는 편성표 스튜디오를 써보세요.</p>
+              </div>
+              <a href="/schedule" class="cta-btn">📅 방송 편성표 스튜디오 열기 →</a>
+            </div>
+          </div>
+        </section>
+
+        <hr class="doc-divider" />
+
+        <!-- ==================================================================
+             CHAPTER 7: 수익화 & 2026년 4단계 등급 정책
+             ================================================================== -->
+        <section class="doc-section" id="chapter-7">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 07</span>
+            <span class="section-topic-tag">MONETIZATION & 4-TIER SYSTEM (2026)</span>
+          </div>
+          <h2 class="section-title">치지직 수익화 & 4단계 스트리머 등급 완벽 정리 (루키 · 프로 · 챌린저 · 파트너)</h2>
+          <p class="section-desc">
+            2026년 11월 개편으로 신설된 <strong>‘챌린저(Challenger)’</strong> 등급을 포함하여, 치지직의 공식 4단계 등급 조건·정산율·혜택과 프로 전환 시 반드시 지켜야 할 동시송출·서드파티 배너 금지 규정을 정리합니다.
+          </p>
+
+          <div class="doc-card" id="ch7-toonation-cheese">
+            <h3 class="card-heading">1. 루키 시절 투네이션 vs 공식 네이버 치즈의 차이</h3>
+            <p>
+              방송 첫날 부여되는 <strong>루키(Rookie)</strong> 등급에서는 타 플랫폼(유튜브·SOOP 등) 동시송출이 자유롭고 외부 서드파티 후원(투네이션 등) 사용이 허용됩니다. 초기 루키 스트리머들은 낮은 플랫폼 수수료와 동시송출 통합 알림을 위해 투네이션을 병행하기도 하지만, <strong>팔로워 150명 달성 후 프로(Pro)로 전환하면 네이버페이(NPay) 원클릭 결제 접근성과 정기 구독·이모티콘·광고 수익 배분이 열리므로</strong> 프로 전환이 본격적인 성장의 출발점이 됩니다. 또한 시청자들이 미션 참여로 모은 무료 <strong>‘치즈팜’ 치즈(유효기간 6개월)</strong> 후원도 받을 수 있습니다.
+            </p>
+          </div>
+
+          <div class="doc-card" id="ch7-four-tiers">
+            <h3 class="card-heading">2. 치지직 공식 4단계 등급 조건 & 혜택 비교표 (2026.11 최신 기준)</h3>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>구분</th>
+                    <th>루키 (Rookie)</th>
+                    <th>프로 (Pro)</th>
+                    <th>챌린저 (Challenger) <span class="sub-th">신설</span></th>
+                    <th>파트너 (Partner)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>달성 / 신청 조건</strong></td>
+                    <td>채널 개설 즉시 기본 부여</td>
+                    <td>&bull; 팔로워 <strong>150명+</strong><br/>&bull; 최근 1년 누적 시청자 <strong>500명+</strong><br/>&bull; 최근 1년 방송 <strong>20시간+</strong><br/><span class="sub-th">(네이버 2단계 인증 필수, 충족 즉시 신청 전환)</span></td>
+                    <td>&bull; <strong>프로 등급</strong> 대상 분기(3개월) 공모 심사<br/>&bull; 3개월 평균 동시시청 <strong>150명+</strong><br/>&bull; 월평균 방송 <strong>60시간+</strong> (3개월 180h+)<br/><span class="sub-th">(정량 + 콘텐츠 활동 정성 심사)</span></td>
+                    <td>치지직 별도 공식 초청 및 전담 파트너십 계약 심사</td>
+                  </tr>
+                  <tr>
+                    <td><strong>후원 수익 배분율</strong></td>
+                    <td><strong>60%</strong></td>
+                    <td><strong>70%</strong></td>
+                    <td><strong>70%</strong> (프로와 동일)</td>
+                    <td><strong style="color: var(--doc-cyan);">80%</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>구독 · 이모티콘 · 광고 배분</strong></td>
+                    <td>미지원</td>
+                    <td><strong>전면 지원</strong></td>
+                    <td><strong>전면 지원 + 스트리머샵 확대</strong></td>
+                    <td><strong>최상위 지원</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>핵심 추가 혜택</strong></td>
+                    <td>동시송출 및 외부 후원 위젯 자유 허용</td>
+                    <td>프로 인증 마크, 빠른 다시보기 제공</td>
+                    <td>&bull; <strong style="color: var(--doc-cyan);">제작 지원금 회당 최대 1천만 / 연 최대 3천만 원(실비)</strong><br/>&bull; 전용 챌린저 마크 & 희망 채널명 지원<br/>&bull; 공식 대회·마케팅 우선 검토</td>
+                    <td>전담 매니지먼트, 최고 수준 제작·행사 지원</td>
+                  </tr>
+                  <tr>
+                    <td><strong>VOD 보관 기간</strong></td>
+                    <td>30일 (100명 미만 7일)</td>
+                    <td>60일 (100명 미만 14일)</td>
+                    <td><strong>365일 (1년 · 다운로드 7회)</strong></td>
+                    <td><strong>영구 보관</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch7-pro-rules">
+            <h3 class="card-heading">3. 프로 · 챌린저 · 파트너 전환 시 필수 준수 정책 & 저작권 수칙</h3>
+            <div class="callout-box danger">
+              <div class="callout-icon">🚨</div>
+              <div class="callout-body">
+                <strong>[정지·권한 박탈 주의] 프로 이상 등급 2대 금지 사항:</strong>
+                <p>
+                  <strong>1) 타 플랫폼 동시송출 금지:</strong> 프로·챌린저·파트너 스트리머는 유튜브, SOOP, 트위치 등 타 플랫폼과의 동시송출이 공식 금지됩니다 (다시 동시송출을 원할 경우 <code>스튜디오 > 내 정보</code>에서 루키 등급으로 직접 전환해야 함).<br/>
+                  <strong>2) 외부 서드파티 후원 배너 전면 금지:</strong> 프로 전환 즉시 화면 오버레이 및 채널 하단 소개란에 남겨둔 <strong>투네이션·트윕 등 외부 결제 후원 링크와 배너 이미지를 반드시 모두 삭제</strong>해야 합니다. (단, 공식 치즈 후원과 연동되는 위플랩·아인봇 오버레이는 허용됩니다.)
+                </p>
+              </div>
+            </div>
+
+            <ul class="styled-list">
+              <li><strong>같이보기 & 같이보기+ 저작권:</strong> 허가되지 않은 영화·애니·TV 중계 무단 송출은 즉시 정지 사유입니다. 스튜디오에서 이용약관 동의 후 공식 제공하는 <strong>[같이보기+]</strong> 대상 콘텐츠(공식 중계권 확보 대형 스포츠·프로그램)만 안전하게 함께 시청하세요.</li>
+              <li><strong>안전한 무료 BGM 추천:</strong> 유튜브 편집까지 고려한다면 생방송 기본 배경음악은 <code>YouTube 오디오 보관함(귀속 표시 불필요 필터)</code>, <code>NCS (NoCopyrightSounds)</code> 등 검증된 로열티 프리 음원을 사용하세요.</li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="doc-divider" />
+
+        <!-- ==================================================================
+             CHAPTER 8: OSMU 영상 편집 · VOD 보관 기한 · 통나무 파워
+             ================================================================== -->
+        <section class="doc-section" id="chapter-8">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 08</span>
+            <span class="section-topic-tag">OSMU EDITING, VOD RETENTION & TONGNAMU POWER</span>
+          </div>
+          <h2 class="section-title">OSMU 영상 편집 파이프라인 · 4단계 VOD 보관 기한 · 통나무 파워</h2>
+          <p class="section-desc">
+            생방송만 켜두면 신규 시청자 유입이 정체됩니다. 생방송 1회로 롱폼과 쇼츠를 뽑아내는 실전 편집 워크플로우와 자동 삭제되기 전에 꼭 챙겨야 할 최신 VOD 보관 규정을 확인하세요.
+          </p>
+
+          <div class="doc-card" id="ch8-editor-comparison">
+            <h3 class="card-heading">1. 스트리머 영상 편집 프로그램 3대장 비교</h3>
             <div class="table-responsive">
               <table class="doc-table">
                 <thead>
                   <tr>
                     <th>프로그램</th>
-                    <th>비용 / 라이선스</th>
-                    <th>주요 특징 및 장점</th>
-                    <th>추천 대상 스트리머</th>
+                    <th>비용</th>
+                    <th>핵심 강점</th>
+                    <th>추천 대상</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>캡컷 PC (CapCut)</strong></td>
                     <td>무료 (일부 Pro 유료)</td>
-                    <td>AI 자동 음성 자막 생성, 풍부한 무료 숏폼 템플릿, 초고속 렌더링</td>
-                    <td><strong>1인 쇼츠/릴스 제작자, 입문자 강력 추천</strong></td>
+                    <td>한국어 AI 자동 자막 인식률 우수, 쇼츠 특화 효과·템플릿, 가벼운 구동</td>
+                    <td><strong>직접 쇼츠·릴스를 빠르게 뽑는 1인 입문 스트리머</strong></td>
                   </tr>
                   <tr>
                     <td><strong>다빈치 리졸브 (DaVinci)</strong></td>
                     <td>완전 무료 (워터마크 없음)</td>
-                    <td>할리우드급 색보정, 고성능 페어라이트 오디오 편집, 안정적 컷편집</td>
-                    <td><strong>유튜브 롱폼 중심의 장기 운영 스트리머</strong></td>
+                    <td>4트랙 분리 오디오 편집(Fairlight) 강력, 평생 구독료 부담 제로</td>
+                    <td><strong>유튜브 롱폼 편집까지 직접 다듬는 장기 운영자</strong></td>
                   </tr>
                   <tr>
                     <td><strong>프리미어 프로 (Premiere)</strong></td>
-                    <td>월간 정기 구독료 발생</td>
-                    <td>포토샵/애프터이펙트 연동, Adobe 생태계와의 높은 호환성을 중요하게 보는 전문 편집 워크플로우</td>
-                    <td><strong>Adobe 제품군 연동 및 전문 편집 워크플로우를 구성할 분</strong></td>
+                    <td>월 구독제</td>
+                    <td>포토샵 썸네일·애프터이펙트 연동 및 국내 편집자 외주 프로젝트 호환 1위</td>
+                    <td><strong>전문 편집자와 협업하거나 Adobe 툴에 익숙한 분</strong></td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </article>
+          </div>
 
-          <!-- 4.2 추천 OSMU 워크플로우 예시 -->
-          <article class="doc-card" id="ch4-five-step-pipeline">
-            <h3 class="card-heading">2. 추천 OSMU 워크플로우 예시 (생방송 1회 ➔ 롱폼 & 쇼츠)</h3>
-            <p>
-              생방송을 마친 뒤 원본 전체를 무작정 다시 보려면 시간과 체력 소모가 큽니다. 방송 내용과 분량에 따라 숏폼은 0개가 나올 수도 있고 2개 혹은 10개가 나올 수도 있으므로, 아래 5단계는 <strong>가장 효율적인 추천 워크플로우 예시</strong>로 참고하세요:
-            </p>
-
+          <div class="doc-card" id="ch8-five-step-pipeline">
+            <h3 class="card-heading">2. 생방송 1회 ➔ 롱폼 & 3사 숏폼 5단계 OSMU 워크플로우</h3>
             <div class="timeline-container">
               <div class="timeline-step">
                 <div class="tl-marker">1</div>
                 <div class="tl-content">
-                  <h4>STEP 1: 생방송 중 하이라이트 순간 타임스탬프 기록</h4>
-                  <p>
-                    치지직 스튜디오의 [클립 만들기] 버튼을 활용하거나, 메모장에 <code>1:24:10 보스전 레전드 역전</code> 같이 시간대를 즉시 메모해 둡니다.
-                  </p>
+                  <h4>STEP 1: 방송 중 실시간 타임스탬프 & 클립 마킹</h4>
+                  <p>웃긴 장면이 터진 직후 스튜디오 [클립]을 따거나 메모장에 <code>1:42:15 보스전 역전승</code>처럼 시간만 적어두어도 편집 시간이 70% 단축됩니다.</p>
                 </div>
               </div>
-
               <div class="timeline-step">
                 <div class="tl-marker">2</div>
                 <div class="tl-content">
-                  <h4>STEP 2: 유튜브 메인 롱폼 1차 컷편집 (추천 길이: 8~12분)</h4>
-                  <p>
-                    타임스탬프로 체크해 둔 하이라이트 구간 위주로 오디오 파형이 비는 구간을 쳐내고 인트로 5초 훅(Hook)을 배치합니다. (8~12분은 시청 지속 시간을 유지하기 좋은 실전 추천 가이드라인입니다.)
-                  </p>
+                  <h4>STEP 2: 메인 롱폼 컷편집 & 재생목록 정리 (권장 8~12분)</h4>
+                  <p>무음 구간을 덜어내고 초반 5초 하이라이트 훅(Hook)을 배치합니다. 치지직 채널에 업로드한 영상들도 <code>스튜디오 > 콘텐츠 관리 > 동영상 재생목록</code>(채널당 최대 100개)으로 묶어두면 정주행 시청 시간이 크게 늘어납니다.</p>
                 </div>
               </div>
-
               <div class="timeline-step">
                 <div class="tl-marker">3</div>
                 <div class="tl-content">
-                  <h4>STEP 3: 킬러 파트 숏폼 클립 추출 (유동적 분량)</h4>
-                  <p>
-                    완성된 영상 중 기승전결이 가장 뚜렷하거나 빵 터지는 리액션 구간을 숏폼용으로 추출합니다. (방송 내용과 재미 요소에 따라 쇼츠 1~2편 혹은 그 이상 자유롭게 제작 가능)
-                  </p>
+                  <h4>STEP 3: 30~55초 킬러 리액션 구간 추출</h4>
+                  <p>기승전결이 명확한 하이라이트 1~3개를 골라 1080×1920(9:16) 세로 시퀀스로 분리합니다.</p>
                 </div>
               </div>
-
               <div class="timeline-step">
                 <div class="tl-marker">4</div>
                 <div class="tl-content">
-                  <h4>STEP 4: 9:16 세로 화면 스마트 리프레이밍</h4>
-                  <p>
-                    캡컷이나 프리미어에서 1080x1920 세로 캔버스를 열고, <strong>상단에는 웹캠 얼굴 확대, 하단에는 인게임 핵심 화면 및 굵은 자막</strong>을 상하 2단으로 재배치합니다.
-                  </p>
+                  <h4>STEP 4: 상하 2단 리프레이밍 & 큼직한 핵심 자막</h4>
+                  <p>상단 35%에 캠/버튜버 표정 클로즈업, 하단 65%에 인게임 화면과 가독성 높은 굵은 자막을 배치합니다.</p>
                 </div>
               </div>
-
               <div class="timeline-step">
                 <div class="tl-marker">5</div>
                 <div class="tl-content">
-                  <h4>STEP 5: 유튜브 쇼츠, 인스타 릴스, 틱톡 3사 동시 업로드</h4>
-                  <p>
-                    생성된 9:16 영상을 유튜브 쇼츠, 인스타그램 릴스, 틱톡 3개 플랫폼에 동일하게 게시하여, 잠재 시청자를 내 치지직 생방송으로 유입시킵니다.
-                  </p>
+                  <h4>STEP 5: 유튜브 쇼츠 · 인스타 릴스 · 틱톡 동시 배포</h4>
+                  <p>하나의 9:16 MP4 파일을 3대 숏폼 플랫폼에 동시 업로드하고 고정 댓글·프로필에 치지직 채널과 팬카페를 연결합니다.</p>
                 </div>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- 4.3 VOD 공식 보관 기한 규정 -->
-          <article class="doc-card" id="ch4-vod-retention">
-            <h3 class="card-heading">3. 치지직 다시보기(VOD) 공식 보관 기한 규정 (2025년 11월 5일 개정)</h3>
+          <!-- Keep id="ch4-vod-retention" for full backward anchor compatibility -->
+          <div class="doc-card" id="ch4-vod-retention">
+            <h3 class="card-heading">3. 치지직 다시보기(VOD) 공식 보관 기한표 (4단계 등급 완전 반영)</h3>
             <div class="callout-box danger">
               <div class="callout-icon">🚨</div>
               <div class="callout-body">
-                <strong>[영구 삭제 주의] 치지직 VOD 공식 보관 만료 정책:</strong>
+                <strong>[복구 불가 주의] 만료된 다시보기는 서버에서 영구 파기됩니다:</strong>
                 <p>
-                  네이버 치지직의 다시보기(VOD)는 무제한 보관되지 않으며, 공식 정책(2025.11.5 개정)에 따라 스트리머 등급 및 해당 영상의 누적 시청자 수, 게시 여부에 따라 보관 기한이 엄격하게 차등 적용됩니다.
+                  치지직 다시보기(VOD)는 스트리머 등급, 해당 영상 누적 시청자 수(중복 제외), 게시 상태에 따라 아래 기간이 지나면 자동 영구 삭제됩니다. 등급 변경 시 새 등급 기준이 즉시 반영됩니다.
                 </p>
               </div>
             </div>
 
-            <div class="table-responsive" style="margin-top: 1rem;">
+            <div class="table-responsive">
               <table class="doc-table">
                 <thead>
                   <tr>
                     <th>스트리머 등급</th>
-                    <th>게시된 VOD 보관 기한</th>
-                    <th>게시하지 않은 VOD (공통)</th>
+                    <th>채널에 게시된 VOD 보관 기한</th>
+                    <th>미게시 / 비공개 VOD (전 등급 공통)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>루키 (Rookie)</strong></td>
-                    <td>
-                      <strong>30일</strong><br/>
-                      <span style="font-size: 0.85rem; color: var(--text-muted);">(단, 해당 영상 누적 시청자 100명 미만 시: <strong>7일</strong>)</span>
-                    </td>
-                    <td rowspan="3" style="vertical-align: middle; text-align: center; color: var(--doc-yellow);">
-                      <strong>전 등급 공통 2일</strong><br/>
-                      <span style="font-size: 0.85rem; color: var(--text-muted);">(2일 이내 미게시 시 자동 영구 삭제)</span>
+                    <td><strong>30일</strong> <span class="sub-th">(단, 누적 시청자 100명 미만 시 <strong>7일</strong>)</span></td>
+                    <td rowspan="4" style="vertical-align: middle; text-align: center; color: var(--doc-yellow);">
+                      <strong>생성일로부터 2일 (48시간)</strong><br/>
+                      <span class="sub-th">48시간 내 게시 전환하지 않으면 자동 영구 삭제</span>
                     </td>
                   </tr>
                   <tr>
                     <td><strong>프로 (Pro)</strong></td>
-                    <td>
-                      <strong>60일</strong><br/>
-                      <span style="font-size: 0.85rem; color: var(--text-muted);">(단, 해당 영상 누적 시청자 100명 미만 시: <strong>14일</strong>)</span>
-                    </td>
+                    <td><strong>60일</strong> <span class="sub-th">(단, 누적 시청자 100명 미만 시 <strong>14일</strong>)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>챌린저 (Challenger)</strong></td>
+                    <td><strong style="color: #7dd3fc;">365일 (1년 · 다운로드 7회 지원)</strong></td>
                   </tr>
                   <tr>
                     <td><strong>파트너 (Partner)</strong></td>
-                    <td><strong style="color: var(--doc-cyan);">영구 보관</strong></td>
+                    <td><strong style="color: var(--doc-cyan);">영구 보관 (무제한)</strong></td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <p style="margin-top: 1rem;">
-              보관 기한이 만료되면 네이버 서버에서 영구 파기되어 복구가 불가능하므로, <strong>생방송 직후 로컬에 녹화본을 남기거나 에러레저 치지직 다운로더를 통해 즉시 고화질 MP4로 백업</strong>해 두어야 합니다.
-            </p>
-
-            <!-- Tool CTA Link -->
             <div class="inline-cta-banner">
               <div class="cta-info">
-                <span class="cta-tag">추천 도구</span>
-                <strong>내 VOD 다시보기와 클립을 고화질로 백업하고 싶다면?</strong>
-                <p>치지직 VOD·클립 및 유튜브 영상·쇼츠를 무손실 원본(4K·1080p)으로 대기열 일괄 저장하는 다운로더를 사용하세요.</p>
+                <span class="cta-tag">백업 필수 도구</span>
+                <strong>7일·14일 만에 사라지는 소중한 내 방송 VOD와 클립을 영구 소장하려면?</strong>
+                <p>치지직 VOD·클립 및 유튜브 영상을 무손실 원본 화질(1080p·4K)로 일괄 저장하는 무료 다운로더를 이용하세요.</p>
               </div>
               <a href="/chzzk-downloader" class="cta-btn">📥 치지직·유튜브 다운로더 열기 →</a>
             </div>
-          </article>
+          </div>
 
-          <!-- 4.4 치지직 통나무 파워와 랭킹 설정 노하우 -->
-          <article class="doc-card" id="ch4-log-theory">
-            <h3 class="card-heading">4. 치지직 '통나무 파워' 시스템과 채널 팬덤 랭킹 관리</h3>
-
+          <div class="doc-card" id="ch8-log-theory">
+            <h3 class="card-heading">4. 치지직 '통나무 파워' 적립 공식 & 채널 팬덤 랭킹</h3>
             <div class="slang-box">
-              <div class="slang-term">🪵 치지직 통나무(Log) 파워란?</div>
+              <div class="slang-term">🪵 통나무 파워(Log Power)란?</div>
               <div class="slang-origin">
-                <strong>개념:</strong> 시청자 활동을 여러 방식으로 반영하는 <strong>채널별 팬덤 활동 포인트</strong>입니다. 단순히 시간을 켜두기만 하면 무한 자동 적립되는 것이 아니며, <strong>5분 시청(10 파워), 1시간 시청 후 인증 버튼 선택(100 파워, 버튼을 1시간 이내 누르지 않으면 만료), 팔로우, 후원, 월별 첫 후원, 구독 선물</strong> 등의 적극적인 방송 참여 활동을 통해 통나무 파워를 획득할 수 있습니다.
+                <strong>적립 구조:</strong> 단순 켜두기 방치가 아닌 실질적인 시청·응원 참여로 쌓이는 채널별 팬덤 포인트입니다. <strong>5분 시청(10 파워), 1시간 시청 완료 후 인증 버튼 클릭(100 파워 — 버튼 생성 후 1시간 이내 미클릭 시 만료), 채널 팔로우, 치즈 후원, 월별 첫 후원, 구독권 선물, 승부예측 적중</strong>으로 획득합니다.
               </div>
               <div class="slang-usage">
-                <strong>채널 내 팬덤 랭킹 (주간/월간 통나무 파워 랭킹) 활용:</strong>
-                치지직에서는 단순한 현금 후원 순위 외에도, 시청자가 다양한 활동으로 획득한 통나무 파워를 기준으로 하는 <em>'주간/월간 통나무 파워 랭킹'</em>을 제공하여 팬덤의 결속력과 참여도를 높일 수 있습니다. (플랫폼 전체 방송 순위가 아닌 해당 스트리머 채널 내 팬덤 랭킹입니다.)
+                <strong>설정 경로 & 효과:</strong> <code>치지직 스튜디오 > 채널/권한 관리 > 통나무 파워 관리</code>에서 활성화 및 주간·월간 랭킹 공개 여부를 조절할 수 있습니다. 현금 후원 액수만 줄 세우는 위화감을 덜어주고, 매시간 성실히 시청하며 자리를 지켜주는 코어 시청자('통나무 드는 팬')에게 명예를 부여해 승부예측 참여율과 채널 잔류 시간을 동시에 끌어올립니다.
               </div>
             </div>
+          </div>
+        </section>
 
-            <div class="feature-grid" style="margin-top: 1.25rem;">
+        <hr class="doc-divider" />
+
+        <!-- ==================================================================
+             CHAPTER 9: 응급 트러블슈팅 & 0명 탈출 성장 로드맵
+             ================================================================== -->
+        <section class="doc-section" id="chapter-9">
+          <div class="section-badge-row">
+            <span class="section-num-tag">CHAPTER 09</span>
+            <span class="section-topic-tag">TROUBLESHOOTING FAQ & GROWTH HABITS</span>
+          </div>
+          <h2 class="section-title">OBS · 치지직 응급 트러블슈팅 사전 & 시청자 0명 탈출 로드맵</h2>
+          <p class="section-desc">
+            생방송 도중 갑자기 화면이 검게 나오거나 소리가 두 번 울릴 때 당황하지 않고 1분 안에 복구하는 응급 처방전과, 첫 목표인 프로 등급(팔로워 150명)까지 흔들리지 않고 도달하는 실전 운영 원칙입니다.
+          </p>
+
+          <div class="doc-card" id="ch9-troubleshooting">
+            <h3 class="card-heading">1. 생방송 4대 기술 사고 1분 응급처치 표</h3>
+            <div class="table-responsive">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>증상 (자주 겪는 패닉 상황)</th>
+                    <th>정확한 원인</th>
+                    <th>1분 즉시 해결법</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>게임 캡처가 검은 화면으로만 나와요</strong></td>
+                    <td>게임은 관리자 권한인데 OBS가 일반 권한이거나, 안티치트 후킹 차단</td>
+                    <td>1) OBS 아이콘 우클릭 > <strong>[관리자 권한으로 실행]</strong> (속성에서 상시 체크 권장)<br/>2) 여전히 안 뜨는 보안 게임은 <strong>[윈도우 캡처 (캡처 방식: Windows 10 1903 이상)]</strong>으로 전환.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>방송이 뚝뚝 끊기고 하단 상태바에 빨간불이 떠요</strong></td>
+                    <td>업로드 대역폭 부족, 비트레이트 초과, 또는 GPU 과부하</td>
+                    <td>1) 비트레이트가 <code>8,000kbps</code> 이하인지 확인 (와이파이 대신 <strong>유선 랜선 필수</strong>)<br/>2) Windows 설정 > <strong>[게임 모드 ON]</strong> + OBS 관리자 실행<br/>3) OBS 설정 > 고급 > 네트워크에서 <strong>[동적 비트레이트 조절]</strong> 체크.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>내 목소리나 게임 소리가 메아리처럼 2번씩 울려요</strong></td>
+                    <td>스튜디오 미리보기 소리 켜짐, 또는 데스크톱 오디오 중복 캡처</td>
+                    <td>1) 크롬에 켜둔 내 치지직 방송 탭/미리보기 스피커 즉시 <strong>음소거</strong><br/>2) OBS 고급 오디오 속성에서 마이크 <code>오디오 모니터링</code>을 <strong>[모니터링 끔]</strong>으로 변경<br/>3) 앱 오디오 캡처를 썼다면 전역 <code>데스크톱 오디오</code>가 꺼져 있는지 확인.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>웹캠/아바타 입모양과 목소리 싱크가 안 맞아요</strong></td>
+                    <td>캡처보드·웹캠·트래킹 연산 지연차 발생</td>
+                    <td>OBS 고급 오디오 속성 > 내 마이크의 <strong>[동기화 오프셋(Sync Offset)]</strong>에 <code>50ms ~ 150ms</code> 값을 넣어 영상과 박자를 맞춥니다.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="doc-card" id="ch9-growth-roadmap">
+            <h3 class="card-heading">2. 시청자 0명 구간을 돌파해 첫 '프로(150명)'로 가는 4가지 습관</h3>
+            <div class="feature-grid">
               <div class="feature-item">
-                <div class="fi-icon">🤝</div>
-                <div class="fi-title">후원 위화감 해소 & 참여 진입 장벽 완화</div>
-                <div class="fi-desc">
-                  순수 금액 중심의 치즈 랭킹만 화면에 노출되면 신규 시청자나 라이트 팬층이 후원에 부담을 느끼고 소외감을 느낄 수 있습니다. 통나무 파워 랭킹은 방송을 꾸준히 지켜보고 인증 버튼을 눌러준 시청자의 정성도 함께 반영되므로 위화감을 크게 줄여줍니다.
-                </div>
+                <div class="fi-icon">🙈</div>
+                <div class="fi-title">1. 방송 중 실시간 시청자 수 가리기</div>
+                <div class="fi-desc">시청자 숫자가 3명에서 1명으로 줄어드는 것을 보면 표정과 목소리 텐션이 무너집니다. 스튜디오 동접 숫자는 가려두고 <strong>"항상 20명이 보고 있는 유튜브 녹화 중"</strong>이라는 마인드로 오디오를 채우세요.</div>
               </div>
               <div class="feature-item">
-                <div class="fi-icon">⏱️</div>
-                <div class="fi-title">시청 & 인증 참여 시청자도 인정받는 문화</div>
-                <div class="fi-desc">
-                  금전적 후원이 어려운 학생이나 일반 시청자도 매시간 방송을 시청하고 버튼 인증으로 쌓은 통나무 파워로 주간/월간 랭킹 순위권에 이름을 올릴 수 있어, 채널 전체의 소속감과 충성도가 눈에 띄게 높아집니다.
-                </div>
+                <div class="fi-icon">🕒</div>
+                <div class="fi-title">2. 주 3~4회라도 '같은 시간대' 고정</div>
+                <div class="fi-desc">불규칙하게 10시간 켜는 것보다 매주 약속된 시각(예: 화·목·토 20시)에 정각 뱅온하고 주간 편성표를 공지하는 것이 단골 시청자 형성에 압도적으로 유리합니다.</div>
               </div>
               <div class="feature-item">
-                <div class="fi-icon">⚙️</div>
-                <div class="fi-title">통나무 파워 공식 설정 위치</div>
-                <div class="fi-desc">
-                  <strong>치지직 스튜디오 > 채널/권한 관리 > 통나무 파워 관리</strong> 메뉴에서 <code>통나무 파워 활성화</code>, <code>주간 랭킹 표시</code>, <code>월간 랭킹 표시</code> 옵션을 스트리머가 직접 설정할 수 있습니다.
-                </div>
+                <div class="fi-icon">🎯</div>
+                <div class="fi-title">3. 포화 카테고리 피하고 참여형 소통</div>
+                <div class="fi-desc">대기업 방송이 수백 개 켜진 최상위 게임만 고집하기보다, 중규모 코어 게임이나 3초 퀴즈·사다리·구슬 레이스 같은 시청자 참여형 미니게임을 섞어 첫 채팅 장벽을 낮추세요.</div>
+              </div>
+              <div class="feature-item">
+                <div class="fi-icon">🎬</div>
+                <div class="fi-title">4. 방종 후 딱 1개의 쇼츠 남기기</div>
+                <div class="fi-desc">치지직 내부 추천만 기다리지 말고, 오늘 방송에서 가장 재밌었던 40초 장면을 쇼츠·릴스로 올려 외부 알고리즘 유입 파이프라인을 꾸준히 쌓으세요.</div>
               </div>
             </div>
-          </article>
+          </div>
         </section>
 
         <!-- Final Help & Community Link -->
         <footer class="doc-end-card">
-          <div class="dec-badge">ALL-IN-ONE STREAM LAB</div>
-          <h3>스트리머 여러분의 즐거운 방송 여정을 응원합니다</h3>
+          <div class="dec-badge">ALL-IN-ONE STREAMER TOOLKIT</div>
+          <h3>준비되셨나요? 에러레저의 모든 방송 도구는 100% 무료입니다</h3>
           <p>
-            에러레저(ErrorLedger)는 방송 중 프로그램 튕김이나 리소스 낭비 없는 100% 무설치 웹 솔루션을 지향합니다.<br/>
-            추가로 궁금한 방송 세팅이나 원하는 기능이 있다면 언제든 문의해 주세요.
+            회원가입도 무거운 설치도 필요 없습니다. 생방송 중 바로 꺼내 쓸 수 있는 18종 미니게임, 편성표 스튜디오, 치지직 다운로더, 검지직 레이더를 자유롭게 활용하세요.
           </p>
           <div class="dec-buttons">
-            <a href="/schedule" class="dec-btn primary">📅 주간 방송 편성표 만들기</a>
-            <a href="/games/soundboard" class="dec-btn secondary">🔊 방송 효과음 키패드</a>
-            <a href="/contact" class="dec-btn outline">✉️ 피드백 & 문의하기</a>
+            <a href="/games" class="dec-btn primary">🎮 18종 방송용 미니게임 로비</a>
+            <a href="/schedule" class="dec-btn secondary">📅 주간 방송 편성표 만들기</a>
+            <a href="/chzzk-downloader" class="dec-btn secondary">📥 치지직·유튜브 다운로더</a>
+            <a href="/contact" class="dec-btn outline">✉️ 가이드 추가 건의 & 문의</a>
           </div>
         </footer>
       </main>
@@ -890,9 +1404,6 @@ const schemaArticle = JSON.stringify({
 </html>
 
 <style>
-  /* ==========================================================================
-     High-Contrast Dark Mode & Documentation Layout (#0f1117 / #161b22, #00ffcc)
-     ========================================================================== */
   :root {
     --doc-bg: #090d16;
     --doc-card: #121824;
@@ -906,7 +1417,13 @@ const schemaArticle = JSON.stringify({
     --doc-red: #ef4444;
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
-    --text-muted: #546582;
+    --text-muted: #64748b;
+  }
+
+  /* CRITICAL FIX: Use overflow-x: clip instead of hidden on html & body so position: sticky on .guide-sidebar NEVER breaks! */
+  :global(html:has(body.guide-body)),
+  body.guide-body {
+    overflow-x: clip !important;
   }
 
   body.guide-body {
@@ -915,8 +1432,8 @@ const schemaArticle = JSON.stringify({
     font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     margin: 0;
     padding: 0;
+    font-size: 16px;
     line-height: 1.7;
-    overflow-x: hidden;
   }
 
   /* Reading Progress Track */
@@ -945,7 +1462,7 @@ const schemaArticle = JSON.stringify({
     position: sticky;
     top: 60px;
     z-index: 999;
-    background: rgba(18, 24, 36, 0.95);
+    background: rgba(18, 24, 36, 0.96);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--doc-border);
     padding: 0.6rem 1.25rem;
@@ -968,53 +1485,63 @@ const schemaArticle = JSON.stringify({
 
   /* 2-Column Documentation Wrapper */
   .guide-wrapper {
-    max-width: 1360px;
+    max-width: 1380px;
     margin: 0 auto;
-    padding: 1.5rem 1.5rem 4rem;
+    padding: 1.75rem 1.5rem 4.5rem;
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
     gap: 2.5rem;
     position: relative;
     box-sizing: border-box;
   }
 
   /* --------------------------------------------------------------------------
-     Sidebar (Sticky GitBook Style)
+     Permanently Sticky Left Sidebar (GUIDE DIRECTORY)
      -------------------------------------------------------------------------- */
   .guide-sidebar {
     position: sticky;
     top: 80px;
-    height: calc(100vh - 100px);
+    align-self: start;
+    max-height: calc(100vh - 96px);
     overflow-y: auto;
-    padding-right: 0.5rem;
+    padding: 1rem 0.85rem 1rem 1rem;
+    background: rgba(13, 18, 28, 0.88);
+    border: 1px solid var(--doc-border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    scrollbar-width: thin;
+    scrollbar-color: #233147 transparent;
   }
 
   .guide-sidebar::-webkit-scrollbar {
-    width: 4px;
+    width: 5px;
   }
 
   .guide-sidebar::-webkit-scrollbar-thumb {
-    background: #233147;
+    background: #2b3c57;
     border-radius: 4px;
   }
 
   .sidebar-inner {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1rem;
   }
 
   .sidebar-header {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.2rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #1c273b;
   }
 
   .sidebar-brand-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: var(--doc-cyan);
@@ -1022,7 +1549,7 @@ const schemaArticle = JSON.stringify({
   }
 
   .sidebar-title {
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     font-weight: 800;
     color: #fff;
     margin: 0;
@@ -1030,7 +1557,7 @@ const schemaArticle = JSON.stringify({
   }
 
   .sidebar-desc {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--text-secondary);
     margin: 0;
   }
@@ -1044,9 +1571,9 @@ const schemaArticle = JSON.stringify({
     background: var(--doc-card);
     border: 1px solid var(--doc-border);
     color: var(--text-primary);
-    padding: 0.5rem 0.8rem;
+    padding: 0.48rem 0.75rem;
     border-radius: 8px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     box-sizing: border-box;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -1060,7 +1587,14 @@ const schemaArticle = JSON.stringify({
   .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.35rem;
+  }
+
+  .nav-dir-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.2rem;
   }
 
   .nav-section-title {
@@ -1069,21 +1603,57 @@ const schemaArticle = JSON.stringify({
     letter-spacing: 0.1em;
     color: var(--text-muted);
     font-family: monospace;
-    padding-bottom: 0.25rem;
+  }
+
+  .nav-expand-all-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--doc-border);
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .nav-expand-all-btn:hover {
+    color: var(--doc-cyan);
+    border-color: rgba(0, 255, 204, 0.4);
+  }
+
+  .nav-chapter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .nav-chapter-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
   }
 
   .nav-link {
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
+    gap: 0.5rem;
+    padding: 0.44rem 0.6rem;
+    border-radius: 7px;
+    font-size: 0.81rem;
     font-weight: 700;
     color: var(--text-secondary);
     text-decoration: none;
     transition: all 0.15s ease;
     border-left: 2px solid transparent;
+  }
+
+  .nav-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .nav-link:hover {
@@ -1093,43 +1663,64 @@ const schemaArticle = JSON.stringify({
 
   .nav-link.active {
     color: var(--doc-cyan);
-    background: rgba(0, 255, 204, 0.08);
+    background: rgba(0, 255, 204, 0.09);
     border-left-color: var(--doc-cyan);
-    box-shadow: 0 0 12px rgba(0, 255, 204, 0.15);
   }
 
   .nav-num {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-family: monospace;
     font-weight: 800;
     color: var(--text-muted);
+    flex-shrink: 0;
   }
 
   .nav-link.active .nav-num {
     color: var(--doc-cyan);
   }
 
-  .nav-chapter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
+  .nav-group-toggle {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    width: 24px;
+    height: 28px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.18s ease, color 0.15s ease;
+  }
+
+  .nav-group-toggle:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-chapter-group:not(.is-open) .nav-group-toggle {
+    transform: rotate(-90deg);
   }
 
   .nav-sub-list {
-    display: flex;
+    display: none;
     flex-direction: column;
-    padding-left: 1.5rem;
-    gap: 0.2rem;
-    border-left: 1px solid #1a2436;
+    padding-left: 1.15rem;
+    gap: 0.15rem;
+    border-left: 1px solid #1e2b40;
     margin-left: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .nav-chapter-group.is-open .nav-sub-list {
+    display: flex;
   }
 
   .nav-sub-link {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
     text-decoration: none;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
+    padding: 0.24rem 0.5rem;
+    border-radius: 5px;
     transition: all 0.15s ease;
     white-space: nowrap;
     overflow: hidden;
@@ -1143,6 +1734,7 @@ const schemaArticle = JSON.stringify({
 
   .nav-sub-link.active {
     color: var(--doc-cyan);
+    background: rgba(0, 255, 204, 0.06);
     font-weight: 700;
   }
 
@@ -1151,15 +1743,15 @@ const schemaArticle = JSON.stringify({
     background: var(--doc-card);
     border: 1px solid var(--doc-border);
     border-radius: 10px;
-    padding: 0.85rem;
+    padding: 0.75rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    gap: 0.4rem;
+    margin-top: 0.35rem;
   }
 
   .st-label {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 800;
     color: var(--text-muted);
     letter-spacing: 0.05em;
@@ -1168,15 +1760,15 @@ const schemaArticle = JSON.stringify({
   .st-list {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.25rem;
   }
 
   .st-item {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     color: var(--text-secondary);
     text-decoration: none;
-    padding: 0.35rem 0.5rem;
+    padding: 0.3rem 0.45rem;
     border-radius: 6px;
     transition: all 0.2s;
   }
@@ -1187,16 +1779,19 @@ const schemaArticle = JSON.stringify({
   }
 
   /* --------------------------------------------------------------------------
-     Main Content Prose
+     Main Content Area (Override global.css main width: 720px!)
      -------------------------------------------------------------------------- */
-  .guide-main {
+  main.guide-main {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
     min-width: 0;
   }
 
-  /* Breadcrumbs */
   .guide-breadcrumbs ol {
     display: flex;
     align-items: center;
@@ -1230,7 +1825,7 @@ const schemaArticle = JSON.stringify({
   .doc-hero {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.9rem;
   }
 
   .hero-tag-row {
@@ -1245,7 +1840,7 @@ const schemaArticle = JSON.stringify({
     font-weight: 800;
     font-family: monospace;
     letter-spacing: 0.08em;
-    padding: 3px 8px;
+    padding: 3px 9px;
     border-radius: 6px;
   }
 
@@ -1253,7 +1848,7 @@ const schemaArticle = JSON.stringify({
     background: rgba(0, 255, 204, 0.15);
     color: var(--doc-cyan);
     border: 1px solid rgba(0, 255, 204, 0.4);
-    box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.18);
   }
 
   .hero-meta-item {
@@ -1262,7 +1857,7 @@ const schemaArticle = JSON.stringify({
   }
 
   .doc-title {
-    font-size: 2.25rem;
+    font-size: 2.15rem;
     font-weight: 900;
     letter-spacing: -0.02em;
     line-height: 1.25;
@@ -1271,17 +1866,17 @@ const schemaArticle = JSON.stringify({
   }
 
   .doc-lead {
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: var(--text-secondary);
-    line-height: 1.7;
+    line-height: 1.72;
     margin: 0;
   }
 
   .doc-stat-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 1rem;
-    margin-top: 0.5rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+    margin-top: 0.4rem;
   }
 
   .stat-pill {
@@ -1291,15 +1886,15 @@ const schemaArticle = JSON.stringify({
     padding: 0.75rem 1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: 0.2rem;
   }
 
   .stat-num {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     font-weight: 900;
     color: var(--doc-cyan);
     font-family: monospace;
-    line-height: 1;
+    line-height: 1.1;
   }
 
   .stat-lbl {
@@ -1315,14 +1910,12 @@ const schemaArticle = JSON.stringify({
     margin: 0;
   }
 
-  /* --------------------------------------------------------------------------
-     Chapters & Articles
-     -------------------------------------------------------------------------- */
+  /* Chapters & Cards */
   .doc-section {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    scroll-margin-top: 90px;
+    gap: 1.4rem;
+    scroll-margin-top: 88px;
   }
 
   .section-badge-row {
@@ -1336,7 +1929,7 @@ const schemaArticle = JSON.stringify({
     color: #fff;
     font-size: 0.7rem;
     font-weight: 800;
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 4px;
     font-family: monospace;
   }
@@ -1350,7 +1943,7 @@ const schemaArticle = JSON.stringify({
   }
 
   .section-title {
-    font-size: 1.65rem;
+    font-size: 1.6rem;
     font-weight: 900;
     letter-spacing: -0.01em;
     color: #fff;
@@ -1359,45 +1952,44 @@ const schemaArticle = JSON.stringify({
   }
 
   .section-desc {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     color: var(--text-secondary);
     margin: 0;
     line-height: 1.65;
   }
 
-  /* Article Cards */
   .doc-card {
     background: var(--doc-card);
     border: 1px solid var(--doc-border);
     border-radius: 14px;
-    padding: 1.75rem;
+    padding: 1.65rem;
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 1.1rem;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-    scroll-margin-top: 100px;
+    scroll-margin-top: 96px;
   }
 
   .card-heading {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 800;
     color: #fff;
     margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    line-height: 1.35;
   }
 
   .sub-heading {
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 800;
     color: var(--text-primary);
-    margin: 0.5rem 0 0;
+    margin: 0.35rem 0 0;
   }
 
   p {
     margin: 0;
+    font-size: 0.92rem;
     color: var(--text-secondary);
+    line-height: 1.68;
   }
 
   strong {
@@ -1409,14 +2001,14 @@ const schemaArticle = JSON.stringify({
     display: flex;
     align-items: flex-start;
     gap: 0.85rem;
-    padding: 1.15rem 1.25rem;
+    padding: 1.1rem 1.25rem;
     border-radius: 12px;
     background: var(--doc-card-inner);
     border: 1px solid transparent;
   }
 
   .callout-icon {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     line-height: 1.2;
     flex-shrink: 0;
   }
@@ -1424,15 +2016,14 @@ const schemaArticle = JSON.stringify({
   .callout-body {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    font-size: 0.9rem;
-    line-height: 1.6;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.62;
   }
 
   .callout-box.warning {
     border-color: rgba(251, 191, 36, 0.4);
     background: linear-gradient(145deg, rgba(251, 191, 36, 0.08), rgba(20, 15, 8, 0.6));
-    color: #fef08a;
   }
   .callout-box.warning strong {
     color: #fbbf24;
@@ -1446,14 +2037,6 @@ const schemaArticle = JSON.stringify({
     color: #38bdf8;
   }
 
-  .callout-box.success {
-    border-color: rgba(0, 255, 204, 0.4);
-    background: linear-gradient(145deg, rgba(0, 255, 204, 0.08), rgba(8, 24, 20, 0.6));
-  }
-  .callout-box.success strong {
-    color: var(--doc-cyan);
-  }
-
   .callout-box.danger {
     border-color: rgba(239, 68, 68, 0.4);
     background: linear-gradient(145deg, rgba(239, 68, 68, 0.1), rgba(24, 8, 8, 0.6));
@@ -1465,27 +2048,26 @@ const schemaArticle = JSON.stringify({
   /* Feature Grid */
   .feature-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1rem;
-    margin-top: 0.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.95rem;
   }
 
   .feature-item {
     background: var(--doc-card-inner);
     border: 1px solid var(--doc-border);
     border-radius: 12px;
-    padding: 1.15rem;
+    padding: 1.1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .fi-icon {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
 
   .fi-title {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 800;
     color: #fff;
   }
@@ -1493,47 +2075,47 @@ const schemaArticle = JSON.stringify({
   .fi-desc {
     font-size: 0.82rem;
     color: var(--text-secondary);
-    line-height: 1.55;
+    line-height: 1.56;
   }
 
-  /* Styled Lists */
+  /* Lists */
   .styled-list {
     margin: 0;
     padding-left: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.9rem;
+    gap: 0.55rem;
+    font-size: 0.89rem;
     color: var(--text-secondary);
+    line-height: 1.62;
   }
 
   .styled-list li strong {
     color: #fff;
   }
 
-  /* Step Lists */
   .step-list {
     margin: 0;
-    padding-left: 1.35rem;
+    padding-left: 1.3rem;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
 
   .step-title {
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     font-weight: 800;
     color: #fff;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.18rem;
   }
 
   .step-desc {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: var(--text-secondary);
     line-height: 1.6;
   }
 
-  /* Comparison Tables */
+  /* Tables */
   .table-responsive {
     overflow-x: auto;
     border-radius: 10px;
@@ -1543,7 +2125,7 @@ const schemaArticle = JSON.stringify({
   .doc-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     text-align: left;
     background: var(--doc-card-inner);
   }
@@ -1552,16 +2134,17 @@ const schemaArticle = JSON.stringify({
     background: #162032;
     color: #fff;
     font-weight: 800;
-    padding: 0.85rem 1rem;
+    padding: 0.8rem 0.95rem;
     border-bottom: 2px solid var(--doc-border);
     white-space: nowrap;
   }
 
   .doc-table td {
-    padding: 0.8rem 1rem;
+    padding: 0.78rem 0.95rem;
     border-bottom: 1px solid #1a2538;
     color: var(--text-secondary);
     line-height: 1.55;
+    vertical-align: top;
   }
 
   .doc-table tr:hover td {
@@ -1570,7 +2153,7 @@ const schemaArticle = JSON.stringify({
 
   .sub-th {
     font-size: 0.72rem;
-    font-weight: normal;
+    font-weight: 500;
     color: var(--text-muted);
   }
 
@@ -1596,102 +2179,92 @@ const schemaArticle = JSON.stringify({
     background: #141c2c;
     border-bottom: 1px solid var(--doc-border);
     padding: 0.4rem 0.85rem;
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 800;
     color: var(--doc-cyan);
-    letter-spacing: 0.05em;
   }
 
   .snippet-content {
-    padding: 0.9rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
     color: #e2e8f0;
     font-style: italic;
-    line-height: 1.6;
   }
 
-  /* Timeline Steps (Chapter 4) */
+  /* Timeline Steps */
   .timeline-container {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    position: relative;
-    padding-left: 0.5rem;
+    gap: 0.85rem;
   }
 
   .timeline-step {
     display: flex;
     align-items: flex-start;
-    gap: 1rem;
+    gap: 0.95rem;
     background: var(--doc-card-inner);
     border: 1px solid var(--doc-border);
     border-radius: 12px;
-    padding: 1rem 1.25rem;
+    padding: 0.95rem 1.15rem;
   }
 
   .tl-marker {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--doc-cyan), #00b4d8);
     color: #07101e;
     font-weight: 900;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 0 10px var(--doc-cyan);
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.35);
   }
 
   .tl-content {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.2rem;
   }
 
   .tl-content h4 {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
     font-weight: 800;
     color: #fff;
     margin: 0;
   }
 
   .tl-content p {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--text-secondary);
     line-height: 1.55;
     margin: 0;
   }
 
-  /* Slang Box */
+  /* Slang / Concept Box */
   .slang-box {
     background: linear-gradient(145deg, #151d2e, #0e1522);
     border: 1.5px solid #2a3a54;
     border-radius: 12px;
-    padding: 1.25rem;
+    padding: 1.2rem;
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.6rem;
   }
 
   .slang-term {
-    font-size: 1.2rem;
+    font-size: 1.12rem;
     font-weight: 900;
     color: var(--doc-cyan);
-    letter-spacing: -0.01em;
   }
 
   .slang-origin,
   .slang-usage {
-    font-size: 0.88rem;
-    line-height: 1.6;
+    font-size: 0.86rem;
+    line-height: 1.62;
     color: var(--text-secondary);
-  }
-
-  .slang-origin strong,
-  .slang-usage strong {
-    color: #fff;
   }
 
   /* Inline CTA Banners */
@@ -1703,8 +2276,8 @@ const schemaArticle = JSON.stringify({
     background: linear-gradient(135deg, rgba(0, 255, 204, 0.08), rgba(121, 40, 202, 0.12));
     border: 1px solid rgba(0, 255, 204, 0.35);
     border-radius: 12px;
-    padding: 1.15rem 1.35rem;
-    margin-top: 0.5rem;
+    padding: 1.05rem 1.25rem;
+    margin-top: 0.25rem;
   }
 
   .cta-info {
@@ -1722,31 +2295,31 @@ const schemaArticle = JSON.stringify({
   }
 
   .cta-info strong {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     color: #fff;
   }
 
   .cta-info p {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--text-secondary);
   }
 
   .cta-btn {
     background: linear-gradient(135deg, var(--doc-cyan), #00b4d8);
     color: #07101e;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 800;
-    padding: 0.6rem 1.1rem;
+    padding: 0.58rem 1.05rem;
     border-radius: 8px;
     text-decoration: none;
     white-space: nowrap;
     transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 0 12px rgba(0, 255, 204, 0.3);
+    box-shadow: 0 0 12px rgba(0, 255, 204, 0.28);
   }
 
   .cta-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 20px rgba(0, 255, 204, 0.6);
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.55);
   }
 
   /* Final End Card */
@@ -1754,13 +2327,12 @@ const schemaArticle = JSON.stringify({
     background: radial-gradient(circle at 50% 20%, #1c273c 0%, #101726 100%);
     border: 1.5px solid var(--doc-border);
     border-radius: 16px;
-    padding: 2.25rem 1.5rem;
+    padding: 2.2rem 1.5rem;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
   }
 
   .dec-badge {
@@ -1772,7 +2344,7 @@ const schemaArticle = JSON.stringify({
   }
 
   .doc-end-card h3 {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: 800;
     color: #fff;
     margin: 0;
@@ -1781,18 +2353,17 @@ const schemaArticle = JSON.stringify({
   .doc-end-card p {
     font-size: 0.88rem;
     color: var(--text-secondary);
-    max-width: 600px;
+    max-width: 640px;
     margin: 0;
-    line-height: 1.6;
   }
 
   .dec-buttons {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
+    gap: 0.7rem;
     flex-wrap: wrap;
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
   }
 
   .dec-btn {
@@ -1807,11 +2378,6 @@ const schemaArticle = JSON.stringify({
   .dec-btn.primary {
     background: var(--doc-cyan);
     color: #07101e;
-    box-shadow: 0 0 14px rgba(0, 255, 204, 0.3);
-  }
-  .dec-btn.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 24px rgba(0, 255, 204, 0.6);
   }
 
   .dec-btn.secondary {
@@ -1819,28 +2385,18 @@ const schemaArticle = JSON.stringify({
     color: #fff;
     border: 1px solid #334155;
   }
-  .dec-btn.secondary:hover {
-    background: #2a374f;
-    border-color: #475569;
-  }
 
   .dec-btn.outline {
     background: transparent;
     color: var(--text-secondary);
     border: 1px solid var(--doc-border);
   }
-  .dec-btn.outline:hover {
-    color: #fff;
-    border-color: #475569;
-  }
 
-  /* --------------------------------------------------------------------------
-     Responsive Media Queries
-     -------------------------------------------------------------------------- */
+  /* Responsive */
   @media (max-width: 1024px) {
     .guide-wrapper {
       grid-template-columns: 1fr;
-      padding: 1rem 1rem 3rem;
+      padding: 1rem 1rem 3.5rem;
     }
 
     .mobile-toc-bar {
@@ -1855,16 +2411,23 @@ const schemaArticle = JSON.stringify({
       right: 0;
       bottom: 0;
       width: 100%;
-      height: calc(100vh - 108px);
+      max-height: calc(100vh - 108px);
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
       background: rgba(10, 13, 20, 0.98);
       backdrop-filter: blur(14px);
       z-index: 998;
-      padding: 1.5rem;
+      padding: 1.25rem 1.5rem 2.5rem;
       box-sizing: border-box;
     }
 
     .guide-sidebar.active {
       display: block;
+    }
+
+    .doc-stat-strip {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .inline-cta-banner {
@@ -1875,30 +2438,31 @@ const schemaArticle = JSON.stringify({
 
   @media (max-width: 640px) {
     .doc-title {
-      font-size: 1.75rem;
+      font-size: 1.65rem;
     }
     .section-title {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
     }
     .doc-card {
-      padding: 1.25rem;
+      padding: 1.2rem;
     }
   }
 </style>
 
 <script is:inline>
-  // ============================================================================
-  // GUIDE SCROLLSPY, READING PROGRESS, FILTER & MOBILE DRAWER SCRIPT
-  // ============================================================================
   (function () {
     const progressBar = document.getElementById('reading-progress-bar');
     const mobileBtn = document.getElementById('mobile-toc-trigger');
     const sidebar = document.getElementById('guide-sidebar');
     const filterInput = document.getElementById('sidebar-filter-input');
-    const navLinks = document.querySelectorAll('.nav-link, .nav-sub-link');
-    const sections = document.querySelectorAll('.doc-section, .doc-card, .doc-hero');
+    const expandAllBtn = document.getElementById('nav-expand-all-btn');
+    const chapterGroups = Array.from(document.querySelectorAll('.nav-chapter-group'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link, .nav-sub-link'));
+    const targets = Array.from(document.querySelectorAll('.doc-hero, .doc-section, .doc-card'));
 
-    // 1. Reading Progress Bar
+    let manualExpandAll = false;
+
+    // 1. Top Reading Progress
     function updateProgress() {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -1907,19 +2471,44 @@ const schemaArticle = JSON.stringify({
         progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
       }
     }
-
     window.addEventListener('scroll', updateProgress, { passive: true });
 
-    // 2. Mobile TOC Drawer Toggle
+    // 2. Collapsible Chapter Accordions + Expand All Toggle
+    chapterGroups.forEach(function (group) {
+      const toggleBtn = group.querySelector('.nav-group-toggle');
+      const headerLink = group.querySelector('.nav-chapter-header');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          group.classList.toggle('is-open');
+        });
+      }
+      if (headerLink) {
+        headerLink.addEventListener('click', function () {
+          group.classList.add('is-open');
+        });
+      }
+    });
+
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener('click', function () {
+        manualExpandAll = !manualExpandAll;
+        chapterGroups.forEach(function (g) {
+          g.classList.toggle('is-open', manualExpandAll);
+        });
+        expandAllBtn.textContent = manualExpandAll ? '모두 접기' : '전체 펼치기';
+      });
+    }
+
+    // 3. Mobile TOC Drawer Toggle
     if (mobileBtn && sidebar) {
       mobileBtn.addEventListener('click', function () {
         sidebar.classList.toggle('active');
-        const expanded = sidebar.classList.contains('active');
-        mobileBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        mobileBtn.setAttribute('aria-expanded', sidebar.classList.contains('active') ? 'true' : 'false');
       });
 
-      // Close mobile sidebar on navigation click
-      navLinks.forEach(link => {
+      navLinks.forEach(function (link) {
         link.addEventListener('click', function () {
           if (window.innerWidth <= 1024) {
             sidebar.classList.remove('active');
@@ -1929,45 +2518,91 @@ const schemaArticle = JSON.stringify({
       });
     }
 
-    // 3. ScrollSpy: Highlight active section in sidebar
-    const observerOptions = {
-      root: null,
-      rootMargin: '-80px 0px -60% 0px',
-      threshold: 0
-    };
+    // 4. ScrollSpy: Highlight Active Link & Auto-Expand Active Chapter
+    function activateTarget(id) {
+      if (!id) return;
+      let activeLinkEl = null;
+      let parentGroupEl = null;
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          if (!id) return;
-
-          navLinks.forEach(link => {
-            const target = link.getAttribute('data-target');
-            if (target === id) {
-              link.classList.add('active');
-            } else {
-              link.classList.remove('active');
-            }
-          });
+      navLinks.forEach(function (link) {
+        const isMatch = link.getAttribute('data-target') === id;
+        link.classList.toggle('active', isMatch);
+        if (isMatch) {
+          activeLinkEl = link;
+          parentGroupEl = link.closest('.nav-chapter-group');
         }
       });
-    }, observerOptions);
 
-    sections.forEach(sec => observer.observe(sec));
+      if (parentGroupEl) {
+        const chHeader = parentGroupEl.querySelector('.nav-chapter-header');
+        if (chHeader) chHeader.classList.add('active');
+        if (!manualExpandAll && (!filterInput || !filterInput.value.trim())) {
+          chapterGroups.forEach(function (g) {
+            g.classList.toggle('is-open', g === parentGroupEl);
+          });
+        } else {
+          parentGroupEl.classList.add('is-open');
+        }
+      }
 
-    // 4. Client-side Navigation Filter
+      // Keep active TOC link visible inside sticky sidebar
+      if (activeLinkEl && sidebar && window.innerWidth > 1024) {
+        const sbRect = sidebar.getBoundingClientRect();
+        const lkRect = activeLinkEl.getBoundingClientRect();
+        if (lkRect.top < sbRect.top + 40 || lkRect.bottom > sbRect.bottom - 40) {
+          sidebar.scrollTop += lkRect.top - sbRect.top - sbRect.height / 2;
+        }
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            activateTarget(entry.target.getAttribute('id'));
+          }
+        });
+      },
+      { rootMargin: '-88px 0px -62% 0px', threshold: 0 }
+    );
+
+    targets.forEach(function (sec) {
+      observer.observe(sec);
+    });
+
+    // 5. Live Sidebar Search Filter
     if (filterInput) {
       filterInput.addEventListener('input', function () {
         const query = this.value.trim().toLowerCase();
-        navLinks.forEach(link => {
-          const text = link.textContent.toLowerCase();
-          const parentGroup = link.closest('.nav-chapter-group');
-          if (!query || text.includes(query)) {
-            link.style.display = '';
-            if (parentGroup) parentGroup.style.display = '';
+        if (!query) {
+          navLinks.forEach(function (l) {
+            l.style.display = '';
+          });
+          chapterGroups.forEach(function (g, idx) {
+            g.style.display = '';
+            if (!manualExpandAll) g.classList.toggle('is-open', idx === 0);
+          });
+          return;
+        }
+
+        chapterGroups.forEach(function (group) {
+          const header = group.querySelector('.nav-chapter-header');
+          const subs = Array.from(group.querySelectorAll('.nav-sub-link'));
+          const headerMatches = header && header.textContent.toLowerCase().includes(query);
+          let anySubMatches = false;
+
+          subs.forEach(function (sub) {
+            const match = headerMatches || sub.textContent.toLowerCase().includes(query);
+            sub.style.display = match ? '' : 'none';
+            if (match) anySubMatches = true;
+          });
+
+          if (headerMatches || anySubMatches) {
+            group.style.display = '';
+            group.classList.add('is-open');
+            if (header) header.style.display = '';
           } else {
-            link.style.display = 'none';
+            group.style.display = 'none';
           }
         });
       });
