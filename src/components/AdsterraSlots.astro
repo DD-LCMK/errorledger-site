@@ -19,7 +19,7 @@ const isEn = lang === 'en';
   </div>
 </aside>
 
-<!-- Wide-Desktop Right Gutter Skyscraper (160x600 on >= 1780px centered pages only — never on full-width game stages) -->
+<!-- Smart Right-Gutter Skyscraper (160x600 — auto-enabled whenever >= 184px of empty right margin exists; manual ✕ close) -->
 <aside
   id="el-rail-ad-slot"
   class="el-ad-slot el-rail-ad-wrap"
@@ -117,27 +117,141 @@ const isEn = lang === 'en';
       mountIsolatedBanner(footerMount, footerUnit);
     }
 
-    // 2. Wide-Desktop Right Gutter Skyscraper (160x600)
-    // Excluded on full-width game stages (.game-page-body / .en-game-body) so game controls are never covered
-    var body = document.body;
-    var isFullWidthGameStage =
-      body && (body.classList.contains('game-page-body') || body.classList.contains('en-game-body'));
+    // 2. Smart Right-Gutter Skyscraper (160x600)
+    // Dynamically measures actual empty space to the right of the active page/game card so zero UI overlap ever occurs
+    var RAIL_REQUIRED_GUTTER_PX = 184; // 160px ad + 8px card padding + 10px right margin + 6px clearance
     var railSlot = document.getElementById('el-rail-ad-slot');
     var railMount = document.getElementById('el-rail-ad-mount');
     var railClose = document.getElementById('el-rail-close-btn');
     var railDismissed = false;
+    var rafPending = false;
+
+    function findMaxVisibleRight(rootEl, winRef, docVw, depth) {
+      if (!rootEl || depth > 4) return 0;
+      var children = rootEl.children;
+      if (!children || children.length === 0) {
+        return rootEl.getBoundingClientRect().right;
+      }
+      var maxRight = 0;
+      for (var i = 0; i < children.length; i++) {
+        var el = children[i];
+        var tag = el.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'META') continue;
+        var cls = el.classList;
+        if (
+          cls &&
+          (cls.contains('game-top-bar') ||
+            cls.contains('stream-bottom-details') ||
+            cls.contains('sr-only') ||
+            cls.contains('sr-only-h1') ||
+            cls.contains('sr-only-heading'))
+        ) {
+          continue;
+        }
+
+        var cs = winRef.getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+        // Ignore non-interactive ambient background canvases/glows and fixed toast containers
+        if (cs.position === 'fixed') continue;
+        if (cs.pointerEvents === 'none' && cs.position === 'absolute') continue;
+
+        var rect = el.getBoundingClientRect();
+        if (rect.width <= 2 || rect.height <= 2) continue;
+
+        // Drill into full-width transparent layout wrappers to measure actual centered game/content cards inside
+        var isTransparentWrapper =
+          rect.width >= docVw - 48 &&
+          (cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.backgroundColor === 'transparent') &&
+          cs.backgroundImage === 'none' &&
+          parseFloat(cs.borderTopWidth || '0') === 0 &&
+          parseFloat(cs.borderRightWidth || '0') === 0 &&
+          el.children &&
+          el.children.length > 0 &&
+          depth < 4;
+
+        var rightEdge = isTransparentWrapper
+          ? findMaxVisibleRight(el, winRef, docVw, depth + 1)
+          : rect.right;
+
+        if (rightEdge > maxRight) {
+          maxRight = rightEdge;
+        }
+      }
+      return maxRight || rootEl.getBoundingClientRect().right;
+    }
+
+    function getRightGutterPx() {
+      var vw = document.documentElement.clientWidth || window.innerWidth;
+      if (vw < 860) return 0;
+
+      var main = document.querySelector('main');
+      if (!main) return 0;
+
+      // Fast path: <main> itself is centered with >= 184px right margin
+      var mainRect = main.getBoundingClientRect();
+      if (vw - mainRect.right >= RAIL_REQUIRED_GUTTER_PX) {
+        return vw - mainRect.right;
+      }
+
+      // Same-origin English game embed (/en/games/* -> #game-iframe)
+      var gameIframe = document.getElementById('game-iframe');
+      if (gameIframe && gameIframe.tagName === 'IFRAME') {
+        try {
+          var innerWin = gameIframe.contentWindow;
+          var innerDoc = innerWin && innerWin.document;
+          if (!innerDoc || innerDoc.readyState !== 'complete') return 0;
+          var innerRoot = innerDoc.getElementById('game-viewport') || innerDoc.querySelector('main');
+          if (!innerRoot) return 0;
+          var iframeRect = gameIframe.getBoundingClientRect();
+          var innerVw = innerDoc.documentElement.clientWidth || iframeRect.width;
+          var innerRight = findMaxVisibleRight(innerRoot, innerWin, innerVw, 0);
+          return vw - (iframeRect.left + innerRight);
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      // Full-width <main> containing centered game stage or content cards
+      var stageRoot = document.getElementById('game-viewport') || main;
+      var contentRight = findMaxVisibleRight(stageRoot, window, vw, 0);
+      return vw - contentRight;
+    }
 
     function syncRailVisibility() {
-      if (!railSlot || !railMount || isFullWidthGameStage || railDismissed) {
-        if (railSlot) railSlot.hidden = true;
+      rafPending = false;
+      if (!railSlot || !railMount) return;
+
+      if (railDismissed || document.fullscreenElement) {
+        railSlot.hidden = true;
         return;
       }
-      if (window.innerWidth >= 1780) {
+
+      // Compute safe top offset below <Header /> and optional .game-top-bar action buttons
+      var minTop = 68;
+      var topBar = document.querySelector('.game-top-bar');
+      if (topBar && topBar.offsetHeight > 0) {
+        minTop = Math.max(minTop, Math.ceil(topBar.getBoundingClientRect().bottom) + 8);
+      }
+
+      // Ensure viewport height fits the 600px skyscraper + close header without clipping
+      if (window.innerHeight < minTop + 634) {
+        railSlot.hidden = true;
+        return;
+      }
+
+      if (getRightGutterPx() >= RAIL_REQUIRED_GUTTER_PX) {
+        railSlot.style.top = 'max(' + minTop + 'px, calc(50% - 314px))';
         railSlot.hidden = false;
         mountIsolatedBanner(railMount, units.rail160x600);
       } else {
         railSlot.hidden = true;
       }
+    }
+
+    function scheduleSync() {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(syncRailVisibility);
     }
 
     if (railClose) {
@@ -148,7 +262,35 @@ const isEn = lang === 'en';
     }
 
     syncRailVisibility();
-    window.addEventListener('resize', syncRailVisibility, { passive: true });
+    window.addEventListener('load', scheduleSync, { once: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    document.addEventListener('fullscreenchange', scheduleSync);
+
+    // Observe dynamic stage layout switches (e.g., Theater Mode, Focus Mode, sidebar toggles)
+    if (typeof ResizeObserver !== 'undefined') {
+      var ro = new ResizeObserver(scheduleSync);
+      var mainEl = document.querySelector('main');
+      var viewportEl = document.getElementById('game-viewport');
+      if (mainEl) ro.observe(mainEl);
+      if (viewportEl && viewportEl.firstElementChild) {
+        ro.observe(viewportEl.firstElementChild);
+      }
+    }
+
+    // Re-evaluate once same-origin #game-iframe finishes loading on /en/games/*
+    var outerGameIframe = document.getElementById('game-iframe');
+    if (outerGameIframe && outerGameIframe.tagName === 'IFRAME') {
+      outerGameIframe.addEventListener('load', function () {
+        scheduleSync();
+        try {
+          var iDoc = outerGameIframe.contentDocument;
+          var iVp = iDoc && iDoc.getElementById('game-viewport');
+          if (iVp && iVp.firstElementChild && typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(scheduleSync).observe(iVp.firstElementChild);
+          }
+        } catch (e) {}
+      });
+    }
   })();
 </script>
 
@@ -198,14 +340,13 @@ const isEn = lang === 'en';
 
   .el-rail-ad-wrap {
     position: fixed;
-    right: 14px;
-    top: 50%;
-    transform: translateY(-50%);
+    right: 10px;
+    top: max(68px, calc(50% - 314px));
     z-index: 35;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    padding: 0.35rem;
+    padding: 0.25rem;
     border-radius: 10px;
     background: rgba(9, 13, 22, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.07);
@@ -237,7 +378,7 @@ const isEn = lang === 'en';
     background: rgba(255, 255, 255, 0.08);
   }
 
-  @media (max-width: 1779px) {
+  @media (max-width: 859px) {
     .el-rail-ad-wrap {
       display: none !important;
     }
