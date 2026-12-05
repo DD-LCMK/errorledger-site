@@ -19,7 +19,7 @@ const isEn = lang === 'en';
   </div>
 </aside>
 
-<!-- Wide-Desktop Right Gutter Skyscraper (160x600 on >= 1740px centered pages only — never on full-width game stages) -->
+<!-- Wide-Desktop Right Gutter Skyscraper (160x600 on >= 1780px centered pages only — never on full-width game stages) -->
 <aside
   id="el-rail-ad-slot"
   class="el-ad-slot el-rail-ad-wrap"
@@ -70,6 +70,7 @@ const isEn = lang === 'en';
       container.style.width = unit.width + 'px';
       container.style.height = unit.height + 'px';
 
+      var pageUrl = window.location.origin + window.location.pathname;
       var iframe = document.createElement('iframe');
       iframe.width = String(unit.width);
       iframe.height = String(unit.height);
@@ -77,32 +78,34 @@ const isEn = lang === 'en';
       iframe.frameBorder = '0';
       iframe.title = 'Sponsored Advertisement';
       iframe.setAttribute('aria-label', 'Sponsored Advertisement');
+      // Strict browser-enforced sandbox:
+      // - Omit allow-same-origin: isolates ad in an opaque origin so it can NEVER touch parent DOM or attach site-wide popunders
+      // - Omit allow-top-navigation: ad can NEVER redirect or hijack the current tab
+      // - Omit allow-modals: ad can NEVER open alert/confirm/prompt dialogs
+      // - allow-popups + allow-popups-to-escape-sandbox: allows opening advertiser link in a new tab ONLY on direct click inside the banner
+      iframe.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+      iframe.setAttribute(
+        'allow',
+        "autoplay 'none'; fullscreen 'none'; camera 'none'; microphone 'none'; geolocation 'none'"
+      );
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       iframe.style.cssText =
         'width:' + unit.width + 'px;height:' + unit.height + 'px;border:0;overflow:hidden;display:block;background:transparent;';
-
-      container.appendChild(iframe);
 
       var html =
         '<!doctype html><html><head><meta charset="utf-8">' +
         '<meta name="referrer" content="strict-origin-when-cross-origin">' +
         '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;}</style>' +
         '</head><body>' +
-        '<scr' + 'ipt>var atOptions={key:' + JSON.stringify(unit.key) + ',format:"iframe",height:' + Number(unit.height) + ',width:' + Number(unit.width) + ',params:{}};</scr' + 'ipt>' +
+        '<scr' + 'ipt>' +
+        'try{if(!document.referrer){Object.defineProperty(document,"referrer",{get:function(){return ' + JSON.stringify(pageUrl) + ';}});}}catch(e){}' +
+        'var atOptions={key:' + JSON.stringify(unit.key) + ',format:"iframe",height:' + Number(unit.height) + ',width:' + Number(unit.width) + ',params:{}};' +
+        '</scr' + 'ipt>' +
         '<scr' + 'ipt data-cfasync="false" src=' + JSON.stringify(unit.src) + '></scr' + 'ipt>' +
         '</body></html>';
 
-      try {
-        var doc = iframe.contentWindow && iframe.contentWindow.document;
-        if (doc) {
-          doc.open();
-          doc.write(html);
-          doc.close();
-        } else {
-          iframe.srcdoc = html;
-        }
-      } catch (err) {
-        iframe.srcdoc = html;
-      }
+      iframe.srcdoc = html;
+      container.appendChild(iframe);
     }
 
     // 1. Pre-Footer Banner (728x90 on >= 760px, 320x50 slim banner on < 760px)
@@ -129,7 +132,7 @@ const isEn = lang === 'en';
         if (railSlot) railSlot.hidden = true;
         return;
       }
-      if (window.innerWidth >= 1740) {
+      if (window.innerWidth >= 1780) {
         railSlot.hidden = false;
         mountIsolatedBanner(railMount, units.rail160x600);
       } else {
@@ -234,7 +237,7 @@ const isEn = lang === 'en';
     background: rgba(255, 255, 255, 0.08);
   }
 
-  @media (max-width: 1739px) {
+  @media (max-width: 1779px) {
     .el-rail-ad-wrap {
       display: none !important;
     }
