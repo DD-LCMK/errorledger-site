@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/blog-placeholder-1.jpg';
-import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_AUTHOR, SITE_EMAIL, ADSENSE_CLIENT } from '../consts';
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_AUTHOR, SITE_EMAIL } from '../consts';
 import { Font } from 'astro:assets';
 import { getKoUrl, getEnUrl } from '../i18n';
 
@@ -164,39 +164,26 @@ const organizationSchema = JSON.stringify({
 
 <!-- Search Engine Site Verification -->
 <meta name="naver-site-verification" content="faa7834e63377e9375bea25b5d64170cdc7f8ce2" />
-<meta name="google-adsense-account" content={ADSENSE_CLIENT} />
 
-<!-- Google AdSense (Disabled in OBS/Streamer mode, embedded iframes, and legal/error pages) -->
-{!noindex && !disableAds ? (
-  <script is:inline define:vars={{ adsenseClient: ADSENSE_CLIENT }}>
-    (function () {
-      if (typeof window === 'undefined') return;
-      var p = new URLSearchParams(window.location.search);
-      var inFrame = false;
-      try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
-      if (inFrame || p.has('stream') || p.has('obs') || p.has('bare')) {
-        document.documentElement.classList.add('obs-stream-mode');
-        return;
-      }
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + adsenseClient;
-      s.setAttribute('data-overlays', 'bottom');
-      s.crossOrigin = 'anonymous';
-      document.head.appendChild(s);
-    })();
-  </script>
-) : (
-  <script is:inline>
-    (function () {
-      if (typeof window === 'undefined') return;
-      var p = new URLSearchParams(window.location.search);
-      if (p.has('stream') || p.has('obs') || p.has('bare')) {
-        document.documentElement.classList.add('obs-stream-mode');
-      }
-    })();
-  </script>
-)}
+<!-- Streamer / OBS Mode & Ad Exclusion Guard (Runs synchronously before body renders) -->
+<script is:inline define:vars={{ pageDisableAds: Boolean(noindex || disableAds) }}>
+  (function () {
+    if (typeof window === 'undefined') return;
+    var root = document.documentElement;
+    if (pageDisableAds) {
+      root.setAttribute('data-ads-disabled', 'true');
+    }
+    var p = new URLSearchParams(window.location.search);
+    var inFrame = false;
+    try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    if (p.has('stream') || p.has('obs') || p.has('bare')) {
+      root.classList.add('obs-stream-mode');
+      root.setAttribute('data-ads-disabled', 'true');
+    } else if (inFrame) {
+      root.setAttribute('data-ads-disabled', 'true');
+    }
+  })();
+</script>
 
 <!-- Structured Data Schemas (JSON-LD) -->
 <script type="application/ld+json" set:html={breadcrumbSchema}></script>
@@ -304,22 +291,12 @@ const organizationSchema = JSON.stringify({
   html.dark .prose a {
     color: #38bdf8 !important;
   }
-  /* OBS / Streamer Mode: hide site chrome and any ad containers cleanly */
+  /* OBS / Streamer Mode & Ad-Disabled Pages: hide site chrome and ad slots cleanly */
   html.obs-stream-mode header,
   html.obs-stream-mode footer,
-  html.obs-stream-mode ins.adsbygoogle,
-  html.obs-stream-mode .google-auto-placed {
+  html.obs-stream-mode .el-ad-slot,
+  html[data-ads-disabled="true"] .el-ad-slot {
     display: none !important;
-  }
-  /* Keep bottom toast notifications cleanly above Bottom Anchor ads */
-  html:not(.obs-stream-mode) .fortune-toast,
-  html:not(.obs-stream-mode) .blast-toast,
-  html:not(.obs-stream-mode) .blossom-toast,
-  html:not(.obs-stream-mode) .ladder-toast,
-  html:not(.obs-stream-mode) .marble-toast,
-  html:not(.obs-stream-mode) .roulette-toast,
-  html:not(.obs-stream-mode) .sb-toast {
-    bottom: 6.25rem !important;
   }
   .sr-only-h1 {
     position: absolute;

@@ -1,0 +1,242 @@
+---
+import { ADSTERRA_UNITS } from '../consts';
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const isEn = lang === 'en';
+---
+
+<!-- Pre-Footer Banner Slot (728x90 on Desktop/Tablet, 300x250 on Mobile — never inside game stage) -->
+<aside
+  id="el-footer-ad-slot"
+  class="el-ad-slot el-footer-ad-wrap"
+  aria-label={isEn ? 'Sponsored Advertisement' : '스폰서 광고'}
+  hidden
+>
+  <div class="el-ad-inner">
+    <span class="el-ad-badge">{isEn ? 'SPONSORED' : 'AD · 광고'}</span>
+    <div id="el-footer-ad-mount" class="el-ad-frame-box"></div>
+  </div>
+</aside>
+
+<!-- Wide-Desktop Right Gutter Skyscraper (160x600 on >= 1740px centered pages only — never on full-width game stages) -->
+<aside
+  id="el-rail-ad-slot"
+  class="el-ad-slot el-rail-ad-wrap"
+  aria-label={isEn ? 'Sponsored Side Advertisement' : '사이드 스폰서 광고'}
+  hidden
+>
+  <div class="el-rail-header">
+    <span class="el-ad-badge">{isEn ? 'AD' : '광고'}</span>
+    <button
+      type="button"
+      id="el-rail-close-btn"
+      class="el-rail-close"
+      aria-label={isEn ? 'Hide side ad' : '사이드 광고 닫기'}
+      title={isEn ? 'Hide' : '닫기'}
+    >✕</button>
+  </div>
+  <div id="el-rail-ad-mount" class="el-ad-frame-box"></div>
+</aside>
+
+<script is:inline define:vars={{ units: ADSTERRA_UNITS }}>
+  (function () {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    var root = document.documentElement;
+    var params = new URLSearchParams(window.location.search);
+    var inFrame = false;
+    try {
+      inFrame = window.self !== window.top;
+    } catch (e) {
+      inFrame = true;
+    }
+
+    // Hard safety guard: never load in OBS/Streamer mode, bare embeds, iframes, or excluded legal/404 pages
+    if (
+      inFrame ||
+      root.classList.contains('obs-stream-mode') ||
+      root.getAttribute('data-ads-disabled') === 'true' ||
+      params.has('stream') ||
+      params.has('obs') ||
+      params.has('bare')
+    ) {
+      return;
+    }
+
+    function mountIsolatedBanner(container, unit) {
+      if (!container || !unit || container.getAttribute('data-mounted') === 'true') return;
+      container.setAttribute('data-mounted', 'true');
+      container.style.width = unit.width + 'px';
+      container.style.height = unit.height + 'px';
+
+      var iframe = document.createElement('iframe');
+      iframe.width = String(unit.width);
+      iframe.height = String(unit.height);
+      iframe.scrolling = 'no';
+      iframe.frameBorder = '0';
+      iframe.title = 'Sponsored Advertisement';
+      iframe.setAttribute('aria-label', 'Sponsored Advertisement');
+      iframe.style.cssText =
+        'width:' + unit.width + 'px;height:' + unit.height + 'px;border:0;overflow:hidden;display:block;background:transparent;';
+
+      container.appendChild(iframe);
+
+      var html =
+        '<!doctype html><html><head><meta charset="utf-8">' +
+        '<meta name="referrer" content="strict-origin-when-cross-origin">' +
+        '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;}</style>' +
+        '</head><body>' +
+        '<scr' + 'ipt>var atOptions={key:' + JSON.stringify(unit.key) + ',format:"iframe",height:' + Number(unit.height) + ',width:' + Number(unit.width) + ',params:{}};</scr' + 'ipt>' +
+        '<scr' + 'ipt data-cfasync="false" src=' + JSON.stringify(unit.src) + '></scr' + 'ipt>' +
+        '</body></html>';
+
+      try {
+        var doc = iframe.contentWindow && iframe.contentWindow.document;
+        if (doc) {
+          doc.open();
+          doc.write(html);
+          doc.close();
+        } else {
+          iframe.srcdoc = html;
+        }
+      } catch (err) {
+        iframe.srcdoc = html;
+      }
+    }
+
+    // 1. Pre-Footer Banner (728x90 on >= 760px, 300x250 on < 760px)
+    var footerSlot = document.getElementById('el-footer-ad-slot');
+    var footerMount = document.getElementById('el-footer-ad-mount');
+    if (footerSlot && footerMount) {
+      var footerUnit = window.innerWidth >= 760 ? units.banner728x90 : units.banner300x250;
+      footerSlot.hidden = false;
+      mountIsolatedBanner(footerMount, footerUnit);
+    }
+
+    // 2. Wide-Desktop Right Gutter Skyscraper (160x600)
+    // Excluded on full-width game stages (.game-page-body / .en-game-body) so game controls are never covered
+    var body = document.body;
+    var isFullWidthGameStage =
+      body && (body.classList.contains('game-page-body') || body.classList.contains('en-game-body'));
+    var railSlot = document.getElementById('el-rail-ad-slot');
+    var railMount = document.getElementById('el-rail-ad-mount');
+    var railClose = document.getElementById('el-rail-close-btn');
+    var railDismissed = false;
+
+    function syncRailVisibility() {
+      if (!railSlot || !railMount || isFullWidthGameStage || railDismissed) {
+        if (railSlot) railSlot.hidden = true;
+        return;
+      }
+      if (window.innerWidth >= 1740) {
+        railSlot.hidden = false;
+        mountIsolatedBanner(railMount, units.rail160x600);
+      } else {
+        railSlot.hidden = true;
+      }
+    }
+
+    if (railClose) {
+      railClose.addEventListener('click', function () {
+        railDismissed = true;
+        if (railSlot) railSlot.hidden = true;
+      });
+    }
+
+    syncRailVisibility();
+    window.addEventListener('resize', syncRailVisibility, { passive: true });
+  })();
+</script>
+
+<style>
+  .el-footer-ad-wrap {
+    max-width: 1280px;
+    margin: -0.75rem auto 1.75rem;
+    padding: 0 0 1.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-sizing: border-box;
+  }
+
+  .el-footer-ad-wrap[hidden],
+  .el-rail-ad-wrap[hidden] {
+    display: none !important;
+  }
+
+  .el-ad-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .el-ad-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #475569;
+    text-transform: uppercase;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .el-ad-frame-box {
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .el-rail-ad-wrap {
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 35;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.35rem;
+    border-radius: 10px;
+    background: rgba(9, 13, 22, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+  }
+
+  .el-rail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.15rem;
+  }
+
+  .el-rail-close {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 0.7rem;
+    line-height: 1;
+    padding: 0.1rem 0.25rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .el-rail-close:hover {
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  @media (max-width: 1739px) {
+    .el-rail-ad-wrap {
+      display: none !important;
+    }
+  }
+</style>

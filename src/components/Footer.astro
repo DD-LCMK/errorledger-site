@@ -1,5 +1,6 @@
 ---
 import { getLang, t } from '../i18n';
+import AdsterraSlots from './AdsterraSlots.astro';
 
 const lang = getLang(Astro.url);
 const isEn = lang === 'en';
@@ -8,6 +9,8 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer class="arcade-footer">
+  <AdsterraSlots />
+
   <div class="footer-inner">
     <div class="footer-brand-col">
       <div class="footer-logo">
