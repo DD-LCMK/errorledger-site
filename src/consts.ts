@@ -20,10 +20,10 @@ export const ADSTERRA_UNITS = {
 		width: 728,
 		height: 90,
 	},
-	banner300x250: {
-		key: '85bb86b023a301ded2e4f1a3c27e2774',
-		src: 'https://bauval.org/22/85bb86b023a301ded2e4f1a3c27e2774',
-		width: 300,
-		height: 250,
+	banner320x50: {
+		key: '108efb443b5d13cf19d2c489ceec10bc',
+		src: 'https://bauval.org/22/108efb443b5d13cf19d2c489ceec10bc',
+		width: 320,
+		height: 50,
 	},
 } as const;

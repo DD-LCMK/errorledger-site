@@ -6,7 +6,7 @@ const lang = getLang(Astro.url);
 const isEn = lang === 'en';
 ---
 
-<!-- Pre-Footer Banner Slot (728x90 on Desktop/Tablet, 300x250 on Mobile — never inside game stage) -->
+<!-- Pre-Footer Banner Slot (728x90 on Desktop/Tablet, 320x50 Slim Banner on Mobile — never inside game stage) -->
 <aside
   id="el-footer-ad-slot"
   class="el-ad-slot el-footer-ad-wrap"
@@ -105,11 +105,11 @@ const isEn = lang === 'en';
       }
     }
 
-    // 1. Pre-Footer Banner (728x90 on >= 760px, 300x250 on < 760px)
+    // 1. Pre-Footer Banner (728x90 on >= 760px, 320x50 slim banner on < 760px)
     var footerSlot = document.getElementById('el-footer-ad-slot');
     var footerMount = document.getElementById('el-footer-ad-mount');
     if (footerSlot && footerMount) {
-      var footerUnit = window.innerWidth >= 760 ? units.banner728x90 : units.banner300x250;
+      var footerUnit = window.innerWidth >= 760 ? units.banner728x90 : units.banner320x50;
       footerSlot.hidden = false;
       mountIsolatedBanner(footerMount, footerUnit);
     }
