@@ -9,9 +9,32 @@ import { getKoUrl, getEnUrl } from '../i18n';
 const urlParams = Astro.url.searchParams;
 const streamerMode = urlParams.has('stream') || urlParams.has('obs');
 
-const PAGE_TITLE = `검지직 (Bzzk) - 최근 48시간 치지직 제재 레이더 & 실시간 방송 보호 | ${SITE_TITLE}`;
-const PAGE_DESCRIPTION = "최근 48시간 치지직 채팅 기상도, 클린봇·매니저 제재 통계, 카테고리·시간대별 제재 강도 및 다중 채널 악성 분탕 계정을 실시간 분석하는 검지직(Bzzk) 레이더.";
-const PAGE_KEYWORDS = "검지직, Bzzk, 치지직 제재 레이더, 치지직 채팅 기상도, 치지직 클린봇 통계, 치지직 분탕, 치지직 악성 유저, 치지직 밴 목록, 치지직 블랙리스트, 치지직 밴 현황, 스트리머 방송 보호, 채팅창 분탕 방어";
+const PAGE_TITLE = "검지직 (Bzzk) - 치지직 밴 현황·채팅 제재 통계 & 48시간 보호 레이더 | 에러레저";
+const PAGE_DESCRIPTION = "치지직 실시간 밴 현황, 클린봇·매니저 채팅 제재 내역 통계, 카테고리별 채팅 기상도를 최근 48시간 단위로 분석하는 무료 방송 보호 사이트 검지직(Bzzk).";
+const PAGE_KEYWORDS = "검지직, Bzzk, 치지직 밴 사이트, 치지직 밴 확인, 치지직 밴 확인 사이트, 치지직 밴 내역, 치지직 제재 레이더, 치지직 채팅 기상도, 치지직 클린봇 통계, 치지직 분탕 방어";
+
+const bzzkFaqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "검지직(Bzzk)에서 치지직 밴 내역과 제재 통계를 어떻게 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "검지직은 네이버 치지직 공개 방송에서 발생하는 클린봇 차단, 임시 제한(타임아웃), 활동 제한(영구 밴) 이벤트를 최근 48시간 기준으로 실시간 집계하여 시간대별 기상도와 상위 30개 카테고리별 제재 강도를 한눈에 보여줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "특정 시청자의 실명이나 개인 채팅 로그를 수집하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 검지직은 사적 채팅 원문이나 개인 식별 정보(PII)를 일절 저장하지 않는 Zero-PII 설계를 준수하며, 오직 채널·카테고리 단위의 익명 제재 추이와 분탕 급증 경보만 제공합니다."
+      }
+    }
+  ]
+});
 
 const webAppSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -41,6 +64,7 @@ const webAppSchema = JSON.stringify({
       keywords={PAGE_KEYWORDS}
     />
     <script type="application/ld+json" set:html={webAppSchema}></script>
+    <script type="application/ld+json" set:html={bzzkFaqSchema}></script>
   </head>
   <body class="bzzk-page-body">
     <Header />

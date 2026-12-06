@@ -9,8 +9,11 @@ const games = defineCollection({
 	}),
 	schema: z.object({
 		title: z.string(),
+		seoTitle: z.string().optional(),
 		tagline: z.string(),
 		description: z.string(),
+		seoDescription: z.string().optional(),
+		keywords: z.string().optional(),
 		category: z.enum(['stream', 'card', 'puzzle', 'arcade', 'word', 'strategy']).default('stream'),
 		badge: z.string().default('Popular'),
 		icon: z.string().default('🎡'),

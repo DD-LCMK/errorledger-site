@@ -1,0 +1,18 @@
+# Legacy Korean locale prefix -> root Korean routes (deleted /blog/* & /ko/blog/* intentionally stay 404 for clean de-indexing)
+/ko / 301
+/ko/ / 301
+/ko/bzzk /bzzk 301
+/ko/mbti /mbti 301
+/ko/schedule /schedule 301
+/ko/fortune /fortune 301
+/ko/guide /guide 301
+/ko/tools /tools 301
+/ko/games /games 301
+/ko/games/* /games/:splat 301
+/ko/chzzk-downloader /chzzk-downloader 301
+
+# Legacy tool / methodology paths -> current equivalents
+/tools/epoch-converter /tools 301
+/tools/epoch-converter/ /tools 301
+/methodology /bzzk 301
+/methodology/ /bzzk 301

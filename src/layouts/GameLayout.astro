@@ -7,7 +7,10 @@ import { getLang, getKoUrl, getEnUrl, t } from '../i18n';
 interface Props {
   entry?: { data?: Record<string, any> };
   title?: string;
+  seoTitle?: string;
   description?: string;
+  seoDescription?: string;
+  keywords?: string;
   tagline?: string;
   icon?: string;
   category?: string;
@@ -28,7 +31,10 @@ interface Props {
 const entryData = Astro.props.entry?.data || {};
 const {
   title = entryData.title || '무료 방송용 웹게임',
+  seoTitle = entryData.seoTitle,
   description = entryData.description || '스트리머와 시청자를 위한 무료 인터랙티브 웹게임 및 방송 도구',
+  seoDescription = entryData.seoDescription,
+  keywords = entryData.keywords,
   tagline = entryData.tagline || '무료 웹게임 & 추첨 도구',
   icon = entryData.icon || '🕹️',
   controls = entryData.controls || [],
@@ -125,16 +131,17 @@ const faqSchema = faqItems && faqItems.length > 0 ? JSON.stringify({
     <BaseHead 
       title={lang === 'en'
         ? `${title} - Free Stream Tool | ErrorLedger`
-        : `${title} - 무료 방송용 웹게임 | 에러레저`}
+        : (seoTitle || `${title} - 무료 방송용 웹게임 | 에러레저`)}
       description={lang === 'en'
         ? `${description} Free interactive stream tool for Twitch, YouTube, CHZZK & SOOP streamers.`
-        : `${description} 스트리머와 시청자를 위한 무료 웹게임 도구. 치지직, 유튜브, SOOP 지원.`}
+        : (seoDescription || (description.length > 115 ? description : `${description} 스트리머와 시청자를 위한 무료 웹게임 도구.`))}
+      keywords={keywords}
       lang={lang}
       hreflangKo={koUrl}
       hreflangEn={enUrl}
       breadcrumb={[
         { name: lang === 'en' ? 'Home' : '홈 (Home)', url: lang === 'en' ? '/en' : '/' },
-        { name: lang === 'en' ? 'Stream Tools' : '방송 도구 (Tools)', url: lang === 'en' ? '/en' : '/search' },
+        { name: lang === 'en' ? 'Games & Stream Tools' : '방송용 웹게임 & 추첨기', url: lang === 'en' ? '/en/games' : '/games' },
         { name: title, url: pageUrl }
       ]}
     />

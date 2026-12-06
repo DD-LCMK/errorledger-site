@@ -61,7 +61,7 @@ const truncatedDescription = description && description.length > 160 ? descripti
 const ogImage = typeof image === 'string'
 	? new URL(image, siteBase).href
 	: (image.src.includes('blog-placeholder-1') 
-		? 'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=1200&h=630&fit=crop&q=80' 
+		? new URL('/images/og-default.png', siteBase).href 
 		: new URL(image.src, siteBase).href);
 
 // Builds a dynamic BreadcrumbList for rich results.
