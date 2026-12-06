@@ -157,6 +157,12 @@ const data = entry.data;
             </div>
           </div>
 
+          <!-- Per-Sentence Breakdown Inside Receipt -->
+          <div class="receipt-rounds-box">
+            <span class="receipt-rounds-title" data-ko="📈 문장별 세부 타수 & 정확도" data-en="📈 Per-Sentence Speed & Accuracy">📈 문장별 세부 타수 & 정확도</span>
+            <div class="receipt-rounds-list" id="receipt-rounds-list"></div>
+          </div>
+
           <div class="receipt-actions">
             <button type="button" class="tp-btn-primary" id="btn-play-again">
               🔄 <span data-ko="다시 측정하기 (Enter)" data-en="Test Again (Enter)">다시 측정하기 (Enter)</span>
@@ -168,22 +174,17 @@ const data = entry.data;
         </div>
       </section>
 
-      <!-- Right: Challenger Leaderboard & Streamer Name Input -->
+      <!-- Right: Personal Run History (Solo Self-Diagnosis) -->
       <aside class="tp-side-col">
         <div class="tp-board-card">
           <div class="tp-board-header">
-            <h3 data-ko="🏆 합방·시참 타수 전광판" data-en="🏆 Challenger Leaderboard">🏆 합방·시참 타수 전광판</h3>
+            <h3 data-ko="📊 내 최근 측정 기록" data-en="📊 My Recent Runs">📊 내 최근 측정 기록</h3>
             <button type="button" class="tp-clear-btn" id="btn-clear-board" data-ko="초기화" data-en="Clear">초기화</button>
           </div>
 
-          <div class="tp-player-field">
-            <label for="tp-player-name" data-ko="👤 도전자 닉네임" data-en="👤 Challenger Name">👤 도전자 닉네임</label>
-            <input type="text" id="tp-player-name" maxlength="18" value="스트리머" placeholder="닉네임 입력" />
-          </div>
-
           <div class="tp-board-list" id="tp-board-list">
-            <div class="tp-board-empty" data-ko="5문장을 완주하면 타수 순위가 자동 기록됩니다!" data-en="Complete 5 sentences to log your speed on the board!">
-              5문장을 완주하면 타수 순위가 자동 기록됩니다!
+            <div class="tp-board-empty" data-ko="5문장을 완주하면 내 타수·나이 진단 기록이 여기에 저장됩니다." data-en="Complete 5 sentences to save your personal typing history here.">
+              5문장을 완주하면 내 타수·나이 진단 기록이 여기에 저장됩니다.
             </div>
           </div>
         </div>
@@ -202,9 +203,9 @@ const data = entry.data;
     <p>
       단순 글자 수가 아니라 초성·중성·종성 및 쌍자음·겹모음·겹받침(2타)을 모두 분해하여 대한민국 게이머들에게 익숙한 실제 한컴식 분당 타수(타/분)를 정확히 산출합니다.
     </p>
-    <h3>2. 합방 & 시청자 참여 대결 팁</h3>
+    <h3>2. 방송 손풀기 & 에이징 커브 자가 진단 팁</h3>
     <p>
-      우측 전광판에 도전자 닉네임을 입력하고 돌아가며 5문장을 완주하면 자동으로 1위부터 타수 서열이 정렬됩니다. <strong>지옥의 겹받침·발음</strong> 탭을 선택하면 방송 중 레전드 오타 향연을 연출할 수 있습니다!
+      게임 방송 시작 전 손풀기 루틴으로 5문장을 완주하면 내 최고 기록(PB)과 회차별 타수 변화가 브라우저에 자동 저장됩니다. <strong>지옥의 겹받침·발음</strong> 탭을 선택하면 아나운서급 발음 문장으로 극한의 오타 방어력을 시험해 볼 수 있습니다!
     </p>
   </div>
 </GameLayout>
@@ -539,8 +540,47 @@ const data = entry.data;
 
   /* Receipt Card */
   .tp-receipt-card {
-    border-color: rgba(0, 255, 163, 0.35);
-    background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 65%), #0f172a;
+    border: 2px solid rgba(0, 255, 163, 0.5);
+    background: radial-gradient(circle at 50% 0%, rgba(0, 255, 163, 0.14), rgba(56, 189, 248, 0.08) 45%, transparent 72%), #0f172a;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 255, 163, 0.14);
+    animation: receiptPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes receiptPopIn {
+    0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .receipt-rounds-box {
+    background: rgba(5, 8, 17, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 0.7rem 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .receipt-rounds-title {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 800;
+    color: #94a3b8;
+    margin-bottom: 0.5rem;
+  }
+
+  .receipt-rounds-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .receipt-rounds-list :global(.r-round-pill) {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.28rem 0.65rem;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: #e0f2fe;
   }
 
   .receipt-top-ribbon {
@@ -955,7 +995,7 @@ const data = entry.data;
   const sfx = new SwitchAudio();
   const TOTAL_ROUNDS = 5;
   const PB_KEY = 'el_typing_pb_cpm';
-  const LB_KEY = 'el_typing_leaderboard_v1';
+  const HISTORY_KEY = 'el_typing_self_history_v1';
 
   let currentPack = isEn ? 'english' : 'stream';
   let activeSentences: string[] = [];
@@ -964,6 +1004,7 @@ const data = entry.data;
   let isComposing = false;
   let peakCpm = 0;
   let liveTimerId: number | null = null;
+  let diagnosisShownAt = 0;
 
   interface RoundResult {
     cpm: number;
@@ -986,7 +1027,6 @@ const data = entry.data;
   const valAccuracy = document.getElementById('val-accuracy');
   const valPbSpeed = document.getElementById('val-pb-speed');
 
-  const playerInput = document.getElementById('tp-player-name') as HTMLInputElement | null;
   const boardList = document.getElementById('tp-board-list');
 
   function useWpmDisplay(): boolean {
@@ -1044,22 +1084,21 @@ const data = entry.data;
   function renderLeaderboard() {
     if (!boardList) return;
     try {
-      const raw = JSON.parse(localStorage.getItem(LB_KEY) || '[]') as { name: string; cpm: number; age: number; acc: number }[];
+      const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]') as { runNo: number; cpm: number; age: number; acc: number; tier: string }[];
       if (!raw.length) {
         boardList.innerHTML = `<div class="tp-board-empty">${
-          isEn ? 'Complete 5 sentences to log your speed on the board!' : '5문장을 완주하면 타수 순위가 자동 기록됩니다!'
+          isEn ? 'Complete 5 sentences to save your personal typing history here.' : '5문장을 완주하면 내 타수·나이 진단 기록이 여기에 저장됩니다.'
         }</div>`;
         return;
       }
-      const medals = ['🥇', '🥈', '🥉'];
       boardList.innerHTML = raw
         .slice(0, 10)
         .map(
-          (item, i) => `
+          item => `
           <div class="lb-row">
             <span class="lb-left">
-              <span>${medals[i] || `${i + 1}.`}</span>
-              <span>${escapeHtml(item.name)}</span>
+              <span>#${item.runNo}</span>
+              <span>${escapeHtml(item.tier)} · ${item.acc}%</span>
             </span>
             <span class="lb-right">${formatSpeedShort(item.cpm)} · ${item.age}${isEn ? 'yo' : '세'}</span>
           </div>`
@@ -1281,13 +1320,12 @@ const data = entry.data;
       loadPb();
     }
 
-    // Save to Collab Leaderboard
+    // Save to Solo Personal Run History (most recent first)
     try {
-      const playerName = (playerInput?.value || (isEn ? 'Streamer' : '스트리머')).trim();
-      const board = JSON.parse(localStorage.getItem(LB_KEY) || '[]') as { name: string; cpm: number; age: number; acc: number }[];
-      board.push({ name: playerName, cpm: avgCpm, age: diag.age, acc: avgAcc });
-      board.sort((a, b) => b.cpm - a.cpm);
-      localStorage.setItem(LB_KEY, JSON.stringify(board.slice(0, 15)));
+      const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]') as { runNo: number; cpm: number; age: number; acc: number; tier: string }[];
+      const nextNo = (history[0]?.runNo || 0) + 1;
+      history.unshift({ runNo: nextNo, cpm: avgCpm, age: diag.age, acc: avgAcc, tier: diag.tier });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 12)));
       renderLeaderboard();
     } catch {}
 
@@ -1300,6 +1338,7 @@ const data = entry.data;
     const resBest = document.getElementById('res-best-round');
     const resAcc = document.getElementById('res-accuracy');
     const resPct = document.getElementById('res-percentile');
+    const roundsListEl = document.getElementById('receipt-rounds-list');
 
     if (tierEl) tierEl.textContent = diag.tier;
     if (ageEl) ageEl.textContent = isEn ? `Age ${diag.age}` : `${diag.age}세`;
@@ -1309,9 +1348,17 @@ const data = entry.data;
     if (resBest) resBest.textContent = formatSpeed(bestRound);
     if (resAcc) resAcc.textContent = `${avgAcc}%`;
     if (resPct) resPct.textContent = diag.pct;
+    if (roundsListEl) {
+      roundsListEl.innerHTML = roundResults
+        .map((r, i) => `<span class="r-round-pill">R${i + 1}: ${formatSpeedShort(r.cpm)} (${r.acc}%)</span>`)
+        .join('');
+    }
 
+    diagnosisShownAt = performance.now();
+    inputEl?.blur();
     arenaCard?.classList.add('hidden');
     receiptCard?.classList.remove('hidden');
+    receiptCard?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
     (receiptCard as any).__lastSummary = isEn
       ? `[⌨️ Streamer Typing Age Report — ErrorLedger]\n• Diagnosed Age: Age ${diag.age} (${diag.tier} · ${diag.title})\n• Effective Speed: ${formatSpeed(avgCpm)} | Best Round: ${formatSpeed(bestRound)}\n• Accuracy: ${avgAcc}% (${diag.pct})\n▶ Try free: https://errorledger.com/en/games/typing-test`
@@ -1355,13 +1402,19 @@ const data = entry.data;
 
   inputEl?.addEventListener('keydown', e => {
     if (e.repeat) return;
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') {
       sfx.keyTap(true);
       const target = activeSentences[roundIdx] || '';
       if (inputEl && inputEl.value.length >= Math.ceil(target.length * 0.6)) {
         e.preventDefault();
-        isComposing = false;
-        completeCurrentRound();
+        e.stopPropagation();
+        const submittingRound = roundIdx;
+        setTimeout(() => {
+          if (roundIdx === submittingRound) {
+            isComposing = false;
+            completeCurrentRound();
+          }
+        }, 0);
       }
       return;
     }
@@ -1403,12 +1456,17 @@ const data = entry.data;
   });
 
   document.getElementById('btn-clear-board')?.addEventListener('click', () => {
-    localStorage.removeItem(LB_KEY);
+    localStorage.removeItem(HISTORY_KEY);
     renderLeaderboard();
   });
 
   window.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && receiptCard && !receiptCard.classList.contains('hidden')) {
+    if (
+      e.key === 'Enter' &&
+      receiptCard &&
+      !receiptCard.classList.contains('hidden') &&
+      performance.now() - diagnosisShownAt > 500
+    ) {
       e.preventDefault();
       startNewSession();
     }
@@ -1424,10 +1482,6 @@ const data = entry.data;
       b.classList.toggle('active', (b as HTMLElement).dataset.pack === 'english');
     });
     if (inputEl) inputEl.placeholder = 'Type the sentence above accurately (Press Enter when done)';
-    if (playerInput && playerInput.value === '스트리머') {
-      playerInput.value = 'Streamer';
-      playerInput.placeholder = 'Enter name';
-    }
   }
 
   loadPb();
