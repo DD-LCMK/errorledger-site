@@ -1,0 +1,193 @@
+---
+import BaseHead from '../../../components/BaseHead.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { getKoUrl, getEnUrl } from '../../../i18n';
+
+const siteBase = Astro.site?.toString() || 'https://errorledger.com';
+const rawPath = Astro.url.pathname.replace(/\/$/, '');
+const koUrl = getKoUrl(siteBase, rawPath);
+const enUrl = getEnUrl(siteBase, rawPath);
+
+const urlParams = Astro.url.searchParams;
+const streamerMode = urlParams.has('stream') || urlParams.has('obs');
+const gameUrl = streamerMode
+  ? '/games/typing-test?bare=1&stream=true&lang=en'
+  : '/games/typing-test?bare=1&lang=en';
+
+const webAppSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Streamer Typing Speed & Keyboard Age Test — ErrorLedger",
+  "alternateName": ["Streamer Typing Test", "Keyboard Age Test", "WPM & CPM Benchmark", "스트리머 타자 피지컬 판독기"],
+  "url": enUrl,
+  "description": "Free 5-sentence streamer typing speed & accuracy benchmark (WPM & CPM) with custom Thock/Clicky mechanical switch audio and a shareable Keyboard Age Report Card.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All (Web Browser, Chrome, Edge, Safari, Mobile)",
+  "inLanguage": ["en-US", "ko-KR"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+});
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <BaseHead
+      title="Streamer Typing Speed & Keyboard Age Test (WPM) | ErrorLedger"
+      description="Test your typing WPM, CPM, and accuracy across 5 esports & stream chat sentences! Features mechanical Thock/Clicky switch audio and an official Keyboard Age Report Card."
+      lang="en"
+      hreflangKo={koUrl}
+      hreflangEn={enUrl}
+      keywords="Typing Speed Test, Streamer Typing Test, Keyboard Age Test, WPM Test Online, Mechanical Switch Typing Game, Esports Typing Benchmark"
+    />
+    <script type="application/ld+json" set:html={webAppSchema}></script>
+  </head>
+  <body class="en-game-body">
+    <Header />
+
+    <main class="en-game-main">
+      <h1 class="sr-only-h1">Streamer Typing Speed &amp; Keyboard Age Test — WPM &amp; Accuracy Benchmark</h1>
+      <div class="en-game-frame-wrap">
+        <iframe
+          src={gameUrl}
+          class="en-game-iframe"
+          id="game-iframe"
+          title="Streamer Typing Speed & Keyboard Age Test — ErrorLedger"
+          allowfullscreen
+          loading="eager"
+          scrolling="yes"
+        ></iframe>
+      </div>
+
+      {!streamerMode && (
+        <details class="stream-bottom-details">
+          <summary class="details-summary">
+            <span>📖 Detailed Guide & FAQ</span>
+            <span class="chevron">▼</span>
+          </summary>
+          <div class="details-content">
+            <div class="details-faq-section">
+              <h3>Streamer Typing Speed & Keyboard Age Test FAQ</h3>
+              <div class="details-faq-grid">
+                <div class="details-faq-card">
+                  <strong class="faq-q">Q. How are WPM, CPM, and Keyboard Age calculated?</strong>
+                  <p class="faq-a">Timing starts on your first keystroke of each sentence. Effective CPM counts accurate keystrokes per minute (WPM = CPM / 5), diagnosing your Keyboard Age from Age 16 (Pro 150+ WPM) to Age 64.</p>
+                </div>
+                <div class="details-faq-card">
+                  <strong class="faq-q">Q. Can I customize the keyboard switch sound?</strong>
+                  <p class="faq-a">Yes! Switch instantly between Creamy Thock, Clicky Blue mechanical switches, or Mute at the top-right bar.</p>
+                </div>
+                <div class="details-faq-card">
+                  <strong class="faq-q">Q. Does it support Korean typing practice too?</strong>
+                  <p class="faq-a">Yes! Select any Korean pack tab (Stream Memes, Tongue-Twisters, or Proverbs) to measure standard Korean 2-Bulsik Jamo strokes per minute.</p>
+                </div>
+                <div class="details-faq-card">
+                  <strong class="faq-q">Q. Can I run collab typing battles on stream?</strong>
+                  <p class="faq-a">Enter each challenger's nickname in the right-hand Leaderboard panel to rank every 5-sentence run automatically.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      )}
+    </main>
+
+    {!streamerMode && <Footer />}
+
+    <script>
+      const iframe = document.getElementById('game-iframe') as HTMLIFrameElement;
+      if (iframe) {
+        var sp = new URLSearchParams(window.location.search);
+        if (sp.has('stream') || sp.has('obs')) {
+          var s = document.createElement('style');
+          s.textContent = [
+            'footer { display: none !important; }',
+            '.stream-bottom-details { display: none !important; }',
+            '.arcade-header { display: none !important; }',
+            '.en-game-main { padding: 0 !important; margin: 0 !important; max-width: none !important; }',
+            '.en-game-frame-wrap { height: 100vh !important; }',
+            '.en-game-iframe { height: 100vh !important; }'
+          ].join(' ');
+          document.head.appendChild(s);
+          if (!iframe.src.includes('stream=true')) {
+            iframe.src = iframe.src + '&stream=true';
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .en-game-body {
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+  }
+  .en-game-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0.5rem 0.75rem 2rem !important;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+  .en-game-frame-wrap {
+    width: 100%;
+    height: 760px;
+  }
+  .en-game-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: transparent;
+  }
+  .stream-bottom-details {
+    margin-top: 1.5rem;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .details-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #94a3b8;
+    cursor: pointer;
+    list-style: none;
+  }
+  .details-summary::-webkit-details-marker { display: none; }
+  .chevron { font-size: 0.65rem; color: #a855f7; }
+  .details-content {
+    padding: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  .details-faq-section h3 { font-size: 0.95rem; color: #f8fafc; margin: 0 0 0.75rem; }
+  .details-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .details-faq-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+  }
+  .faq-q { display: block; font-size: 0.82rem; color: #e2e8f0; margin-bottom: 0.35rem; }
+  .faq-a { margin: 0; font-size: 0.78rem; color: #94a3b8; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .details-faq-grid { grid-template-columns: 1fr; }
+    .en-game-frame-wrap { height: 920px; }
+  }
+</style>

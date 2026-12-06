@@ -87,6 +87,16 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
                   <span class="dropdown-item-desc">{isEn ? "5x5 Diamond Cash-Out Game" : "5×5 익절 vs 손절 보석 캐기"}</span>
                 </div>
               </a>
+              <a href={`${prefix}/games/typing-test`} class={`dropdown-item ${currentPath.includes('/games/typing-test') ? 'active' : ''}`}>
+                <span class="dropdown-item-icon">⌨️</span>
+                <div class="dropdown-item-content">
+                  <div class="dropdown-item-header">
+                    <span class="dropdown-item-title">{t(lang, 'nav.typing_test')}</span>
+                    <span class="dropdown-pill hot">NEW</span>
+                  </div>
+                  <span class="dropdown-item-desc">{isEn ? "WPM & Keyboard Age Receipt" : "분당 타수·오타율 나이 진단서"}</span>
+                </div>
+              </a>
               <a href={`${prefix}/games/reaction-test`} class={`dropdown-item ${currentPath.includes('/games/reaction-test') ? 'active' : ''}`}>
                 <span class="dropdown-item-icon">⚡</span>
                 <div class="dropdown-item-content">
@@ -439,6 +449,16 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
             <div class="drawer-item-info">
               <span class="drawer-item-name">{t(lang, 'nav.mine_gems')}</span>
               <span class="drawer-item-desc">{isEn ? "5x5 Diamond Cash-Out Game" : "5×5 익절 vs 손절 보석 캐기"}</span>
+            </div>
+          </a>
+          <a 
+            href={`${prefix}/games/typing-test`}
+            class={`drawer-nav-item ${currentPath.includes('/games/typing-test') ? 'active' : ''}`}
+          >
+            <span class="drawer-item-icon">⌨️</span>
+            <div class="drawer-item-info">
+              <span class="drawer-item-name">{t(lang, 'nav.typing_test')}</span>
+              <span class="drawer-item-desc">{isEn ? "WPM & Keyboard Age Receipt" : "분당 타수·오타율 나이 진단서"}</span>
             </div>
           </a>
           <a 

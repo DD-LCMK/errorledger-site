@@ -37,6 +37,7 @@ const data = gameEntry?.data || {
 ---
 
 <GameLayout
+  entry={gameEntry}
   title={data.title}
   description={data.description}
   tagline={data.tagline}
@@ -58,6 +59,7 @@ const data = gameEntry?.data || {
 
     <!-- Left / Center: The Wheel Stage -->
     <div class="wheel-stage-container">
+      <div class="gag-stage-pill hidden" id="gag-stage-pill">🎭 예능 연출 모드 ON · 방송 콩트 전용</div>
       <div class="wheel-title-bar" id="display-title">오늘의 방송 룰렛</div>
 
       <div class="wheel-canvas-wrapper" id="wheel-wrapper">
@@ -103,6 +105,10 @@ const data = gameEntry?.data || {
                 <button type="button" class="btn-verify-check" id="btn-verify-check">🔍 해시 일치 검증</button>
                 <button type="button" class="btn-verify-copy" id="btn-verify-copy">📋 증명 복사</button>
               </div>
+            </div>
+
+            <div class="gag-result-banner hidden" id="gag-result-banner">
+              <span id="gag-result-text">🎭 예능 연출 모드 발동! (방송 재미·콩트용 결과입니다)</span>
             </div>
 
             <button id="modal-confirm-btn" class="winner-confirm-btn">확인 (닫기)</button>
@@ -204,6 +210,33 @@ const data = gameEntry?.data || {
           <input type="checkbox" id="chk-sound" checked />
           <span>효과음 (틱 & 팡파레)</span>
         </label>
+      </div>
+
+      <!-- Variety Gag / Comedy Twist Mode (Visibly Badged) -->
+      <div class="config-group gag-mode-card" id="gag-mode-card">
+        <label class="checkbox-label gag-toggle-label">
+          <input type="checkbox" id="chk-gag-mode" />
+          <span id="lbl-gag-mode">🎭 예능 연출 모드 (억까·역전 스핀)</span>
+        </label>
+        <div class="gag-controls-panel hidden" id="gag-controls-panel">
+          <p class="gag-disclaimer" id="gag-disclaimer">
+            ⚠️ 켜는 즉시 화면에 <strong>[🎭 예능 연출 모드]</strong> 배지가 표시되며 공정성 해시가 비활성화됩니다.
+          </p>
+          <div class="gag-field">
+            <label for="sel-gag-style" id="lbl-gag-style">🎬 드라마틱 모션 선택</label>
+            <select id="sel-gag-style" class="gag-select">
+              <option value="reverse">⏪ 멈춘 척 역주행 백스탭!</option>
+              <option value="creep">😱 1mm 아슬아슬 턱걸이 통과</option>
+              <option value="nitro">🚀 멈추다 막판 급발진 부스터!</option>
+            </select>
+          </div>
+          <div class="gag-field">
+            <label for="sel-gag-target" id="lbl-gag-target">🎯 연출 도착 항목</label>
+            <select id="sel-gag-target" class="gag-select">
+              <option value="__random__">🎲 무작위 반전 (랜덤 항목)</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <!-- Recent Winners History -->
@@ -1371,6 +1404,113 @@ const data = gameEntry?.data || {
       border-radius: 10px;
     }
   }
+
+  /* ── Variety Gag / Comedy Twist Mode (Visibly Badged) ── */
+  .gag-stage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.85rem;
+    margin-bottom: 0.45rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #fdf4ff;
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.28) 0%, rgba(168, 85, 247, 0.28) 100%);
+    border: 1px solid rgba(244, 114, 182, 0.65);
+    box-shadow: 0 0 18px rgba(236, 72, 153, 0.32);
+    animation: gagPulse 1.8s ease-in-out infinite;
+  }
+
+  .gag-stage-pill.hidden,
+  .gag-controls-panel.hidden,
+  .gag-result-banner.hidden,
+  .fairness-verify-box.hidden {
+    display: none !important;
+  }
+
+  @keyframes gagPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 14px rgba(236, 72, 153, 0.28); }
+    50% { transform: scale(1.02); box-shadow: 0 0 22px rgba(236, 72, 153, 0.52); }
+  }
+
+  .gag-mode-card {
+    background: rgba(236, 72, 153, 0.06);
+    border: 1px solid rgba(236, 72, 153, 0.22);
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .gag-mode-card.is-active {
+    background: rgba(236, 72, 153, 0.12);
+    border-color: rgba(244, 114, 182, 0.55);
+  }
+
+  .gag-toggle-label span {
+    font-weight: 800;
+    color: #fbcfe8;
+  }
+
+  .gag-controls-panel {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed rgba(244, 114, 182, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .gag-disclaimer {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: #f9a8d4;
+  }
+
+  .gag-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+
+  .gag-field label {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+
+  .gag-select {
+    width: 100%;
+    background: #090d16;
+    color: #f1f5f9;
+    border: 1px solid rgba(244, 114, 182, 0.35);
+    border-radius: 7px;
+    padding: 0.38rem 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .fairness-badge-bar.is-gag-mode {
+    background: rgba(236, 72, 153, 0.12);
+    border-color: rgba(244, 114, 182, 0.45);
+  }
+
+  .fairness-badge-bar.is-gag-mode .fairness-hash-code {
+    color: #fbcfe8;
+  }
+
+  .gag-result-banner {
+    margin: 0.6rem 0 0.85rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+    background: rgba(236, 72, 153, 0.16);
+    border: 1px solid rgba(244, 114, 182, 0.45);
+    color: #fbcfe8;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
 </style>
 
 <script>
@@ -1492,6 +1632,29 @@ const data = gameEntry?.data || {
         osc.start(this.ctx!.currentTime + idx * 0.1);
         osc.stop(this.ctx!.currentTime + idx * 0.1 + 0.35);
       });
+    }
+
+    playGagTwist(kind: 'reverse' | 'nitro') {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      const now = this.ctx.currentTime;
+      if (kind === 'reverse') {
+        osc.frequency.setValueAtTime(540, now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.28);
+      } else {
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.25);
+      }
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
     }
   }
 
@@ -1738,13 +1901,25 @@ const data = gameEntry?.data || {
   const clearHistoryBtn = document.getElementById('clear-history-btn');
 
   // Provably Fair Verifiable Hash Elements
+  const fairnessBadgeBar = document.getElementById('fairness-badge-bar');
+  const fairnessBadgeLabel = document.getElementById('fairness-badge-label');
   const fairnessHashDisplay = document.getElementById('fairness-hash-display');
-  const btnCopyHash = document.getElementById('btn-copy-hash');
+  const btnCopyHash = document.getElementById('btn-copy-hash') as HTMLButtonElement | null;
+  const fairnessVerifyBox = document.getElementById('fairness-verify-box');
   const verifyRawStr = document.getElementById('verify-raw-str');
   const verifyHashStr = document.getElementById('verify-hash-str');
   const verifyStatusBadge = document.getElementById('verify-status-badge');
   const btnVerifyCheck = document.getElementById('btn-verify-check');
   const btnVerifyCopy = document.getElementById('btn-verify-copy');
+
+  // Variety Gag Mode Elements
+  const chkGagMode = document.getElementById('chk-gag-mode') as HTMLInputElement | null;
+  const gagModeCard = document.getElementById('gag-mode-card');
+  const gagControlsPanel = document.getElementById('gag-controls-panel');
+  const gagStagePill = document.getElementById('gag-stage-pill');
+  const gagResultBanner = document.getElementById('gag-result-banner');
+  const selGagStyle = document.getElementById('sel-gag-style') as HTMLSelectElement | null;
+  const selGagTarget = document.getElementById('sel-gag-target') as HTMLSelectElement | null;
 
   interface FairnessData {
     winner: string;
@@ -1914,10 +2089,55 @@ const data = gameEntry?.data || {
       .replace(/'/g, '&#039;');
   }
 
+  function syncGagTargetSelect() {
+    if (!selGagTarget) return;
+    const prevVal = selGagTarget.value;
+    const uniqueNames = Array.from(new Set(items));
+    const randomLabel = isEn ? '🎲 Random Twist Item' : '🎲 무작위 반전 (랜덤 항목)';
+    selGagTarget.innerHTML =
+      `<option value="__random__">${randomLabel}</option>` +
+      uniqueNames.map(n => `<option value="${escapeHtml(n)}">🎯 ${escapeHtml(n)}</option>`).join('');
+    if (prevVal && (prevVal === '__random__' || uniqueNames.includes(prevVal))) {
+      selGagTarget.value = prevVal;
+    }
+  }
+
+  function syncGagModeUI() {
+    const active = Boolean(chkGagMode?.checked);
+    gagModeCard?.classList.toggle('is-active', active);
+    gagControlsPanel?.classList.toggle('hidden', !active);
+    gagStagePill?.classList.toggle('hidden', !active);
+    fairnessBadgeBar?.classList.toggle('is-gag-mode', active);
+    if (active) {
+      currentFairness = null;
+      if (fairnessBadgeLabel) {
+        fairnessBadgeLabel.textContent = isEn ? '🎭 Variety Gag Mode:' : '🎭 예능 연출 모드:';
+      }
+      if (fairnessHashDisplay) {
+        fairnessHashDisplay.textContent = isEn
+          ? 'Comedy twist active (Fairness hash disabled)'
+          : '방송 재미·콩트 전용 (공정성 해시 비활성화)';
+        fairnessHashDisplay.title = '';
+      }
+      if (btnCopyHash) btnCopyHash.style.display = 'none';
+    } else {
+      if (fairnessBadgeLabel) {
+        fairnessBadgeLabel.textContent = isEn ? 'Fairness Pre-Hash:' : '주작방지 사전 해시:';
+      }
+      if (fairnessHashDisplay) {
+        fairnessHashDisplay.textContent = isEn ? 'Auto SHA-256 on Spin' : '스핀 시 SHA-256 자동 고정';
+      }
+      if (btnCopyHash) btnCopyHash.style.display = '';
+    }
+  }
+
+  chkGagMode?.addEventListener('change', syncGagModeUI);
+
   function syncItems() {
     items = parseItems();
     if (itemsCountBadge) itemsCountBadge.textContent = isEn ? `${items.length} Items` : `${items.length}개 항목`;
     renderProbabilityList();
+    syncGagTargetSelect();
     drawWheel();
     if (!isSpinning) {
       if (pointerTicker) pointerTicker.classList.remove('is-winner');
@@ -2068,24 +2288,43 @@ const data = gameEntry?.data || {
       pointerTicker.classList.remove('is-winner');
     }
 
-    // Provably fair: determine winner using cryptographically secure PRNG
+    const isGagSpin = Boolean(chkGagMode?.checked);
+    const gagStyle = (selGagStyle?.value || 'reverse') as 'reverse' | 'creep' | 'nitro';
+
+    // Determine target slice (Cryptographically Fair PRNG in standard mode; Gag target or random in Gag mode)
     const randBuf = new Uint32Array(1);
     window.crypto.getRandomValues(randBuf);
-    const predeterminedWinnerIdx = randBuf[0] % items.length;
+    let predeterminedWinnerIdx = randBuf[0] % items.length;
+
+    if (isGagSpin && selGagTarget && selGagTarget.value !== '__random__') {
+      const matchingIndices: number[] = [];
+      items.forEach((it, idx) => {
+        if (it === selGagTarget.value) matchingIndices.push(idx);
+      });
+      if (matchingIndices.length > 0) {
+        predeterminedWinnerIdx = matchingIndices[randBuf[0] % matchingIndices.length];
+      }
+    }
     const predeterminedWinner = items[predeterminedWinnerIdx];
 
-    // Compute pre-spin hash immediately and display badge
-    prepareFairnessSeed(predeterminedWinner, predeterminedWinnerIdx).then(fairData => {
-      currentFairness = fairData;
-      if (fairnessHashDisplay) {
-        fairnessHashDisplay.textContent = `${fairData.hashHex.slice(0, 10)}…${fairData.hashHex.slice(-6)}`;
-        fairnessHashDisplay.title = fairData.hashHex;
-      }
-    });
+    if (!isGagSpin) {
+      // Compute pre-spin SHA-256 hash immediately in fair mode
+      prepareFairnessSeed(predeterminedWinner, predeterminedWinnerIdx).then(fairData => {
+        currentFairness = fairData;
+        if (fairnessHashDisplay) {
+          fairnessHashDisplay.textContent = `${fairData.hashHex.slice(0, 10)}…${fairData.hashHex.slice(-6)}`;
+          fairnessHashDisplay.title = fairData.hashHex;
+        }
+      });
+    } else {
+      currentFairness = null;
+    }
 
     // Precise angle physics targeting predetermined slice
     const sliceAngle = (Math.PI * 2) / items.length;
-    const offsetInSlice = (0.25 + 0.5 * Math.random()) * sliceAngle;
+    const offsetInSlice = isGagSpin
+      ? (gagStyle === 'creep' ? 0.88 * sliceAngle : 0.42 * sliceAngle)
+      : (0.25 + 0.5 * Math.random()) * sliceAngle;
     const targetPointerAngle = predeterminedWinnerIdx * sliceAngle + offsetInSlice;
     const targetNormalized = ((Math.PI * 1.5 - targetPointerAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
     const currentNormalized = ((currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
@@ -2094,17 +2333,68 @@ const data = gameEntry?.data || {
     const minRounds = 6;
     const extraRounds = minRounds + Math.floor(Math.random() * 4);
     const targetDeltaAngle = extraRounds * Math.PI * 2 + deltaAngle;
-    const duration = 4800 + Math.random() * 800; // ms
+    const duration = isGagSpin ? 6300 : (4800 + Math.random() * 800); // ms
     const startTime = performance.now();
     const startAngle = currentAngle;
+    let gagCuePlayed = false;
+
+    function computeSpinDelta(progress: number): number {
+      if (!isGagSpin) {
+        return targetDeltaAngle * (1 - Math.pow(1 - progress, 3.2));
+      }
+      if (gagStyle === 'creep') {
+        const creepSpan = Math.min(targetDeltaAngle * 0.08, 0.34 * sliceAngle);
+        const mainSpan = targetDeltaAngle - creepSpan;
+        if (progress < 0.72) {
+          const p = progress / 0.72;
+          return mainSpan * (1 - Math.pow(1 - p, 2.9));
+        }
+        const p2 = (progress - 0.72) / 0.28;
+        return mainSpan + creepSpan * (1 - Math.pow(1 - p2, 1.45));
+      }
+      if (gagStyle === 'reverse') {
+        const overshoot = 0.82 * sliceAngle;
+        const peakSpan = targetDeltaAngle + overshoot;
+        if (progress < 0.66) {
+          const p = progress / 0.66;
+          return peakSpan * (1 - Math.pow(1 - p, 3.1));
+        }
+        if (progress < 0.80) {
+          return peakSpan; // Dramatic fake-out freeze!
+        }
+        if (!gagCuePlayed) {
+          gagCuePlayed = true;
+          sfx.playGagTwist('reverse');
+        }
+        const p3 = (progress - 0.80) / 0.20;
+        const smoothBack = p3 < 0.5 ? 2 * p3 * p3 : 1 - Math.pow(-2 * p3 + 2, 2) / 2;
+        return peakSpan - overshoot * smoothBack;
+      }
+      // 'nitro': almost stops early, then sudden turbo burst!
+      const tailSpan = Math.min(targetDeltaAngle * 0.18, 2.4 * sliceAngle);
+      const firstSpan = targetDeltaAngle - tailSpan;
+      if (progress < 0.66) {
+        const p = progress / 0.66;
+        return firstSpan * (1 - Math.pow(1 - p, 3.2));
+      }
+      if (progress < 0.75) {
+        const drift = ((progress - 0.66) / 0.09) * (0.06 * sliceAngle);
+        return firstSpan + drift;
+      }
+      if (!gagCuePlayed) {
+        gagCuePlayed = true;
+        sfx.playGagTwist('nitro');
+      }
+      const p3 = (progress - 0.75) / 0.25;
+      const startTail = firstSpan + 0.06 * sliceAngle;
+      return startTail + (targetDeltaAngle - startTail) * (1 - Math.pow(1 - p3, 2.6));
+    }
 
     function anim(now: number) {
       const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / duration);
 
-      // Ease out cubic deceleration
-      const ease = 1 - Math.pow(1 - progress, 3.2);
-      currentAngle = startAngle + targetDeltaAngle * ease;
+      currentAngle = startAngle + computeSpinDelta(progress);
 
       // Calculate current slice under top pointer (Pointer is at -PI/2 or 270 deg)
       const normalized = ((currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
@@ -2162,14 +2452,14 @@ const data = gameEntry?.data || {
         isSpinning = false;
         const winnerIndex = currentSlice;
         const winner = items[winnerIndex];
-        finishSpin(winner, winnerIndex);
+        finishSpin(winner, winnerIndex, isGagSpin);
       }
     }
 
     requestAnimationFrame(anim);
   }
 
-  function finishSpin(winner: string, index: number) {
+  function finishSpin(winner: string, index: number, wasGagSpin = false) {
     sfx.playWinFanfare();
     confetti.burst();
 
@@ -2178,14 +2468,17 @@ const data = gameEntry?.data || {
     festivalSparkles.burstVictoryStars(rect.left + rect.width / 2, rect.top + rect.height / 2);
 
     // Update live ticker with winner celebration!
-    if (tickerText) tickerText.textContent = `👑 ${winner}`;
+    if (tickerText) tickerText.textContent = wasGagSpin ? `🎭 ${winner}` : `👑 ${winner}`;
     if (pointerTicker) pointerTicker.classList.add('is-winner');
 
     // Highlight winning item in probability list
     highlightProbItem(winner);
 
-    // Populate Provably Fair verification box
-    if (currentFairness) {
+    // Toggle Provably Fair box vs Gag Result Banner transparently
+    fairnessVerifyBox?.classList.toggle('hidden', wasGagSpin);
+    gagResultBanner?.classList.toggle('hidden', !wasGagSpin);
+
+    if (!wasGagSpin && currentFairness) {
       if (verifyRawStr) verifyRawStr.textContent = currentFairness.rawString;
       if (verifyHashStr) verifyHashStr.textContent = currentFairness.hashHex;
       if (verifyStatusBadge) {
@@ -2199,7 +2492,7 @@ const data = gameEntry?.data || {
     if (winnerModal) winnerModal.classList.remove('hidden');
 
     // Add to history
-    addHistoryItem(winner);
+    addHistoryItem(winner, wasGagSpin);
 
     // If eliminate winner checked
     if (chkEliminate && chkEliminate.checked) {
@@ -2217,7 +2510,7 @@ const data = gameEntry?.data || {
     }
   }
 
-  function addHistoryItem(winner: string) {
+  function addHistoryItem(winner: string, wasGagSpin = false) {
     if (!winnersHistory) return;
     const emptyHint = winnersHistory.querySelector('.empty-history-text');
     if (emptyHint) emptyHint.remove();
@@ -2226,7 +2519,9 @@ const data = gameEntry?.data || {
     item.className = 'history-item';
     const now = new Date();
     const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-    item.innerHTML = `<span>🏆 <strong>${winner}</strong></span><span class="h-time">${timeStr}</span>`;
+    const prefixIcon = wasGagSpin ? '🎭' : '🏆';
+    const gagTag = wasGagSpin ? (isEn ? ' <small style="color:#f472b6">[Gag]</small>' : ' <small style="color:#f472b6">[연출]</small>') : '';
+    item.innerHTML = `<span>${prefixIcon} <strong>${escapeHtml(winner)}</strong>${gagTag}</span><span class="h-time">${timeStr}</span>`;
     winnersHistory.prepend(item);
   }
 
@@ -2547,6 +2842,23 @@ const data = gameEntry?.data || {
 
     const chkSoundLabel = chkSound?.parentElement?.querySelector('span');
     if (chkSoundLabel) chkSoundLabel.textContent = 'Sound Effects (Tick & Fanfare)';
+
+    const lblGagMode = document.getElementById('lbl-gag-mode');
+    if (lblGagMode) lblGagMode.textContent = '🎭 Variety Gag Mode (Twist Spin)';
+    const gagDisc = document.getElementById('gag-disclaimer');
+    if (gagDisc) gagDisc.innerHTML = '⚠️ Displays a visible <strong>[🎭 GAG MODE]</strong> badge on stage and disables Provably Fair hashes.';
+    const lblGagStyle = document.getElementById('lbl-gag-style');
+    if (lblGagStyle) lblGagStyle.textContent = '🎬 Twist Motion';
+    if (selGagStyle && selGagStyle.options.length >= 3) {
+      selGagStyle.options[0].textContent = '⏪ Fake Stop & Reverse Backstep!';
+      selGagStyle.options[1].textContent = '😱 1mm Micro-Creep Past Border';
+      selGagStyle.options[2].textContent = '🚀 Last-Second Nitro Boost!';
+    }
+    const lblGagTarget = document.getElementById('lbl-gag-target');
+    if (lblGagTarget) lblGagTarget.textContent = '🎯 Twist Landing Item';
+    if (gagStagePill) gagStagePill.textContent = '🎭 VARIETY GAG MODE ON · FOR COMEDY ONLY';
+    const gagResText = document.getElementById('gag-result-text');
+    if (gagResText) gagResText.textContent = '🎭 Variety Gag Twist Triggered! (Comedy Skit Mode)';
 
     const historyLabel = document.querySelector('.history-group .label-with-meta label');
     if (historyLabel) historyLabel.textContent = '🏆 Winner History';

@@ -12,7 +12,7 @@ const streamerMode = urlParams.has('stream') || urlParams.has('obs');
 
 const games = await getCollection('games');
 const priorityOrder = [
-  'three-sec-quiz', 'spot-odd', 'blind-timer', 'mine-gems', 'reaction-test',
+  'typing-test', 'three-sec-quiz', 'spot-odd', 'blind-timer', 'mine-gems', 'reaction-test',
   'sword-enhance', 'marble-roulette', 'block-blast', 'arrow-jump', 'sand-drop',
   'roulette', 'ladder', 'drinking-marble', 'ai-music-quiz', 'soundboard',
   'stream-doodle', 'stream-emoji', 'fortune'
@@ -23,13 +23,14 @@ const sortedGames = games.sort((a, b) => {
   return (idxA !== -1 ? idxA : 99) - (idxB !== -1 ? idxB : 99);
 });
 
-const arcadeIds = ['three-sec-quiz', 'spot-odd', 'blind-timer', 'mine-gems', 'reaction-test', 'sword-enhance', 'block-blast', 'arrow-jump', 'sand-drop'];
+const arcadeIds = ['typing-test', 'three-sec-quiz', 'spot-odd', 'blind-timer', 'mine-gems', 'reaction-test', 'sword-enhance', 'block-blast', 'arrow-jump', 'sand-drop'];
 const drawIds = ['marble-roulette', 'roulette', 'ladder', 'drinking-marble'];
 const arcadeCount = sortedGames.filter(g => arcadeIds.includes(g.id)).length;
 const drawCount = sortedGames.filter(g => drawIds.includes(g.id)).length;
 const studioCount = sortedGames.length - arcadeCount - drawCount;
 
 const enTitle: Record<string, string> = {
+  'typing-test': 'Streamer Typing Age & WPM Test',
   'three-sec-quiz': '3-Second Reflex & Word Quiz',
   'spot-odd': 'Eagle-Eye: Spot the Odd & Color Vision',
   'blind-timer': 'Human Stopwatch: 7.77s Blind Timer',
@@ -51,6 +52,7 @@ const enTitle: Record<string, string> = {
 };
 
 const enTagline: Record<string, string> = {
+  'typing-test': '5-sentence WPM & accuracy benchmark with Thock/Clicky switch audio & Keyboard Age Receipt.',
   'three-sec-quiz': 'Variety-show 3.00s reflex quiz across Idioms, Proverbs, Theme Words & World Capitals.',
   'spot-odd': 'Spot lookalike characters & subtle color deltas on an A1–J10 coordinate grid with chat.',
   'blind-timer': '1.5s blind stopwatch challenge (3.33s–10.00s) with 1ms precision & collab leaderboard.',
@@ -72,6 +74,7 @@ const enTagline: Record<string, string> = {
 };
 
 const enTagsMap: Record<string, string[]> = {
+  'typing-test': ['WPM & Thock Audio', 'Keyboard Age'],
   'three-sec-quiz': ['3s Reflex', '4-Choice & Host'],
   'spot-odd': ['Odd Char & Color', 'A1–J10 Grid'],
   'blind-timer': ['1.5s Blind Clock', '1ms Precision'],

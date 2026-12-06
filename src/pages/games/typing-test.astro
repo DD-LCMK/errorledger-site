@@ -1,0 +1,1436 @@
+---
+import GameLayout from '../../layouts/GameLayout.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('games', 'typing-test');
+if (!entry) throw new Error('typing-test entry not found');
+const data = entry.data;
+---
+
+<GameLayout
+  entry={entry}
+  title={data.title}
+  description={data.description}
+  tagline={data.tagline}
+  icon={data.icon}
+  category={data.category}
+  badge={data.badge}
+  players={data.players}
+  playTime={data.playTime}
+  controls={data.controls}
+  rules={data.rules}
+  faqItems={data.faqItems}
+  layoutMode="full"
+  hideStageHeader={false}
+  hideFooter={false}
+>
+  <div class="tp-root" id="tp-root">
+    <!-- Top Mode & Switch Sound Bar -->
+    <div class="tp-top-controls">
+      <div class="tp-pack-tabs" id="tp-pack-tabs" role="tablist">
+        <button type="button" class="tp-pack-tab active" data-pack="stream">
+          🔥 <span data-ko="생방송·채팅 밈" data-en="Stream & Chat Memes">생방송·채팅 밈</span>
+        </button>
+        <button type="button" class="tp-pack-tab" data-pack="boss">
+          😈 <span data-ko="지옥의 겹받침·발음" data-en="Hardcore Tongue-Twisters">지옥의 겹받침·발음</span>
+        </button>
+        <button type="button" class="tp-pack-tab" data-pack="classic">
+          📜 <span data-ko="명언·속담 정석" data-en="Proverbs & Quotes">명언·속담 정석</span>
+        </button>
+        <button type="button" class="tp-pack-tab" data-pack="english">
+          ⚡ <span data-ko="영타 스피드 (EN)" data-en="Esports English (WPM)">영타 스피드 (EN)</span>
+        </button>
+      </div>
+
+      <div class="tp-sound-switch" id="tp-sound-switch">
+        <button type="button" class="tp-snd-btn active" data-snd="thock" title="도각도각 커스텀 스위치음">
+          🟣 <span data-ko="도각도각" data-en="Thock">도각도각</span>
+        </button>
+        <button type="button" class="tp-snd-btn" data-snd="clicky" title="경쾌한 기계식 청축음">
+          🔵 <span data-ko="청축" data-en="Clicky">청축</span>
+        </button>
+        <button type="button" class="tp-snd-btn" data-snd="mute" title="타건음 끄기">
+          🔇 <span data-ko="무음" data-en="Mute">무음</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Telemetry HUD -->
+    <div class="tp-hud-grid">
+      <div class="tp-hud-card highlight">
+        <span class="tp-hud-label" id="lbl-live-speed" data-ko="⚡ 실시간 타수 (타/분)" data-en="⚡ LIVE SPEED">⚡ 실시간 타수 (타/분)</span>
+        <strong class="tp-hud-val cyan" id="val-live-speed">0 타</strong>
+      </div>
+      <div class="tp-hud-card">
+        <span class="tp-hud-label" id="lbl-peak-speed" data-ko="🔥 최고 순간 타수" data-en="🔥 PEAK SPEED">🔥 최고 순간 타수</span>
+        <strong class="tp-hud-val gold" id="val-peak-speed">0 타</strong>
+      </div>
+      <div class="tp-hud-card">
+        <span class="tp-hud-label" data-ko="🎯 정확도" data-en="🎯 ACCURACY">🎯 정확도</span>
+        <strong class="tp-hud-val emerald" id="val-accuracy">100%</strong>
+      </div>
+      <div class="tp-hud-card">
+        <span class="tp-hud-label" data-ko="👑 내 최고 기록 (PB)" data-en="👑 PERSONAL BEST">👑 내 최고 기록 (PB)</span>
+        <strong class="tp-hud-val purple" id="val-pb-speed">기록 없음</strong>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Layout: Typing Arena + Challenger Leaderboard -->
+    <div class="tp-main-grid">
+      <!-- Left: Typing Stage & Result Receipt -->
+      <section class="tp-stage-col">
+        <!-- Active Typing Card -->
+        <div class="tp-arena-card" id="tp-arena-card">
+          <div class="tp-round-bar">
+            <div class="tp-round-info">
+              <span class="tp-round-pill" id="tp-round-pill">ROUND 1 / 5</span>
+              <span class="tp-status-hint" id="tp-status-hint" data-ko="첫 글자를 입력하면 타이머가 즉시 시작됩니다" data-en="Timer starts automatically on your first keystroke">첫 글자를 입력하면 타이머가 즉시 시작됩니다</span>
+            </div>
+            <button type="button" class="tp-restart-mini" id="btn-restart-top">
+              🔄 <span data-ko="새 문장 리셋" data-en="New Set">새 문장 리셋</span>
+            </button>
+          </div>
+
+          <!-- Progress Steps -->
+          <div class="tp-progress-track" id="tp-progress-track">
+            <div class="tp-progress-fill" id="tp-progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <!-- Target Prompt Display -->
+          <div class="tp-prompt-box" id="tp-prompt-box" aria-live="polite"></div>
+
+          <!-- Next Sentence Preview -->
+          <div class="tp-next-preview">
+            <span class="tp-next-tag" data-ko="다음 문장" data-en="NEXT">다음 문장</span>
+            <span class="tp-next-text" id="tp-next-text">--</span>
+          </div>
+
+          <!-- Typing Input Box -->
+          <div class="tp-input-wrap">
+            <input
+              type="text"
+              id="tp-input"
+              class="tp-input"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="여기에 위 문장을 그대로 타이핑하세요 (완료 후 Enter)"
+            />
+            <span class="tp-enter-badge">↵ Enter</span>
+          </div>
+
+          <!-- Per-Round Split Chips -->
+          <div class="tp-round-splits" id="tp-round-splits"></div>
+        </div>
+
+        <!-- Official Typing Age Receipt Card (Shown after 5 sentences) -->
+        <div class="tp-receipt-card hidden" id="tp-receipt-card">
+          <div class="receipt-top-ribbon">
+            <span id="receipt-ribbon-title" data-ko="🧾 공식 스트리머 타자 피지컬 진단서" data-en="🧾 OFFICIAL STREAMER TYPING AGE REPORT">🧾 공식 스트리머 타자 피지컬 진단서</span>
+            <span class="receipt-tier-chip" id="receipt-tier-chip">SSS+</span>
+          </div>
+
+          <div class="receipt-age-hero">
+            <div class="receipt-age-label" data-ko="판정된 타자 피지컬 나이" data-en="DIAGNOSED KEYBOARD AGE">판정된 타자 피지컬 나이</div>
+            <div class="receipt-age-number" id="receipt-age-number">19세</div>
+            <div class="receipt-persona-title" id="receipt-persona-title">⚡ 치지직 채팅창 화력 대장</div>
+            <p class="receipt-doctor-note" id="receipt-doctor-note"></p>
+          </div>
+
+          <div class="receipt-metrics-grid">
+            <div class="r-metric">
+              <span class="r-k" id="lbl-res-avg" data-ko="평균 유효 타수" data-en="Effective Speed">평균 유효 타수</span>
+              <strong class="r-v cyan" id="res-avg-speed">0 타/분</strong>
+            </div>
+            <div class="r-metric">
+              <span class="r-k" id="lbl-res-raw" data-ko="최고 라운드 타수" data-en="Best Round">최고 라운드 타수</span>
+              <strong class="r-v gold" id="res-best-round">0 타/분</strong>
+            </div>
+            <div class="r-metric">
+              <span class="r-k" data-ko="평균 정확도" data-en="Accuracy">평균 정확도</span>
+              <strong class="r-v emerald" id="res-accuracy">100%</strong>
+            </div>
+            <div class="r-metric">
+              <span class="r-k" data-ko="상위 백분위" data-en="Percentile">상위 백분위</span>
+              <strong class="r-v purple" id="res-percentile">상위 5%</strong>
+            </div>
+          </div>
+
+          <div class="receipt-actions">
+            <button type="button" class="tp-btn-primary" id="btn-play-again">
+              🔄 <span data-ko="다시 측정하기 (Enter)" data-en="Test Again (Enter)">다시 측정하기 (Enter)</span>
+            </button>
+            <button type="button" class="tp-btn-share" id="btn-copy-receipt">
+              📋 <span data-ko="진단서 결과 복사" data-en="Copy Report for Chat">진단서 결과 복사</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Challenger Leaderboard & Streamer Name Input -->
+      <aside class="tp-side-col">
+        <div class="tp-board-card">
+          <div class="tp-board-header">
+            <h3 data-ko="🏆 합방·시참 타수 전광판" data-en="🏆 Challenger Leaderboard">🏆 합방·시참 타수 전광판</h3>
+            <button type="button" class="tp-clear-btn" id="btn-clear-board" data-ko="초기화" data-en="Clear">초기화</button>
+          </div>
+
+          <div class="tp-player-field">
+            <label for="tp-player-name" data-ko="👤 도전자 닉네임" data-en="👤 Challenger Name">👤 도전자 닉네임</label>
+            <input type="text" id="tp-player-name" maxlength="18" value="스트리머" placeholder="닉네임 입력" />
+          </div>
+
+          <div class="tp-board-list" id="tp-board-list">
+            <div class="tp-board-empty" data-ko="5문장을 완주하면 타수 순위가 자동 기록됩니다!" data-en="Complete 5 sentences to log your speed on the board!">
+              5문장을 완주하면 타수 순위가 자동 기록됩니다!
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="tp-toast" class="tp-toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <div slot="guide">
+    <h2>스트리머 타자 피지컬 & 채팅 나이 판독기 활용 가이드</h2>
+    <p>
+      <strong>스트리머 타자 피지컬 판독기</strong>는 별도의 프로그램 설치나 회원가입 없이 브라우저에서 즉시 분당 타수(CPM/WPM)와 오타 정확도를 정밀 측정하여 <strong>공식 타자 나이 진단서</strong>를 발급하는 방송용 미니게임입니다.
+    </p>
+    <h3>1. 한컴식 정밀 한글 자모 타수 계산</h3>
+    <p>
+      단순 글자 수가 아니라 초성·중성·종성 및 쌍자음·겹모음·겹받침(2타)을 모두 분해하여 대한민국 게이머들에게 익숙한 실제 한컴식 분당 타수(타/분)를 정확히 산출합니다.
+    </p>
+    <h3>2. 합방 & 시청자 참여 대결 팁</h3>
+    <p>
+      우측 전광판에 도전자 닉네임을 입력하고 돌아가며 5문장을 완주하면 자동으로 1위부터 타수 서열이 정렬됩니다. <strong>지옥의 겹받침·발음</strong> 탭을 선택하면 방송 중 레전드 오타 향연을 연출할 수 있습니다!
+    </p>
+  </div>
+</GameLayout>
+
+<style>
+  .tp-root {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  .tp-top-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .tp-pack-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tp-pack-tab {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    padding: 0.42rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tp-pack-tab:hover {
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .tp-pack-tab.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #f8fafc;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+  }
+
+  .tp-sound-switch {
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  .tp-snd-btn {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    padding: 0.35rem 0.6rem;
+    border-radius: 7px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tp-snd-btn.active {
+    border-color: rgba(168, 85, 247, 0.55);
+    background: rgba(168, 85, 247, 0.18);
+    color: #f8fafc;
+  }
+
+  .tp-hud-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+  }
+
+  .tp-hud-card {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 0.75rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .tp-hud-card.highlight {
+    border-color: rgba(56, 189, 248, 0.32);
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.95));
+  }
+
+  .tp-hud-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  .tp-hud-val {
+    font-size: 1.4rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tp-hud-val.cyan { color: #38bdf8; }
+  .tp-hud-val.gold { color: #fbbf24; }
+  .tp-hud-val.emerald { color: #34d399; }
+  .tp-hud-val.purple { color: #c084fc; }
+
+  .tp-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .tp-arena-card,
+  .tp-receipt-card,
+  .tp-board-card {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.25rem;
+  }
+
+  .tp-arena-card.hidden,
+  .tp-receipt-card.hidden,
+  .tp-toast.hidden {
+    display: none !important;
+  }
+
+  .tp-round-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .tp-round-info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .tp-round-pill {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+    font-size: 0.74rem;
+    font-weight: 900;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+
+  .tp-status-hint {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    font-weight: 600;
+  }
+
+  .tp-restart-mini {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    padding: 0.32rem 0.65rem;
+    border-radius: 7px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tp-restart-mini:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .tp-progress-track {
+    width: 100%;
+    height: 6px;
+    background: #1e293b;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 1.1rem;
+  }
+
+  .tp-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #a855f7, #00ffa3);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .tp-prompt-box {
+    background: #070b13;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 12px;
+    padding: 1.25rem 1.35rem;
+    font-size: 1.38rem;
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    min-height: 4.5rem;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    user-select: none;
+  }
+
+  .tp-prompt-box :global(.ch-pending) {
+    color: #64748b;
+  }
+
+  .tp-prompt-box :global(.ch-ok) {
+    color: #00ffa3;
+    text-shadow: 0 0 10px rgba(0, 255, 163, 0.22);
+  }
+
+  .tp-prompt-box :global(.ch-err) {
+    color: #fecdd3;
+    background: rgba(244, 63, 94, 0.32);
+    border-bottom: 2px solid #fb7185;
+    border-radius: 3px;
+  }
+
+  .tp-prompt-box :global(.ch-composing) {
+    color: #f8fafc;
+    background: rgba(56, 189, 248, 0.22);
+    border-bottom: 2px solid #38bdf8;
+    border-radius: 3px;
+  }
+
+  .tp-prompt-box :global(.ch-cursor) {
+    border-left: 2px solid #38bdf8;
+    margin-left: -1px;
+  }
+
+  .tp-next-preview {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.75rem 0 0.85rem;
+    padding: 0.45rem 0.75rem;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: #64748b;
+    overflow: hidden;
+  }
+
+  .tp-next-tag {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.14rem 0.45rem;
+    border-radius: 4px;
+  }
+
+  .tp-next-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tp-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .tp-input {
+    width: 100%;
+    background: #050811;
+    border: 2px solid rgba(168, 85, 247, 0.45);
+    border-radius: 12px;
+    padding: 0.95rem 4.8rem 0.95rem 1.15rem;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #f8fafc;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .tp-input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+  }
+
+  .tp-enter-badge {
+    position: absolute;
+    right: 0.85rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.22rem 0.5rem;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .tp-round-splits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+  }
+
+  .tp-round-splits :global(.split-pill) {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #bae6fd;
+  }
+
+  /* Receipt Card */
+  .tp-receipt-card {
+    border-color: rgba(0, 255, 163, 0.35);
+    background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 65%), #0f172a;
+  }
+
+  .receipt-top-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #94a3b8;
+  }
+
+  .receipt-tier-chip {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+  }
+
+  .receipt-age-hero {
+    text-align: center;
+    padding: 1.35rem 0.5rem 1.1rem;
+  }
+
+  .receipt-age-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #38bdf8;
+    letter-spacing: 0.05em;
+  }
+
+  .receipt-age-number {
+    font-size: 3.6rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0.25rem 0;
+    background: linear-gradient(135deg, #00ffa3 0%, #38bdf8 55%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .receipt-persona-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #f8fafc;
+    margin-bottom: 0.45rem;
+  }
+
+  .receipt-doctor-note {
+    font-size: 0.86rem;
+    color: #cbd5e1;
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  .receipt-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    margin: 1rem 0 1.2rem;
+  }
+
+  .r-metric {
+    background: rgba(5, 8, 17, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .r-k {
+    font-size: 0.7rem;
+    color: #64748b;
+    font-weight: 700;
+  }
+
+  .r-v {
+    font-size: 1.05rem;
+    font-weight: 900;
+  }
+
+  .r-v.cyan { color: #38bdf8; }
+  .r-v.gold { color: #fbbf24; }
+  .r-v.emerald { color: #34d399; }
+  .r-v.purple { color: #c084fc; }
+
+  .receipt-actions {
+    display: flex;
+    gap: 0.65rem;
+  }
+
+  .tp-btn-primary,
+  .tp-btn-share {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+
+  .tp-btn-primary {
+    background: linear-gradient(135deg, #38bdf8, #a855f7);
+    color: #ffffff;
+  }
+
+  .tp-btn-share {
+    background: rgba(0, 255, 163, 0.14);
+    border: 1px solid rgba(0, 255, 163, 0.4);
+    color: #6ee7b7;
+  }
+
+  .tp-btn-primary:hover,
+  .tp-btn-share:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Leaderboard */
+  .tp-board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .tp-board-header h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+
+  .tp-clear-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .tp-player-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tp-player-field label {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #94a3b8;
+  }
+
+  .tp-player-field input {
+    background: #070b13;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 0.48rem 0.65rem;
+    color: #f8fafc;
+    font-size: 0.84rem;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .tp-board-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-height: 340px;
+    overflow-y: auto;
+  }
+
+  .tp-board-empty {
+    font-size: 0.78rem;
+    color: #64748b;
+    text-align: center;
+    padding: 1.25rem 0.5rem;
+    line-height: 1.5;
+  }
+
+  .tp-board-list :global(.lb-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 0.48rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .tp-board-list :global(.lb-left) {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .tp-board-list :global(.lb-right) {
+    text-align: right;
+    font-weight: 800;
+    color: #38bdf8;
+    font-size: 0.78rem;
+  }
+
+  .tp-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #f8fafc;
+    padding: 0.65rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    z-index: 90;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  @media (max-width: 920px) {
+    .tp-main-grid {
+      grid-template-columns: 1fr;
+    }
+    .tp-hud-grid,
+    .receipt-metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .tp-prompt-box {
+      font-size: 1.12rem;
+      padding: 1rem;
+    }
+    .tp-input {
+      font-size: 1rem;
+    }
+    .receipt-actions {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  const isEn = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('lang') === 'en';
+
+  const SENTENCE_PACKS: Record<string, string[]> = {
+    stream: [
+      '방장님 오늘 에이징 커브 제대로 오셨네요 병원 가보셔야 할 듯합니다',
+      '클린봇이 부적절한 표현을 감지하여 실시간으로 숨긴 메시지입니다',
+      '오늘 진짜 마지막 판 이기면 깔끔하게 박수 치고 방종하겠습니다',
+      '통나무 파워 역배에 전 재산 걸었는데 한순간에 먼지가 되었습니다',
+      '구슬 룰렛 꼴찌 당첨되면 오늘 야식 메뉴는 민트초코 마라탕입니다',
+      '시청자 여러분 오디오 비지 않게 채팅창 화력 지원 부탁드립니다',
+      '방금 그건 렉 때문이지 절대 제 손가락 피지컬 문제가 아닙니다',
+      '도네이션 음성 지원 덕분에 공포게임 하다가 의자 뒤로 넘어갔습니다',
+      '우리 스트리머 타자 속도 실화인가요 독수리 타법 현행범 검거 완료',
+      '치지직 다시보기 클립 따서 유튜브 쇼츠 각 제대로 뽑아보겠습니다',
+    ],
+    boss: [
+      '간장 공장 공장장은 강 공장장이고 된장 공장 공장장은 공 공장장이다',
+      '경찰청 철창살은 외철창살이냐 쌍철창살이냐 쇠철창살이냐',
+      '저기 계신 박 법학박사님과 백 법학박사님 모두 법학박사이시다',
+      '내가 그린 기린 그림은 잘 그린 기린 그림이고 네가 그린 기린 그림은 못 그린 기린 그림이다',
+      '닭 콩깍지는 깐 콩깍지인가 안 깐 콩깍지인가 겹받침 챌린지',
+      '신진 샹송 가수의 신춘 샹송 쇼에 시청자들이 구름처럼 몰려들었다',
+      '중앙청 창살은 쌍창살이고 시청의 창살은 외창살이라고 한다',
+      '붉은 팥 풋팥죽은 껍질째 삶고 검정 콩 찐콩죽은 달콤하게 끓인다',
+    ],
+    classic: [
+      '천 리 길도 한 걸음부터 시작하니 오늘도 꾸준히 손을 풀어보자',
+      '가는 말이 고와야 오는 말이 곱다는 옛말은 채팅창에서도 진리다',
+      '벼는 익을수록 고개를 숙이고 고수는 타수가 빠를수록 오타가 없다',
+      '실패는 성공의 어머니이며 오타는 정타로 가는 가장 빠른 지름길이다',
+      '하늘은 스스로 돕는 자를 돕고 승리는 침착한 손끝에서 완성된다',
+      '작은 물방울이 모여 바위를 뚫듯 매일의 연습이 프로의 피지컬을 만든다',
+      '급할수록 돌아가라는 말처럼 빠르기만 한 타자보다 정확한 타자가 강하다',
+      '시작이 반이라는 믿음으로 첫 글자를 치는 순간 이미 절반은 성공이다',
+    ],
+    english: [
+      'Chat is moving so fast nobody will notice my keyboard aging curve today',
+      'One last game before ending the stream and this time we actually win',
+      'Clean mechanical switches and zero typos separate challengers from bronze',
+      'Never blame frame drops when your fingers missed the flash key twice',
+      'Drop predictions in chat right now before the boss phase begins',
+      'Frame perfect dodges and three hundred strokes per minute on live broadcast',
+      'Clip that play immediately and ship it straight to the highlight reel',
+      'Precision beats panic every single round when the timer hits zero',
+    ],
+  };
+
+  // Accurate Korean 2-Bulsik Jamo stroke counter (Hancom Taja standard)
+  const DOUBLE_CHO = new Set([1, 4, 8, 10, 13]); // ㄲ ㄸ ㅃ ㅆ ㅉ
+  const DOUBLE_JUNG = new Set([3, 7, 9, 10, 11, 14, 15, 16, 19]); // ㅒ ㅖ ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ
+  const DOUBLE_JONG = new Set([2, 3, 5, 6, 9, 10, 11, 12, 13, 14, 15, 18, 20]); // ㄲ ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ ㅆ
+
+  function countStrokes(text: string): number {
+    let strokes = 0;
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      if (code >= 0xac00 && code <= 0xd7a3) {
+        const offset = code - 0xac00;
+        const cho = Math.floor(offset / 588);
+        const jung = Math.floor((offset % 588) / 28);
+        const jong = offset % 28;
+        strokes += DOUBLE_CHO.has(cho) ? 2 : 1;
+        strokes += DOUBLE_JUNG.has(jung) ? 2 : 1;
+        if (jong > 0) strokes += DOUBLE_JONG.has(jong) ? 2 : 1;
+      } else {
+        strokes += 1;
+      }
+    }
+    return strokes;
+  }
+
+  // Mechanical Switch Synthesizer
+  class SwitchAudio {
+    private ctx: AudioContext | null = null;
+    public mode: 'thock' | 'clicky' | 'mute' = 'thock';
+
+    private ensure() {
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('el_sound_muted') === '1') return false;
+      if (this.mode === 'mute') return false;
+      if (!this.ctx) {
+        const AC = window.AudioContext || (window as any).webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      return Boolean(this.ctx);
+    }
+
+    keyTap(isEnter = false) {
+      if (!this.ensure() || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      if (this.mode === 'thock') {
+        osc.type = 'triangle';
+        const base = isEnter ? 165 : 210 + Math.random() * 35;
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(58, now + 0.032);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.035);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.036);
+      } else {
+        osc.type = 'square';
+        const base = isEnter ? 880 : 1150 + Math.random() * 180;
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.022);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.004, now + 0.024);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.025);
+      }
+    }
+
+    roundClear() {
+      if (!this.ensure() || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      [587.33, 880].forEach((f, idx) => {
+        const osc = this.ctx!.createOscillator();
+        const gain = this.ctx!.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.07);
+        gain.gain.setValueAtTime(0.16, now + idx * 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.008, now + idx * 0.07 + 0.16);
+        osc.connect(gain);
+        gain.connect(this.ctx!.destination);
+        osc.start(now + idx * 0.07);
+        osc.stop(now + idx * 0.07 + 0.17);
+      });
+    }
+
+    fanfare() {
+      if (!this.ensure() || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        const osc = this.ctx!.createOscillator();
+        const gain = this.ctx!.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.09);
+        gain.gain.setValueAtTime(0.22, now + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.008, now + idx * 0.09 + 0.3);
+        osc.connect(gain);
+        gain.connect(this.ctx!.destination);
+        osc.start(now + idx * 0.09);
+        osc.stop(now + idx * 0.09 + 0.32);
+      });
+    }
+  }
+
+  const sfx = new SwitchAudio();
+  const TOTAL_ROUNDS = 5;
+  const PB_KEY = 'el_typing_pb_cpm';
+  const LB_KEY = 'el_typing_leaderboard_v1';
+
+  let currentPack = isEn ? 'english' : 'stream';
+  let activeSentences: string[] = [];
+  let roundIdx = 0;
+  let roundStartTime: number | null = null;
+  let isComposing = false;
+  let peakCpm = 0;
+  let liveTimerId: number | null = null;
+
+  interface RoundResult {
+    cpm: number;
+    accuracy: number;
+  }
+  let roundResults: RoundResult[] = [];
+
+  // DOM refs
+  const promptBox = document.getElementById('tp-prompt-box');
+  const nextTextEl = document.getElementById('tp-next-text');
+  const inputEl = document.getElementById('tp-input') as HTMLInputElement | null;
+  const roundPill = document.getElementById('tp-round-pill');
+  const progressFill = document.getElementById('tp-progress-fill');
+  const roundSplits = document.getElementById('tp-round-splits');
+  const arenaCard = document.getElementById('tp-arena-card');
+  const receiptCard = document.getElementById('tp-receipt-card');
+
+  const valLiveSpeed = document.getElementById('val-live-speed');
+  const valPeakSpeed = document.getElementById('val-peak-speed');
+  const valAccuracy = document.getElementById('val-accuracy');
+  const valPbSpeed = document.getElementById('val-pb-speed');
+
+  const playerInput = document.getElementById('tp-player-name') as HTMLInputElement | null;
+  const boardList = document.getElementById('tp-board-list');
+
+  function useWpmDisplay(): boolean {
+    return isEn && currentPack === 'english';
+  }
+
+  function formatSpeed(cpm: number): string {
+    if (useWpmDisplay()) {
+      const wpm = Math.round(cpm / 5);
+      return `${wpm} WPM (${Math.round(cpm)} CPM)`;
+    }
+    return isEn ? `${Math.round(cpm)} CPM` : `${Math.round(cpm)} 타`;
+  }
+
+  function formatSpeedShort(cpm: number): string {
+    if (useWpmDisplay()) return `${Math.round(cpm / 5)} WPM`;
+    return isEn ? `${Math.round(cpm)} CPM` : `${Math.round(cpm)}타`;
+  }
+
+  function escapeHtml(s: string): string {
+    return s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg: string) {
+    const t = document.getElementById('tp-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    setTimeout(() => t.classList.add('hidden'), 2600);
+  }
+
+  function shufflePick(arr: string[], n: number): string[] {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, n);
+  }
+
+  function loadPb() {
+    if (!valPbSpeed) return;
+    const saved = Number(localStorage.getItem(PB_KEY) || '0');
+    if (saved > 0) {
+      valPbSpeed.textContent = formatSpeedShort(saved);
+    } else {
+      valPbSpeed.textContent = isEn ? 'No Record' : '기록 없음';
+    }
+  }
+
+  function renderLeaderboard() {
+    if (!boardList) return;
+    try {
+      const raw = JSON.parse(localStorage.getItem(LB_KEY) || '[]') as { name: string; cpm: number; age: number; acc: number }[];
+      if (!raw.length) {
+        boardList.innerHTML = `<div class="tp-board-empty">${
+          isEn ? 'Complete 5 sentences to log your speed on the board!' : '5문장을 완주하면 타수 순위가 자동 기록됩니다!'
+        }</div>`;
+        return;
+      }
+      const medals = ['🥇', '🥈', '🥉'];
+      boardList.innerHTML = raw
+        .slice(0, 10)
+        .map(
+          (item, i) => `
+          <div class="lb-row">
+            <span class="lb-left">
+              <span>${medals[i] || `${i + 1}.`}</span>
+              <span>${escapeHtml(item.name)}</span>
+            </span>
+            <span class="lb-right">${formatSpeedShort(item.cpm)} · ${item.age}${isEn ? 'yo' : '세'}</span>
+          </div>`
+        )
+        .join('');
+    } catch {}
+  }
+
+  function startNewSession() {
+    const pool = SENTENCE_PACKS[currentPack] || SENTENCE_PACKS.stream;
+    activeSentences = shufflePick(pool, TOTAL_ROUNDS);
+    roundIdx = 0;
+    roundResults = [];
+    peakCpm = 0;
+    roundStartTime = null;
+    isComposing = false;
+    if (liveTimerId) {
+      clearInterval(liveTimerId);
+      liveTimerId = null;
+    }
+
+    arenaCard?.classList.remove('hidden');
+    receiptCard?.classList.add('hidden');
+    if (roundSplits) roundSplits.innerHTML = '';
+    if (valLiveSpeed) valLiveSpeed.textContent = formatSpeedShort(0);
+    if (valPeakSpeed) valPeakSpeed.textContent = formatSpeedShort(0);
+    if (valAccuracy) valAccuracy.textContent = '100%';
+
+    loadRound();
+  }
+
+  function loadRound() {
+    roundStartTime = null;
+    if (liveTimerId) {
+      clearInterval(liveTimerId);
+      liveTimerId = null;
+    }
+    const currentTarget = activeSentences[roundIdx] || '';
+    const nextTarget = activeSentences[roundIdx + 1] || (isEn ? '🏁 Final Round — Official Age Report Next!' : '🏁 마지막 라운드 — 완료 시 진단서 발급!');
+    if (roundPill) roundPill.textContent = `ROUND ${roundIdx + 1} / ${TOTAL_ROUNDS}`;
+    if (progressFill) progressFill.style.width = `${(roundIdx / TOTAL_ROUNDS) * 100}%`;
+    if (nextTextEl) nextTextEl.textContent = nextTarget;
+    if (inputEl) {
+      inputEl.value = '';
+      inputEl.focus();
+    }
+    renderPrompt('');
+  }
+
+  function renderPrompt(typed: string) {
+    if (!promptBox) return;
+    const target = activeSentences[roundIdx] || '';
+    let html = '';
+    const composingIdx = isComposing && typed.length > 0 ? typed.length - 1 : -1;
+
+    for (let i = 0; i < target.length; i++) {
+      const tCh = escapeHtml(target[i]);
+      if (i < typed.length) {
+        if (i === composingIdx) {
+          html += `<span class="ch-composing">${tCh}</span>`;
+        } else if (typed[i] === target[i]) {
+          html += `<span class="ch-ok">${tCh}</span>`;
+        } else {
+          html += `<span class="ch-err">${tCh}</span>`;
+        }
+      } else if (i === typed.length) {
+        html += `<span class="ch-pending ch-cursor">${tCh}</span>`;
+      } else {
+        html += `<span class="ch-pending">${tCh}</span>`;
+      }
+    }
+    promptBox.innerHTML = html;
+  }
+
+  function computeLiveMetrics(typed: string, includeComposing = false): { cpm: number; acc: number } {
+    const target = activeSentences[roundIdx] || '';
+    if (!roundStartTime || typed.length === 0) return { cpm: 0, acc: 100 };
+
+    const elapsedMin = Math.max((performance.now() - roundStartTime) / 60000, 0.008);
+    const evalLen = !includeComposing && isComposing ? Math.max(0, typed.length - 1) : typed.length;
+
+    let correctChars = 0;
+    let correctText = '';
+    for (let i = 0; i < evalLen; i++) {
+      if (i < target.length && typed[i] === target[i]) {
+        correctChars++;
+        correctText += typed[i];
+      }
+    }
+
+    const acc = evalLen > 0 ? Math.round((correctChars / evalLen) * 100) : 100;
+    const effectiveStrokes = countStrokes(correctText);
+    const cpm = Math.round(effectiveStrokes / elapsedMin);
+    return { cpm, acc };
+  }
+
+  function updateLiveHud() {
+    if (!inputEl || !roundStartTime) return;
+    const { cpm, acc } = computeLiveMetrics(inputEl.value, false);
+    if (cpm > peakCpm && inputEl.value.length >= 4) {
+      peakCpm = cpm;
+    }
+    if (valLiveSpeed) valLiveSpeed.textContent = formatSpeedShort(cpm);
+    if (valPeakSpeed) valPeakSpeed.textContent = formatSpeedShort(peakCpm);
+    if (valAccuracy) valAccuracy.textContent = `${acc}%`;
+  }
+
+  function completeCurrentRound() {
+    if (!inputEl || !roundStartTime) return;
+    const typed = inputEl.value;
+    const target = activeSentences[roundIdx] || '';
+    if (typed.length < Math.ceil(target.length * 0.6)) return;
+
+    const { cpm, acc } = computeLiveMetrics(typed, true);
+    if (cpm > peakCpm) peakCpm = cpm;
+    roundResults.push({ cpm, acc });
+
+    if (roundSplits) {
+      const chip = document.createElement('span');
+      chip.className = 'split-pill';
+      chip.textContent = `R${roundIdx + 1}: ${formatSpeedShort(cpm)} (${acc}%)`;
+      roundSplits.appendChild(chip);
+    }
+
+    roundIdx++;
+    if (roundIdx >= TOTAL_ROUNDS) {
+      if (progressFill) progressFill.style.width = '100%';
+      finishDiagnosis();
+    } else {
+      sfx.roundClear();
+      loadRound();
+    }
+  }
+
+  function diagnoseAge(avgCpm: number, avgAcc: number) {
+    const score = avgCpm * (avgAcc >= 90 ? 1 : avgAcc / 95);
+    if (score >= 740) {
+      return {
+        tier: 'SSS+',
+        age: 16,
+        pct: isEn ? 'Top 0.5%' : '상위 0.5%',
+        title: isEn ? '👑 God-Tier Mechanical Prodigy' : '👑 페이커급 신들린 청축 지배자',
+        note: isEn
+          ? 'Your fingers move faster than stream chat itself. Zero aging curve detected — pro esports / court stenographer tier!'
+          : '채팅창 스크롤보다 손가락이 더 빠릅니다! 에이징 커브는커녕 속기사 자격증을 당장 따셔도 될 초인적인 타자 피지컬입니다.',
+      };
+    }
+    if (score >= 600) {
+      return {
+        tier: 'SS',
+        age: 19,
+        pct: isEn ? 'Top 4%' : '상위 4%',
+        title: isEn ? '⚡ Live Chat Firepower Commander' : '⚡ 치지직 채팅창 화력 사령관',
+        note: isEn
+          ? 'Crisp, fast, and deadly accurate. You can roast chat and dodge skillshots at the exact same time.'
+          : '빠르고 정확합니다! 도네이션 리액션과 게임 브리핑, 채팅창 티키타카를 동시에 씹어먹는 최상위 현역 피지컬입니다.',
+      };
+    }
+    if (score >= 480) {
+      return {
+        tier: 'S',
+        age: 23,
+        pct: isEn ? 'Top 18%' : '상위 18%',
+        title: isEn ? '🔥 Prime Gamer Golden Fingers' : '🔥 현역 게이머 황금 손가락',
+        note: isEn
+          ? 'Rock-solid prime gamer typing speed with clean accuracy. Ready for any high-tempo stream.'
+          : '군더더기 없이 깔끔하고 안정적인 20대 초반 전성기 타자 속도입니다. 어떤 합방 내기에서도 꿇리지 않습니다!',
+      };
+    }
+    if (score >= 360) {
+      return {
+        tier: 'A',
+        age: 29,
+        pct: isEn ? 'Top 45%' : '상위 45%',
+        title: isEn ? '💻 Solid Office Keyboard Warrior' : '💻 평범한 직장인 칼퇴 타자',
+        note: isEn
+          ? 'Comfortable everyday typing speed, though intense tongue-twisters start testing your muscle memory.'
+          : '일상 채팅과 문서 작성에는 전혀 무리 없는 표준 속도지만, 겹받침 기습 공격에는 손가락이 살짝 당황하기 시작했습니다.',
+      };
+    }
+    if (score >= 240) {
+      return {
+        tier: 'B',
+        age: 43,
+        pct: isEn ? 'Top 72%' : '상위 72%',
+        title: isEn ? '☕ Gentle Two-Finger Cruiser' : '☕ 여유로운 커피 한 모금 타법',
+        note: isEn
+          ? 'A relaxed, thoughtful pace. Consider warming up your wrists before trash-talking fast chatters!'
+          : '한 글자 한 글자 정성을 담아 누르는 인자한 속도입니다. 채팅창 어그로꾼과 키보드 배틀을 뜨기엔 손목 보호대가 필요합니다!',
+      };
+    }
+    return {
+      tier: 'C',
+      age: 64,
+      pct: isEn ? 'Top 95%' : '상위 95%',
+      title: isEn ? '🦅 Legendary Two-Index Eagle Typist' : '🦅 전설의 두 손가락 독수리 타법 원로',
+      note: isEn
+        ? 'Confirmed sighting of the legendary Eagle Pecking Technique! High charm on stream, zero threat in keyboard battles.'
+        : '키보드 위에서 검지 두 개가 우아하게 춤추는 독수리 타법 현행범입니다! 방송 예능감은 SSS급이지만 타자 내기는 피하세요.',
+    };
+  }
+
+  function finishDiagnosis() {
+    if (liveTimerId) {
+      clearInterval(liveTimerId);
+      liveTimerId = null;
+    }
+    sfx.fanfare();
+
+    const avgCpm = Math.round(roundResults.reduce((s, r) => s + r.cpm, 0) / Math.max(1, roundResults.length));
+    const bestRound = Math.max(...roundResults.map(r => r.cpm), 0);
+    const avgAcc = Math.round(roundResults.reduce((s, r) => s + r.acc, 0) / Math.max(1, roundResults.length));
+    const diag = diagnoseAge(avgCpm, avgAcc);
+
+    // Save PB
+    const prevPb = Number(localStorage.getItem(PB_KEY) || '0');
+    if (avgCpm > prevPb) {
+      localStorage.setItem(PB_KEY, String(avgCpm));
+      loadPb();
+    }
+
+    // Save to Collab Leaderboard
+    try {
+      const playerName = (playerInput?.value || (isEn ? 'Streamer' : '스트리머')).trim();
+      const board = JSON.parse(localStorage.getItem(LB_KEY) || '[]') as { name: string; cpm: number; age: number; acc: number }[];
+      board.push({ name: playerName, cpm: avgCpm, age: diag.age, acc: avgAcc });
+      board.sort((a, b) => b.cpm - a.cpm);
+      localStorage.setItem(LB_KEY, JSON.stringify(board.slice(0, 15)));
+      renderLeaderboard();
+    } catch {}
+
+    // Populate Receipt Card
+    const tierEl = document.getElementById('receipt-tier-chip');
+    const ageEl = document.getElementById('receipt-age-number');
+    const personaEl = document.getElementById('receipt-persona-title');
+    const noteEl = document.getElementById('receipt-doctor-note');
+    const resAvg = document.getElementById('res-avg-speed');
+    const resBest = document.getElementById('res-best-round');
+    const resAcc = document.getElementById('res-accuracy');
+    const resPct = document.getElementById('res-percentile');
+
+    if (tierEl) tierEl.textContent = diag.tier;
+    if (ageEl) ageEl.textContent = isEn ? `Age ${diag.age}` : `${diag.age}세`;
+    if (personaEl) personaEl.textContent = diag.title;
+    if (noteEl) noteEl.textContent = diag.note;
+    if (resAvg) resAvg.textContent = formatSpeed(avgCpm);
+    if (resBest) resBest.textContent = formatSpeed(bestRound);
+    if (resAcc) resAcc.textContent = `${avgAcc}%`;
+    if (resPct) resPct.textContent = diag.pct;
+
+    arenaCard?.classList.add('hidden');
+    receiptCard?.classList.remove('hidden');
+
+    (receiptCard as any).__lastSummary = isEn
+      ? `[⌨️ Streamer Typing Age Report — ErrorLedger]\n• Diagnosed Age: Age ${diag.age} (${diag.tier} · ${diag.title})\n• Effective Speed: ${formatSpeed(avgCpm)} | Best Round: ${formatSpeed(bestRound)}\n• Accuracy: ${avgAcc}% (${diag.pct})\n▶ Try free: https://errorledger.com/en/games/typing-test`
+      : `[⌨️ 스트리머 타자 피지컬 진단서 — 에러레저]\n• 판정 나이: ${diag.age}세 (${diag.tier} · ${diag.title})\n• 평균 유효 타수: ${avgCpm}타/분 | 최고 라운드: ${bestRound}타/분\n• 정확도: ${avgAcc}% (${diag.pct})\n▶ 무료 측정: https://errorledger.com/games/typing-test`;
+  }
+
+  // Input & IME Composition Listeners
+  inputEl?.addEventListener('paste', e => {
+    e.preventDefault();
+    showToast(isEn ? '📋 Copy-paste blocked! Type with your own fingers!' : '📋 복붙 검거 완료! 직접 손가락으로 타이핑해 주세요!');
+  });
+
+  inputEl?.addEventListener('compositionstart', () => {
+    isComposing = true;
+  });
+
+  inputEl?.addEventListener('compositionend', () => {
+    isComposing = false;
+    if (!inputEl) return;
+    renderPrompt(inputEl.value);
+    updateLiveHud();
+    const target = activeSentences[roundIdx] || '';
+    if (inputEl.value === target) {
+      completeCurrentRound();
+    }
+  });
+
+  inputEl?.addEventListener('input', () => {
+    if (!inputEl) return;
+    if (!roundStartTime && inputEl.value.length > 0) {
+      roundStartTime = performance.now();
+      liveTimerId = window.setInterval(updateLiveHud, 120);
+    }
+    renderPrompt(inputEl.value);
+    updateLiveHud();
+    const target = activeSentences[roundIdx] || '';
+    if (!isComposing && inputEl.value === target) {
+      completeCurrentRound();
+    }
+  });
+
+  inputEl?.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if (e.key === 'Enter') {
+      sfx.keyTap(true);
+      const target = activeSentences[roundIdx] || '';
+      if (inputEl && inputEl.value.length >= Math.ceil(target.length * 0.6)) {
+        e.preventDefault();
+        isComposing = false;
+        completeCurrentRound();
+      }
+      return;
+    }
+    if (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Process') {
+      sfx.keyTap(false);
+    }
+  });
+
+  // Pack Tab Switching
+  document.querySelectorAll('.tp-pack-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tp-pack-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentPack = (btn as HTMLElement).dataset.pack || 'stream';
+      startNewSession();
+    });
+  });
+
+  // Switch Audio Mode Buttons
+  document.querySelectorAll('.tp-snd-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tp-snd-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      sfx.mode = ((btn as HTMLElement).dataset.snd || 'thock') as 'thock' | 'clicky' | 'mute';
+      sfx.keyTap(false);
+    });
+  });
+
+  document.getElementById('btn-restart-top')?.addEventListener('click', startNewSession);
+  document.getElementById('btn-play-again')?.addEventListener('click', startNewSession);
+
+  document.getElementById('btn-copy-receipt')?.addEventListener('click', () => {
+    const summary = (receiptCard as any)?.__lastSummary;
+    if (summary) {
+      navigator.clipboard.writeText(summary).then(() => {
+        showToast(isEn ? '📋 Typing Age Report copied for chat!' : '📋 타자 피지컬 진단서가 클립보드에 복사되었습니다!');
+      });
+    }
+  });
+
+  document.getElementById('btn-clear-board')?.addEventListener('click', () => {
+    localStorage.removeItem(LB_KEY);
+    renderLeaderboard();
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && receiptCard && !receiptCard.classList.contains('hidden')) {
+      e.preventDefault();
+      startNewSession();
+    }
+  });
+
+  // English Localization Support (?lang=en)
+  if (isEn) {
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const txt = el.getAttribute('data-en');
+      if (txt) el.textContent = txt;
+    });
+    document.querySelectorAll('.tp-pack-tab').forEach(b => {
+      b.classList.toggle('active', (b as HTMLElement).dataset.pack === 'english');
+    });
+    if (inputEl) inputEl.placeholder = 'Type the sentence above accurately (Press Enter when done)';
+    if (playerInput && playerInput.value === '스트리머') {
+      playerInput.value = 'Streamer';
+      playerInput.placeholder = 'Enter name';
+    }
+  }
+
+  loadPb();
+  renderLeaderboard();
+  startNewSession();
+</script>

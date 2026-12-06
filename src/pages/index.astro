@@ -13,7 +13,7 @@ const streamerMode = urlParams.has('stream') || urlParams.has('obs');
 
 const games = await getCollection('games');
 const priorityOrder = [
-  'three-sec-quiz', 'spot-odd', 'blind-timer', 'mine-gems', 'reaction-test',
+  'typing-test', 'three-sec-quiz', 'spot-odd', 'blind-timer', 'mine-gems', 'reaction-test',
   'sword-enhance', 'marble-roulette', 'block-blast', 'arrow-jump', 'sand-drop',
   'roulette', 'ladder', 'drinking-marble', 'ai-music-quiz', 'soundboard',
   'stream-doodle', 'stream-emoji', 'fortune'
@@ -24,13 +24,14 @@ const sortedGames = games.sort((a, b) => {
   return (idxA !== -1 ? idxA : 99) - (idxB !== -1 ? idxB : 99);
 });
 
-const arcadeIds = ['three-sec-quiz', 'spot-odd', 'blind-timer', 'mine-gems', 'reaction-test', 'sword-enhance', 'block-blast', 'arrow-jump', 'sand-drop'];
+const arcadeIds = ['typing-test', 'three-sec-quiz', 'spot-odd', 'blind-timer', 'mine-gems', 'reaction-test', 'sword-enhance', 'block-blast', 'arrow-jump', 'sand-drop'];
 const drawIds = ['marble-roulette', 'roulette', 'ladder', 'drinking-marble'];
 const arcadeCount = sortedGames.filter(g => arcadeIds.includes(g.id)).length;
 const drawCount = sortedGames.filter(g => drawIds.includes(g.id)).length;
 const studioCount = sortedGames.length - arcadeCount - drawCount;
 
 const koTagsMap: Record<string, string[]> = {
+  'typing-test': ['한컴식 타수·오타', '타자 나이 진단서'],
   'three-sec-quiz': ['사자성어·속담 3초컷', '4지선다 & 호스트'],
   'spot-odd': ['틀린글자·절대색감', 'A1~J10 좌표훈수'],
   'blind-timer': ['1.5초 후 암전', '1ms 정밀판정'],
