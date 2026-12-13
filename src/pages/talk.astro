@@ -1,0 +1,1329 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { TALK_NEWS_GIST_URL } from '../consts';
+import { getKoUrl, getEnUrl } from '../i18n';
+
+const urlParams = Astro.url.searchParams;
+const streamerMode = urlParams.has('stream') || urlParams.has('obs');
+
+interface TopicItem {
+  id: string;
+  category: 'game' | 'global' | 'tech' | 'life' | string;
+  icon: string;
+  source_name: string;
+  source_lang: string;
+  source_url: string;
+  headline: string;
+  one_liner: string;
+  summary_bullets: string[];
+  detail_paragraphs: string[];
+  talk_question: string;
+}
+
+interface DayGroup {
+  date: string;
+  label_ko: string;
+  topics: TopicItem[];
+}
+
+interface TalkFeed {
+  schema_version: number;
+  updated_at: string;
+  updated_kst: string;
+  days: DayGroup[];
+}
+
+// Load seed feed locally first, and optionally override with live Gist at build time for SEO/AI crawlers
+let initialFeed: TalkFeed = {
+  schema_version: 1,
+  updated_at: '',
+  updated_kst: '',
+  days: [],
+};
+
+try {
+  const localPath = path.resolve('./public/data/daily_talk_news.json');
+  if (fs.existsSync(localPath)) {
+    initialFeed = JSON.parse(fs.readFileSync(localPath, 'utf-8'));
+  }
+} catch {}
+
+if (TALK_NEWS_GIST_URL) {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4500);
+    const res = await fetch(TALK_NEWS_GIST_URL, { signal: controller.signal });
+    clearTimeout(timer);
+    if (res.ok) {
+      const remote = await res.json();
+      if (remote && Array.isArray(remote.days) && remote.days.length > 0) {
+        initialFeed = remote;
+      }
+    }
+  } catch {}
+}
+
+const CAT_LABELS: Record<string, string> = {
+  game: '게임·스팀',
+  global: '해외 이색화제',
+  tech: '테크·과학',
+  life: '일상·문화',
+};
+
+const latestDay = initialFeed.days[0];
+const allSeedTopics = initialFeed.days.flatMap(d => d.topics || []);
+
+const PAGE_TITLE = '방송 토크 뉴스 - 스트리머 저챗 주제·방송 소재 매일 요약 | 에러레저';
+const PAGE_DESCRIPTION =
+  '치지직·유튜브·SOOP 스트리머가 생방송 화면에 그대로 띄워 시청자와 함께 읽는 매일 업데이트 방송 토크 뉴스! 정치·혐오·논란 100% 필터링된 국내외 게임·스팀·해외화제·테크·일상 저챗 주제를 확인하세요.';
+const PAGE_KEYWORDS =
+  '방송 토크 뉴스, 방송 토크 주제, 저챗 주제, 스트리머 대화 주제, 생방송 소재 추천, 오늘의 방송 소재, 주간 화제 모음, 라디오 방송 주제, 버튜버 저챗 소재, 치지직 저챗';
+
+const collectionSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '방송 토크 뉴스 — 스트리머 오늘의 저챗 주제 & 주간 화제 모음',
+  description: PAGE_DESCRIPTION,
+  url: 'https://errorledger.com/talk',
+  inLanguage: 'ko-KR',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: allSeedTopics.slice(0, 18).map((t, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: t.headline,
+      description: t.one_liner,
+    })),
+  },
+});
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '방송 토크 뉴스를 생방송 화면에 그대로 띄우고 읽어도 되나요?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '네, 100% 가능합니다! 외부 사진 저작권 문제가 없도록 깔끔한 타이포그래피와 아이콘으로만 구성되었으며, 정치·혐오·사건사고·논란 주제를 3단계로 사전 차단하여 치지직·유튜브·SOOP 생방송 화면 공유에 최적화되어 있습니다.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '토크 주제는 얼마나 자주 업데이트되나요?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '매일 오전(09:30 KST)과 저녁 프라임타임 방송 전(16:00 KST) 하루 2회 국내외 스팀·게임·해외 이색화제·테크·일상 트렌드를 자동 수집·요약하며, 최근 7일간의 토픽을 날짜별로 모아볼 수 있습니다.',
+      },
+    },
+  ],
+});
+---
+
+<!doctype html>
+<html lang="ko" class="dark">
+  <head>
+    <BaseHead
+      title={PAGE_TITLE}
+      description={PAGE_DESCRIPTION}
+      keywords={PAGE_KEYWORDS}
+      lang="ko"
+      hreflangKo={getKoUrl((Astro.site || 'https://errorledger.com').toString(), Astro.url.pathname)}
+      hreflangEn={getEnUrl((Astro.site || 'https://errorledger.com').toString(), Astro.url.pathname)}
+    />
+    <script type="application/ld+json" set:html={collectionSchema}></script>
+    <script type="application/ld+json" set:html={faqSchema}></script>
+  </head>
+  <body class="talk-page-body">
+    {!streamerMode && <Header />}
+
+    <main class="talk-main" id="talk-app">
+      <!-- Hero & Broadcast Controls Header -->
+      <section class="talk-hero">
+        <div class="talk-hero-left">
+          <div class="talk-badge-row">
+            <span class="talk-live-pill">
+              <span class="live-dot"></span>
+              DAILY BRIEFING · 정치·논란 100% 클린 필터
+            </span>
+            <span class="talk-updated-pill" id="talk-updated-pill">
+              {initialFeed.updated_kst ? `최근 갱신: ${initialFeed.updated_kst}` : '매일 09:30 · 16:00 자동 갱신'}
+            </span>
+          </div>
+          <h1 class="talk-h1">📰 방송 토크 뉴스</h1>
+          <p class="talk-sub">
+            생방송 화면에 그대로 띄워 시청자와 함께 읽는 <strong>국내·해외 저챗 화제 & 주간 토크 소재 브리핑</strong>
+          </p>
+        </div>
+
+        <div class="talk-hero-actions">
+          <button type="button" class="talk-ctrl-btn" id="btn-font-scale" title="방송 화면 송출용 큰 글씨 전환">
+            🔤 <span id="lbl-font-scale">방송용 큰 글씨 OFF</span>
+          </button>
+          <button type="button" class="talk-ctrl-btn" id="btn-reset-read" title="읽음 표시 초기화">
+            ✓ 읽음 초기화
+          </button>
+          <button type="button" class="talk-ctrl-btn accent" id="btn-copy-obs-talk" title="헤더·광고 없는 방송 전용 URL 복사">
+            🎥 방송 화면 URL 복사
+          </button>
+        </div>
+      </section>
+
+      <!-- 7-Day Rolling Date Tabs -->
+      <nav class="talk-date-bar" aria-label="날짜별 토픽 선택" id="talk-date-bar">
+        {initialFeed.days.map((d, idx) => (
+          <button
+            type="button"
+            class={`date-pill ${idx === 0 ? 'active' : ''}`}
+            data-date={d.date}
+          >
+            {idx === 0 ? `오늘 · ${d.label_ko}` : d.label_ko}
+            <span class="pill-count">{d.topics.length}</span>
+          </button>
+        ))}
+        {initialFeed.days.length > 1 && (
+          <button type="button" class="date-pill" data-date="__all7__">
+            📅 최근 7일 모아보기
+            <span class="pill-count">{allSeedTopics.length}</span>
+          </button>
+        )}
+      </nav>
+
+      <!-- Category Filter Tabs -->
+      <div class="talk-cat-bar" id="talk-cat-bar" role="tablist">
+        <button type="button" class="cat-tab active" data-cat="all">✨ 전체</button>
+        <button type="button" class="cat-tab" data-cat="game">🎮 게임·스팀</button>
+        <button type="button" class="cat-tab" data-cat="global">🌍 해외 이색화제</button>
+        <button type="button" class="cat-tab" data-cat="tech">🤖 테크·과학</button>
+        <button type="button" class="cat-tab" data-cat="life">🍔 일상·문화</button>
+      </div>
+
+      <!-- Topic Cards Grid (Server-Rendered Initial HTML for SEO & AI Crawlers + Hydrated in JS) -->
+      <section class="talk-grid" id="talk-grid" aria-label="토크 뉴스 카드 목록">
+        {(latestDay?.topics || []).map((t, idx) => (
+          <button
+            type="button"
+            class={`topic-card cat-${t.category}`}
+            data-topic-id={t.id}
+            data-idx={idx}
+          >
+            <div class="card-meta-top">
+              <span class={`cat-badge cat-${t.category}`}>
+                {t.icon} {CAT_LABELS[t.category] || '화제'}
+              </span>
+              <span class="src-badge">
+                {t.source_lang === 'en' ? `🌐 ${t.source_name} · 해외요약` : `🇰🇷 ${t.source_name}`}
+              </span>
+              <span class="read-indicator" hidden>✓ 읽음</span>
+            </div>
+            <h2 class="card-headline">{t.headline}</h2>
+            <p class="card-oneliner">{t.one_liner}</p>
+            <div class="card-bottom-row">
+              <span class="card-question-preview">💬 {t.talk_question}</span>
+              <span class="card-open-cta">자세히 읽기 →</span>
+            </div>
+          </button>
+        ))}
+      </section>
+
+      <!-- Clean Empty State -->
+      <div class="talk-empty hidden" id="talk-empty">
+        선택한 카테고리에 해당하는 토픽이 없습니다. 다른 탭을 선택해 보세요!
+      </div>
+    </main>
+
+    <!-- Broadcast Screen-Share Reader Modal -->
+    <div class="reader-backdrop hidden" id="reader-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-headline">
+      <div class="reader-modal" id="reader-modal">
+        <div class="reader-topbar">
+          <div class="reader-meta-left">
+            <span class="cat-badge" id="reader-cat-badge">🎮 게임·스팀</span>
+            <span class="reader-src" id="reader-src">Steam</span>
+            <span class="reader-date" id="reader-date"></span>
+          </div>
+          <div class="reader-top-right">
+            <span class="reader-pos" id="reader-pos">1 / 6</span>
+            <button type="button" class="reader-close-btn" id="btn-reader-close" aria-label="닫기 (Esc)">✕ 닫기</button>
+          </div>
+        </div>
+
+        <div class="reader-scroll-body" id="reader-scroll-body">
+          <h2 class="reader-headline" id="reader-headline"></h2>
+
+          <div class="reader-summary-box">
+            <div class="summary-box-label">⚡ 3줄 핵심 요약</div>
+            <ul class="reader-bullets" id="reader-bullets"></ul>
+          </div>
+
+          <div class="reader-details-section">
+            <div class="details-label">📖 상세 내용 정리</div>
+            <div class="reader-paragraphs" id="reader-paragraphs"></div>
+          </div>
+
+          <div class="reader-talk-box" id="reader-talk-box">
+            <div class="talk-box-label">💬 시청자와 함께 이야기해 볼 포인트</div>
+            <p class="reader-talk-q" id="reader-talk-q"></p>
+          </div>
+        </div>
+
+        <div class="reader-footer-bar">
+          <button type="button" class="reader-nav-btn" id="btn-prev-topic">← 이전 토픽</button>
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reader-source-link"
+            id="reader-source-link"
+          >
+            🔗 원문 출처 보기 ↗
+          </a>
+          <button type="button" class="reader-nav-btn" id="btn-next-topic">다음 토픽 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="talk-toast hidden" id="talk-toast" role="status" aria-live="polite"></div>
+
+    {!streamerMode && <Footer />}
+
+    <script is:inline define:vars={{ seedFeed: initialFeed, gistUrl: TALK_NEWS_GIST_URL }}>
+      (function () {
+        var CAT_NAMES = {
+          game: '게임·스팀',
+          global: '해외 이색화제',
+          tech: '테크·과학',
+          life: '일상·문화',
+        };
+        var READ_STORAGE_KEY = 'el_talk_read_ids_v1';
+        var SCALE_STORAGE_KEY = 'el_talk_large_font_v1';
+
+        var feed = seedFeed || { days: [] };
+        var selectedDate = (feed.days && feed.days[0] && feed.days[0].date) || '__all7__';
+        var selectedCat = 'all';
+        var filteredTopics = [];
+        var activeModalIndex = -1;
+
+        var appEl = document.getElementById('talk-app');
+        var modalRoot = document.getElementById('reader-backdrop');
+        var dateBar = document.getElementById('talk-date-bar');
+        var catBar = document.getElementById('talk-cat-bar');
+        var gridEl = document.getElementById('talk-grid');
+        var emptyEl = document.getElementById('talk-empty');
+        var updatedPill = document.getElementById('talk-updated-pill');
+
+        function getReadSet() {
+          try {
+            var arr = JSON.parse(localStorage.getItem(READ_STORAGE_KEY) || '[]');
+            return new Set(Array.isArray(arr) ? arr : []);
+          } catch (e) {
+            return new Set();
+          }
+        }
+
+        function markAsRead(topicId) {
+          if (!topicId) return;
+          var s = getReadSet();
+          s.add(topicId);
+          try {
+            localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(Array.from(s).slice(-250)));
+          } catch (e) {}
+        }
+
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function showToast(msg) {
+          var t = document.getElementById('talk-toast');
+          if (!t) return;
+          t.textContent = msg;
+          t.classList.remove('hidden');
+          setTimeout(function () {
+            t.classList.add('hidden');
+          }, 2600);
+        }
+
+        function getDayTopics(dateKey) {
+          if (!feed.days || !feed.days.length) return [];
+          if (dateKey === '__all7__') {
+            var out = [];
+            for (var i = 0; i < feed.days.length; i++) {
+              var d = feed.days[i];
+              var list = d.topics || [];
+              for (var j = 0; j < list.length; j++) {
+                out.push(Object.assign({}, list[j], { _dayLabel: d.label_ko }));
+              }
+            }
+            return out;
+          }
+          for (var k = 0; k < feed.days.length; k++) {
+            if (feed.days[k].date === dateKey) {
+              var dayLabel = feed.days[k].label_ko;
+              return (feed.days[k].topics || []).map(function (item) {
+                return Object.assign({}, item, { _dayLabel: dayLabel });
+              });
+            }
+          }
+          var first = feed.days[0];
+          return (first.topics || []).map(function (item) {
+            return Object.assign({}, item, { _dayLabel: first.label_ko });
+          });
+        }
+
+        function renderDateTabs() {
+          if (!dateBar || !feed.days) return;
+          var totalAll = 0;
+          var html = '';
+          for (var i = 0; i < feed.days.length; i++) {
+            var d = feed.days[i];
+            var cnt = (d.topics || []).length;
+            totalAll += cnt;
+            var active = selectedDate === d.date ? ' active' : '';
+            var label = i === 0 ? '오늘 · ' + d.label_ko : d.label_ko;
+            html +=
+              '<button type="button" class="date-pill' +
+              active +
+              '" data-date="' +
+              escapeHtml(d.date) +
+              '">' +
+              escapeHtml(label) +
+              ' <span class="pill-count">' +
+              cnt +
+              '</span></button>';
+          }
+          if (feed.days.length > 1) {
+            var allActive = selectedDate === '__all7__' ? ' active' : '';
+            html +=
+              '<button type="button" class="date-pill' +
+              allActive +
+              '" data-date="__all7__">📅 최근 7일 모아보기 <span class="pill-count">' +
+              totalAll +
+              '</span></button>';
+          }
+          dateBar.innerHTML = html;
+        }
+
+        function updateCategoryTabCounts(dayPool) {
+          if (!catBar) return;
+          var counts = { all: dayPool.length, game: 0, global: 0, tech: 0, life: 0 };
+          dayPool.forEach(function (t) {
+            if (counts[t.category] !== undefined) counts[t.category]++;
+          });
+          var meta = [
+            { key: 'all', icon: '✨', name: '전체' },
+            { key: 'game', icon: '🎮', name: '게임·스팀' },
+            { key: 'global', icon: '🌍', name: '해외 이색화제' },
+            { key: 'tech', icon: '🤖', name: '테크·과학' },
+            { key: 'life', icon: '🍔', name: '일상·문화' },
+          ];
+          catBar.innerHTML = meta
+            .map(function (m) {
+              var cls = selectedCat === m.key ? 'cat-tab active' : 'cat-tab';
+              return (
+                '<button type="button" class="' +
+                cls +
+                '" data-cat="' +
+                m.key +
+                '">' +
+                m.icon +
+                ' ' +
+                m.name +
+                ' <span class="cat-cnt">' +
+                counts[m.key] +
+                '</span></button>'
+              );
+            })
+            .join('');
+        }
+
+        function renderCards() {
+          if (!gridEl) return;
+          var dayPool = getDayTopics(selectedDate);
+          updateCategoryTabCounts(dayPool);
+
+          filteredTopics =
+            selectedCat === 'all'
+              ? dayPool
+              : dayPool.filter(function (t) {
+                  return t.category === selectedCat;
+                });
+
+          if (!filteredTopics.length) {
+            gridEl.innerHTML = '';
+            if (emptyEl) emptyEl.classList.remove('hidden');
+            return;
+          }
+          if (emptyEl) emptyEl.classList.add('hidden');
+
+          var readSet = getReadSet();
+          gridEl.innerHTML = filteredTopics
+            .map(function (t, idx) {
+              var isRead = readSet.has(t.id);
+              var catName = CAT_NAMES[t.category] || '화제';
+              var srcText =
+                t.source_lang === 'en'
+                  ? '🌐 ' + t.source_name + ' · 해외요약'
+                  : '🇰🇷 ' + t.source_name;
+              var dayChip =
+                selectedDate === '__all7__' && t._dayLabel
+                  ? '<span class="day-mini-chip">' + escapeHtml(t._dayLabel) + '</span>'
+                  : '';
+
+              return (
+                '<button type="button" class="topic-card cat-' +
+                escapeHtml(t.category) +
+                (isRead ? ' is-read' : '') +
+                '" data-idx="' +
+                idx +
+                '" data-topic-id="' +
+                escapeHtml(t.id) +
+                '">' +
+                '<div class="card-meta-top">' +
+                '<span class="cat-badge cat-' +
+                escapeHtml(t.category) +
+                '">' +
+                escapeHtml(t.icon || '📰') +
+                ' ' +
+                escapeHtml(catName) +
+                '</span>' +
+                '<span class="src-badge">' +
+                escapeHtml(srcText) +
+                '</span>' +
+                dayChip +
+                (isRead ? '<span class="read-indicator">✓ 읽음</span>' : '') +
+                '</div>' +
+                '<h2 class="card-headline">' +
+                escapeHtml(t.headline) +
+                '</h2>' +
+                '<p class="card-oneliner">' +
+                escapeHtml(t.one_liner) +
+                '</p>' +
+                '<div class="card-bottom-row">' +
+                '<span class="card-question-preview">💬 ' +
+                escapeHtml(t.talk_question || '') +
+                '</span>' +
+                '<span class="card-open-cta">자세히 읽기 →</span>' +
+                '</div>' +
+                '</button>'
+              );
+            })
+            .join('');
+        }
+
+        function openReaderAt(index) {
+          if (index < 0 || index >= filteredTopics.length || !modalRoot) return;
+          activeModalIndex = index;
+          var t = filteredTopics[index];
+          markAsRead(t.id);
+
+          var catBadge = document.getElementById('reader-cat-badge');
+          var srcEl = document.getElementById('reader-src');
+          var dateEl = document.getElementById('reader-date');
+          var posEl = document.getElementById('reader-pos');
+          var headEl = document.getElementById('reader-headline');
+          var bulletsEl = document.getElementById('reader-bullets');
+          var parasEl = document.getElementById('reader-paragraphs');
+          var talkBox = document.getElementById('reader-talk-box');
+          var talkQ = document.getElementById('reader-talk-q');
+          var srcLink = document.getElementById('reader-source-link');
+          var prevBtn = document.getElementById('btn-prev-topic');
+          var nextBtn = document.getElementById('btn-next-topic');
+          var scrollBody = document.getElementById('reader-scroll-body');
+
+          if (catBadge) {
+            catBadge.className = 'cat-badge cat-' + t.category;
+            catBadge.textContent = (t.icon || '📰') + ' ' + (CAT_NAMES[t.category] || '화제');
+          }
+          if (srcEl) {
+            srcEl.textContent =
+              t.source_lang === 'en'
+                ? '출처: ' + t.source_name + ' (영문 원문 한국어 요약)'
+                : '출처: ' + t.source_name;
+          }
+          if (dateEl) dateEl.textContent = t._dayLabel || '';
+          if (posEl) posEl.textContent = index + 1 + ' / ' + filteredTopics.length;
+          if (headEl) headEl.textContent = t.headline;
+
+          if (bulletsEl) {
+            bulletsEl.innerHTML = (t.summary_bullets || [])
+              .map(function (b) {
+                return '<li>' + escapeHtml(b) + '</li>';
+              })
+              .join('');
+          }
+          if (parasEl) {
+            parasEl.innerHTML = (t.detail_paragraphs || [])
+              .map(function (p) {
+                return '<p>' + escapeHtml(p) + '</p>';
+              })
+              .join('');
+          }
+          if (talkBox && talkQ) {
+            if (t.talk_question) {
+              talkBox.style.display = '';
+              talkQ.textContent = t.talk_question;
+            } else {
+              talkBox.style.display = 'none';
+            }
+          }
+          if (srcLink) {
+            srcLink.href = t.source_url || '#';
+          }
+          if (prevBtn) prevBtn.disabled = index <= 0;
+          if (nextBtn) nextBtn.disabled = index >= filteredTopics.length - 1;
+
+          modalRoot.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          if (scrollBody) scrollBody.scrollTop = 0;
+          renderCards();
+        }
+
+        function closeReader() {
+          if (!modalRoot) return;
+          modalRoot.classList.add('hidden');
+          document.body.style.overflow = '';
+          activeModalIndex = -1;
+        }
+
+        // Delegated Clicks
+        dateBar &&
+          dateBar.addEventListener('click', function (e) {
+            var btn = e.target.closest('.date-pill');
+            if (!btn) return;
+            selectedDate = btn.getAttribute('data-date') || selectedDate;
+            renderDateTabs();
+            renderCards();
+          });
+
+        catBar &&
+          catBar.addEventListener('click', function (e) {
+            var btn = e.target.closest('.cat-tab');
+            if (!btn) return;
+            selectedCat = btn.getAttribute('data-cat') || 'all';
+            renderCards();
+          });
+
+        gridEl &&
+          gridEl.addEventListener('click', function (e) {
+            var card = e.target.closest('.topic-card');
+            if (!card) return;
+            var idx = Number(card.getAttribute('data-idx') || '0');
+            openReaderAt(idx);
+          });
+
+        document.getElementById('btn-reader-close')?.addEventListener('click', closeReader);
+        modalRoot?.addEventListener('click', function (e) {
+          if (e.target === modalRoot) closeReader();
+        });
+        document.getElementById('btn-prev-topic')?.addEventListener('click', function () {
+          if (activeModalIndex > 0) openReaderAt(activeModalIndex - 1);
+        });
+        document.getElementById('btn-next-topic')?.addEventListener('click', function () {
+          if (activeModalIndex < filteredTopics.length - 1) openReaderAt(activeModalIndex + 1);
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (!modalRoot || modalRoot.classList.contains('hidden')) return;
+          if (e.key === 'Escape') {
+            closeReader();
+          } else if (e.key === 'ArrowLeft' && activeModalIndex > 0) {
+            openReaderAt(activeModalIndex - 1);
+          } else if (e.key === 'ArrowRight' && activeModalIndex < filteredTopics.length - 1) {
+            openReaderAt(activeModalIndex + 1);
+          }
+        });
+
+        // Broadcast Large Font Scale Toggle
+        var btnFontScale = document.getElementById('btn-font-scale');
+        var lblFontScale = document.getElementById('lbl-font-scale');
+        function applyScale(large) {
+          document.body.classList.toggle('talk-large-mode', large);
+          if (lblFontScale) {
+            lblFontScale.textContent = large ? '방송용 큰 글씨 ON' : '방송용 큰 글씨 OFF';
+          }
+          btnFontScale?.classList.toggle('is-on', large);
+        }
+        applyScale(localStorage.getItem(SCALE_STORAGE_KEY) === '1');
+        btnFontScale?.addEventListener('click', function () {
+          var next = !document.body.classList.contains('talk-large-mode');
+          try {
+            localStorage.setItem(SCALE_STORAGE_KEY, next ? '1' : '0');
+          } catch (e) {}
+          applyScale(next);
+        });
+
+        document.getElementById('btn-reset-read')?.addEventListener('click', function () {
+          try {
+            localStorage.removeItem(READ_STORAGE_KEY);
+          } catch (e) {}
+          renderCards();
+          showToast('✓ 읽음 표시가 모두 초기화되었습니다.');
+        });
+
+        document.getElementById('btn-copy-obs-talk')?.addEventListener('click', function () {
+          var cleanUrl = window.location.origin + '/talk?stream=true';
+          navigator.clipboard.writeText(cleanUrl).then(function () {
+            showToast('🎥 헤더·광고 없는 방송 전용 URL이 복사되었습니다!');
+          });
+        });
+
+        // Initial render + live fetch from Gist (or /data/daily_talk_news.json)
+        renderDateTabs();
+        renderCards();
+
+        var liveFeedUrl = gistUrl || '/data/daily_talk_news.json';
+        fetch(liveFeedUrl + (liveFeedUrl.indexOf('?') === -1 ? '?t=' : '&t=') + Date.now())
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .then(function (remote) {
+            if (remote && Array.isArray(remote.days) && remote.days.length > 0) {
+              feed = remote;
+              if (updatedPill && remote.updated_kst) {
+                updatedPill.textContent = '최근 갱신: ' + remote.updated_kst;
+              }
+              var hasSelected = remote.days.some(function (d) {
+                return d.date === selectedDate;
+              });
+              if (!hasSelected && selectedDate !== '__all7__') {
+                selectedDate = remote.days[0].date;
+              }
+              renderDateTabs();
+              renderCards();
+            }
+          })
+          .catch(function () {});
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .talk-page-body {
+    background: #090d16 !important;
+    color: #f1f5f9 !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .talk-main {
+    max-width: 1260px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3.5rem;
+    flex: 1;
+    box-sizing: border-box;
+  }
+
+  /* Hero */
+  .talk-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    margin-bottom: 1.15rem;
+  }
+
+  .talk-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.55rem;
+  }
+
+  .talk-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #6ee7b7;
+    background: rgba(0, 255, 163, 0.1);
+    border: 1px solid rgba(0, 255, 163, 0.3);
+    padding: 0.24rem 0.7rem;
+    border-radius: 999px;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00ffa3;
+    box-shadow: 0 0 8px #00ffa3;
+  }
+
+  .talk-updated-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+  }
+
+  .talk-h1 {
+    margin: 0 0 0.35rem;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #f8fafc;
+    letter-spacing: -0.02em;
+  }
+
+  .talk-sub {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+
+  .talk-sub strong {
+    color: #e2e8f0;
+  }
+
+  .talk-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .talk-ctrl-btn {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    padding: 0.48rem 0.85rem;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .talk-ctrl-btn:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #ffffff;
+  }
+
+  .talk-ctrl-btn.is-on {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #38bdf8;
+  }
+
+  .talk-ctrl-btn.accent {
+    background: rgba(168, 85, 247, 0.14);
+    border-color: rgba(168, 85, 247, 0.38);
+    color: #e9d5ff;
+  }
+
+  /* 7-Day Date Bar */
+  .talk-date-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .talk-date-bar :global(.date-pill) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .talk-date-bar :global(.date-pill:hover) {
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .talk-date-bar :global(.date-pill.active) {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
+    border-color: rgba(56, 189, 248, 0.6);
+    color: #ffffff;
+  }
+
+  .talk-date-bar :global(.pill-count) {
+    font-size: 0.7rem;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.1rem 0.42rem;
+    border-radius: 999px;
+    color: #cbd5e1;
+  }
+
+  /* Category Filter Tabs */
+  .talk-cat-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+
+  .talk-cat-bar :global(.cat-tab) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    padding: 0.5rem 0.95rem;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .talk-cat-bar :global(.cat-tab:hover) {
+    color: #f8fafc;
+    background: rgba(30, 41, 59, 0.85);
+  }
+
+  .talk-cat-bar :global(.cat-tab.active) {
+    background: #1e293b;
+    border-color: #38bdf8;
+    color: #f8fafc;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.15);
+  }
+
+  .talk-cat-bar :global(.cat-cnt) {
+    font-size: 0.72rem;
+    color: #38bdf8;
+    margin-left: 0.1rem;
+  }
+
+  /* Topic Cards Grid */
+  .talk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .talk-grid :global(.topic-card) {
+    text-align: left;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.3rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    color: inherit;
+    font-family: inherit;
+  }
+
+  .talk-grid :global(.topic-card:hover) {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.48);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  .talk-grid :global(.topic-card.is-read) {
+    opacity: 0.68;
+    background: rgba(15, 23, 42, 0.65);
+  }
+
+  .talk-grid :global(.topic-card.is-read:hover) {
+    opacity: 0.95;
+  }
+
+  .talk-grid :global(.card-meta-top) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  :global(.cat-badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.22rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  :global(.cat-badge.cat-game) {
+    background: rgba(168, 85, 247, 0.16);
+    color: #d8b4fe;
+    border-color: rgba(168, 85, 247, 0.35);
+  }
+
+  :global(.cat-badge.cat-global) {
+    background: rgba(0, 255, 163, 0.12);
+    color: #6ee7b7;
+    border-color: rgba(0, 255, 163, 0.3);
+  }
+
+  :global(.cat-badge.cat-tech) {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.32);
+  }
+
+  :global(.cat-badge.cat-life) {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fde68a;
+    border-color: rgba(245, 158, 11, 0.34);
+  }
+
+  .talk-grid :global(.src-badge),
+  .talk-grid :global(.day-mini-chip) {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  .talk-grid :global(.read-indicator) {
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #34d399;
+  }
+
+  .talk-grid :global(.card-headline) {
+    margin: 0.1rem 0 0;
+    font-size: 1.24rem;
+    font-weight: 800;
+    line-height: 1.42;
+    color: #f8fafc;
+    word-break: keep-all;
+  }
+
+  .talk-grid :global(.card-oneliner) {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    word-break: keep-all;
+  }
+
+  .talk-grid :global(.card-bottom-row) {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .talk-grid :global(.card-question-preview) {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .talk-grid :global(.card-open-cta) {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #38bdf8;
+  }
+
+  /* Broadcast Reader Modal (Extra-Large Legibility for Stream Viewers) */
+  .reader-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(3, 6, 14, 0.84);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .reader-backdrop.hidden,
+  .talk-empty.hidden,
+  .talk-toast.hidden {
+    display: none !important;
+  }
+
+  .reader-modal {
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    background: #0f172a;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 20px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .reader-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: rgba(9, 13, 22, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .reader-meta-left,
+  .reader-top-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .reader-src,
+  .reader-date,
+  .reader-pos {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #94a3b8;
+  }
+
+  .reader-close-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    padding: 0.38rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .reader-close-btn:hover {
+    background: rgba(244, 63, 94, 0.25);
+    border-color: rgba(244, 63, 94, 0.5);
+  }
+
+  .reader-scroll-body {
+    padding: 1.75rem 2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .reader-headline {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1.38;
+    color: #ffffff;
+    word-break: keep-all;
+  }
+
+  .reader-summary-box {
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.26);
+    border-radius: 14px;
+    padding: 1.15rem 1.35rem;
+  }
+
+  .summary-box-label {
+    font-size: 0.86rem;
+    font-weight: 900;
+    color: #38bdf8;
+    margin-bottom: 0.65rem;
+    letter-spacing: 0.02em;
+  }
+
+  .reader-bullets {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .reader-bullets :global(li) {
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.65;
+    color: #f1f5f9;
+    word-break: keep-all;
+  }
+
+  .details-label {
+    font-size: 0.86rem;
+    font-weight: 900;
+    color: #94a3b8;
+    margin-bottom: 0.6rem;
+  }
+
+  .reader-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .reader-paragraphs :global(p) {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.8;
+    color: #e2e8f0;
+    word-break: keep-all;
+  }
+
+  .reader-talk-box {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(0, 255, 163, 0.08));
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 14px;
+    padding: 1.1rem 1.35rem;
+  }
+
+  .talk-box-label {
+    font-size: 0.84rem;
+    font-weight: 900;
+    color: #d8b4fe;
+    margin-bottom: 0.4rem;
+  }
+
+  .reader-talk-q {
+    margin: 0;
+    font-size: 1.16rem;
+    font-weight: 800;
+    line-height: 1.6;
+    color: #ffffff;
+    word-break: keep-all;
+  }
+
+  .reader-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1.5rem;
+    background: rgba(9, 13, 22, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .reader-nav-btn {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    padding: 0.55rem 1.05rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .reader-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .reader-source-link {
+    color: #38bdf8;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 0.5rem 0.95rem;
+    border-radius: 9px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+
+  .reader-source-link:hover {
+    background: rgba(56, 189, 248, 0.2);
+  }
+
+  /* Broadcast Large Font Mode (+15% Legibility Boost for Stream Share) */
+  :global(body.talk-large-mode) .talk-grid :global(.card-headline) {
+    font-size: 1.4rem;
+  }
+  :global(body.talk-large-mode) .talk-grid :global(.card-oneliner) {
+    font-size: 1.05rem;
+  }
+  :global(body.talk-large-mode) .reader-modal {
+    max-width: 980px;
+  }
+  :global(body.talk-large-mode) .reader-headline {
+    font-size: 2.05rem;
+  }
+  :global(body.talk-large-mode) .reader-bullets :global(li),
+  :global(body.talk-large-mode) .reader-paragraphs :global(p) {
+    font-size: 1.28rem;
+  }
+  :global(body.talk-large-mode) .reader-talk-q {
+    font-size: 1.32rem;
+  }
+
+  .talk-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    background: #0f172a;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .talk-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 150;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #f8fafc;
+    padding: 0.65rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  @media (max-width: 860px) {
+    .talk-grid {
+      grid-template-columns: 1fr;
+    }
+    .reader-scroll-body {
+      padding: 1.25rem;
+    }
+    .reader-headline {
+      font-size: 1.35rem;
+    }
+    .reader-bullets :global(li),
+    .reader-paragraphs :global(p) {
+      font-size: 1rem;
+    }
+  }
+</style>

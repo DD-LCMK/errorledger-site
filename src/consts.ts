@@ -6,6 +6,12 @@ export const SITE_KEYWORDS = '치지직 다운로더, 유튜브 다운로더, �
 export const SITE_AUTHOR = '에러레저 (ErrorLedger)';
 export const SITE_EMAIL = 'contact@errorledger.com';
 
+// Public GitHub Gist Raw URL for Broadcast Talk News (/talk).
+// Once you create your public Gist (`daily_talk_news.json`), paste its raw URL below
+// (e.g. 'https://gist.githubusercontent.com/DD-LCMK/<GIST_ID>/raw/daily_talk_news.json').
+// Leave empty ('') to use the bundled '/data/daily_talk_news.json' fallback cleanly.
+export const TALK_NEWS_GIST_URL = '';
+
 // Adsterra Display Banner Units (Adult ads disabled; isolated per-slot iframes)
 export const ADSTERRA_UNITS = {
 	rail160x600: {

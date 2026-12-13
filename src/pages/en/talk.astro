@@ -1,0 +1,91 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getKoUrl, getEnUrl } from '../../i18n';
+
+const siteBase = (Astro.site || 'https://errorledger.com').toString();
+const koUrl = getKoUrl(siteBase, '/en/talk');
+const enUrl = getEnUrl(siteBase, '/en/talk');
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <BaseHead
+      title="Broadcast Talk News (Korean Streamer Briefing) | ErrorLedger"
+      description="Daily curated, troll-free Just Chatting topic briefing board for Korean live streamers on CHZZK, YouTube Live, and SOOP — updated twice daily across gaming, Steam, global stories, tech, and culture."
+      lang="en"
+      hreflangKo={koUrl}
+      hreflangEn={enUrl}
+    />
+  </head>
+  <body class="en-talk-body">
+    <Header />
+    <main class="en-talk-main">
+      <div class="en-talk-card">
+        <span class="en-pill">📰 KOREAN STREAMER BRIEFING</span>
+        <h1>Broadcast Talk News (방송 토크 뉴스)</h1>
+        <p>
+          <strong>Broadcast Talk News</strong> is our twice-daily Korean-language Just Chatting topic deck designed for live screen-sharing on CHZZK, YouTube Live, and SOOP. It summarizes safe, troll-filtered Korean and global stories across Steam/Gaming, Offbeat Global News, Tech/Science, and Daily Culture with extra-large broadcast typography and a 7-day rolling archive.
+        </p>
+        <a href="/talk" class="en-open-btn">🇰🇷 Open Korean Broadcast Talk News (/talk) →</a>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .en-talk-body {
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .en-talk-main {
+    max-width: 820px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 4rem 1.25rem;
+    flex: 1;
+    box-sizing: border-box;
+  }
+  .en-talk-card {
+    background: #0f172a;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 18px;
+    padding: 2.25rem;
+  }
+  .en-pill {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #6ee7b7;
+    background: rgba(0, 255, 163, 0.12);
+    border: 1px solid rgba(0, 255, 163, 0.3);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+  h1 {
+    margin: 0 0 0.85rem;
+    font-size: 1.75rem;
+    color: #f8fafc;
+  }
+  p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin: 0 0 1.5rem;
+  }
+  .en-open-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #38bdf8, #a855f7);
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 0.75rem 1.35rem;
+    border-radius: 10px;
+  }
+</style>

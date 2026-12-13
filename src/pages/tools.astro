@@ -7,8 +7,8 @@ import { SITE_TITLE } from '../consts';
 import { getKoUrl, getEnUrl } from '../i18n';
 
 const PAGE_TITLE = `방송 유틸리티 & 크리에이터 도구 모음 | ${SITE_TITLE}`;
-const PAGE_DESCRIPTION = "치지직·유튜브 다운로더, 주간 방송 편성표 스튜디오, Bzzk 실시간 밴 레이더, 방송용 사운드보드 등 스트리머와 크리에이터를 위한 무료 방송 웹 유틸리티 컬렉션.";
-const PAGE_KEYWORDS = "방송 도구, 스트리머 유틸리티, 치지직 다운로더, 방송 편성표 만들기, Bzzk, 검지직, 방송용 사운드보드, 이모티콘 메이커, 스트림 두들, 치지직 방송 프로그램";
+const PAGE_DESCRIPTION = "방송 토크 뉴스(저챗 소재 브리핑), 치지직·유튜브 다운로더, 주간 방송 편성표 스튜디오, Bzzk 실시간 밴 레이더, 방송용 사운드보드 등 스트리머와 크리에이터를 위한 무료 방송 웹 유틸리티 컬렉션.";
+const PAGE_KEYWORDS = "방송 도구, 스트리머 유틸리티, 방송 토크 뉴스, 저챗 주제, 치지직 다운로더, 방송 편성표 만들기, Bzzk, 검지직, 방송용 사운드보드, 이모티콘 메이커, 스트림 두들, 치지직 방송 프로그램";
 
 const breadcrumbItems = [
   { name: "홈", url: "/" },
@@ -35,8 +35,19 @@ const toolsList = [
   },
   {
     category: "방송 운영 & 스케줄링",
-    categoryDesc: "일정 공지와 커뮤니티 소통, 시청자 관리를 편리하게 도와주는 스튜디오 도구입니다.",
+    categoryDesc: "일정 공지와 저챗 토크 브리핑, 커뮤니티 소통 및 시청자 관리를 편리하게 도와주는 스튜디오 도구입니다.",
     items: [
+      {
+        id: "talk-news",
+        title: "방송 토크 뉴스 (저챗 소재 브리핑)",
+        desc: "정치·혐오·사건사고·어그로를 100% 차단하고 스팀 신작·테크·해외 이색화제·일상 공감 이슈만 매일 엄선해 3줄 요약과 큰 글씨 화면공유 모드로 제공하는 토크 보드입니다.",
+        badge: "DAILY BRIEF",
+        badgeType: "hot",
+        icon: "📰",
+        link: "/talk",
+        tags: ["매일 자동 갱신", "최근 7일 아카이브", "화면공유 큰 글씨", "클린 필터"],
+        statusText: "매일 업데이트"
+      },
       {
         id: "schedule-studio",
         title: "주간 방송 편성표 스튜디오",
@@ -157,7 +168,7 @@ const itemListSchema = JSON.stringify({
 
           <div class="tools-stats-bar">
             <div class="stat-item">
-              <span class="stat-number">6+</span>
+              <span class="stat-number">7+</span>
               <span class="stat-label">무료 유틸리티</span>
             </div>
             <div class="stat-divider"></div>

@@ -265,7 +265,7 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
           <div class="dropdown-menu-inner">
             <div class="dropdown-header">
               <span class="dropdown-category-title">🛠️ {isEn ? "STREAM UTILITIES" : "방송 유틸리티"}</span>
-              <a href={`${prefix}/tools`} class="dropdown-hub-link">{isEn ? "View All (6) →" : "전체 도구 보기 →"}</a>
+              <a href={`${prefix}/tools`} class="dropdown-hub-link">{isEn ? "View All (7) →" : "전체 도구 보기 →"}</a>
             </div>
             <div class="dropdown-list">
               <a href={`${prefix}/tools`} class={`dropdown-item ${currentPath === `${prefix}/tools` ? 'active' : ''}`}>
@@ -275,7 +275,17 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
                     <span class="dropdown-item-title">{isEn ? "All Creator Tools" : "전체 방송 도구 디렉토리"}</span>
                     <span class="dropdown-pill new">ALL</span>
                   </div>
-                  <span class="dropdown-item-desc">{isEn ? "Explore all 6+ utilities" : "다운로더, 일정표, 사운드보드 등 한눈에 보기"}</span>
+                  <span class="dropdown-item-desc">{isEn ? "Explore all 7+ utilities" : "토크 뉴스, 다운로더, 일정표, 사운드보드 한눈에"}</span>
+                </div>
+              </a>
+              <a href={`${prefix}/talk`} class={`dropdown-item ${currentPath.endsWith('/talk') ? 'active' : ''}`}>
+                <span class="dropdown-item-icon cyan-glow">📰</span>
+                <div class="dropdown-item-content">
+                  <div class="dropdown-item-header">
+                    <span class="dropdown-item-title">{t(lang, 'nav.talk')}</span>
+                    <span class="dropdown-pill hot">DAILY</span>
+                  </div>
+                  <span class="dropdown-item-desc">{isEn ? "Daily Safe Just-Chatting Topics" : "매일 갱신 클린 저챗 토크 소재 카드"}</span>
                 </div>
               </a>
               <a href={`${prefix}/games/soundboard`} class={`dropdown-item ${currentPath.includes('/games/soundboard') ? 'active' : ''}`}>
@@ -306,7 +316,16 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
       <!-- Navigation Divider -->
       <div class="nav-divider" aria-hidden="true"></div>
 
-      <!-- 4. Standalone Chzzk Ecosystem Features (Guide, Creators, Downloader & Bzzk Radar) -->
+      <!-- 4. Standalone Chzzk Ecosystem Features (Talk News, Guide, Creators, Downloader & Bzzk Radar) -->
+      <a 
+        href={`${prefix}/talk`} 
+        class={`nav-standalone-link link-talk ${currentPath.endsWith('/talk') ? 'active' : ''}`}
+      >
+        <span class="nav-icon">📰</span>
+        <span class="nav-label">{t(lang, 'nav.talk')}</span>
+        <span class="standalone-badge sky">DAILY</span>
+      </a>
+
       <a 
         href={`${prefix}/guide`} 
         class={`nav-standalone-link link-guide ${currentPath.includes('/guide') ? 'active' : ''}`}
@@ -617,6 +636,16 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
         <div class="drawer-section-title">{isEn ? "⚡ CHZZK SPECIAL" : "⚡ 치지직 대표 기능"}</div>
         <div class="drawer-nav-list">
           <a 
+            href={`${prefix}/talk`} 
+            class={`drawer-nav-item drawer-item-highlight-talk ${currentPath.endsWith('/talk') ? 'active' : ''}`}
+          >
+            <span class="drawer-item-icon">📰</span>
+            <div class="drawer-item-info">
+              <span class="drawer-item-name">{t(lang, 'nav.talk')}</span>
+              <span class="drawer-item-desc">{isEn ? "Daily Safe Just-Chatting Topic Cards (KO)" : "매일 갱신 저챗·소통 방송 클린 토크 소재 카드"}</span>
+            </div>
+          </a>
+          <a 
             href={`${prefix}/guide`} 
             class={`drawer-nav-item drawer-item-highlight-guide ${currentPath.includes('/guide') ? 'active' : ''}`}
           >
@@ -859,6 +888,28 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
     flex-shrink: 0;
   }
 
+  /* Broadcast Talk News Standalone Button */
+  .link-talk {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(0, 255, 163, 0.06) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #e0f2fe;
+  }
+
+  .link-talk:hover {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(0, 255, 163, 0.14) 100%);
+    border-color: rgba(56, 189, 248, 0.72);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .link-talk.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.28) 0%, rgba(0, 255, 163, 0.18) 100%);
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+  }
+
   /* Chzzk Guide Standalone Button */
   .link-guide {
     background: linear-gradient(135deg, rgba(0, 255, 204, 0.08) 0%, rgba(16, 185, 129, 0.06) 100%);
@@ -966,6 +1017,12 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
     background: rgba(192, 132, 252, 0.18);
     color: #d8b4fe;
     border: 1px solid rgba(192, 132, 252, 0.4);
+  }
+
+  .standalone-badge.sky {
+    background: rgba(56, 189, 248, 0.2);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.48);
   }
 
   .standalone-radar-dot {
@@ -1525,13 +1582,24 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
     border-color: rgba(168, 85, 247, 0.6);
   }
 
-  @media (max-width: 1140px) {
+  .drawer-item-highlight-talk {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(0, 255, 163, 0.06) 100%);
+    border-color: rgba(56, 189, 248, 0.34);
+  }
+
+  .drawer-item-highlight-talk:hover,
+  .drawer-item-highlight-talk.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(0, 255, 163, 0.14) 100%);
+    border-color: rgba(56, 189, 248, 0.68);
+  }
+
+  @media (max-width: 1280px) {
     .header-nav {
       gap: 0.32rem;
     }
     .nav-dropdown-btn,
     .nav-standalone-link {
-      padding: 0.36rem 0.58rem;
+      padding: 0.36rem 0.56rem;
       font-size: 0.81rem;
     }
     .standalone-badge {
@@ -1539,7 +1607,7 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
     }
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1060px) {
     .arcade-header {
       padding: 0.45rem 0.75rem;
     }

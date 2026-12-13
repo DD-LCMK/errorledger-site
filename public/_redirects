@@ -6,6 +6,7 @@
 /ko/schedule /schedule 301
 /ko/fortune /fortune 301
 /ko/guide /guide 301
+/ko/talk /talk 301
 /ko/tools /tools 301
 /ko/games /games 301
 /ko/games/* /games/:splat 301
