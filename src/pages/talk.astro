@@ -53,18 +53,46 @@ try {
 } catch {}
 
 if (TALK_NEWS_GIST_URL) {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4500);
-    const res = await fetch(TALK_NEWS_GIST_URL, { signal: controller.signal });
-    clearTimeout(timer);
-    if (res.ok) {
-      const remote = await res.json();
-      if (remote && Array.isArray(remote.days) && remote.days.length > 0) {
-        initialFeed = remote;
+  let loadedFromApi = false;
+  // Prefer uncached GitHub Gist API at build time so CF_DEPLOY_HOOK always bakes 0-second fresh topics into static SEO HTML
+  const gistIdMatch = TALK_NEWS_GIST_URL.match(/\/([0-9a-f]{20,40})\/raw\//i);
+  if (gistIdMatch) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4500);
+      const apiRes = await fetch(`https://api.github.com/gists/${gistIdMatch[1]}`, {
+        headers: { 'User-Agent': 'ErrorLedger-Astro-Build/1.0', Accept: 'application/vnd.github+json' },
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (apiRes.ok) {
+        const gistMeta = await apiRes.json();
+        const rawContent = gistMeta?.files?.['daily_talk_news.json']?.content;
+        if (rawContent) {
+          const parsed = JSON.parse(rawContent);
+          if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+            initialFeed = parsed;
+            loadedFromApi = true;
+          }
+        }
       }
-    }
-  } catch {}
+    } catch {}
+  }
+
+  if (!loadedFromApi) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4500);
+      const res = await fetch(`${TALK_NEWS_GIST_URL}?t=${Date.now()}`, { signal: controller.signal });
+      clearTimeout(timer);
+      if (res.ok) {
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.days) && remote.days.length > 0) {
+          initialFeed = remote;
+        }
+      }
+    } catch {}
+  }
 }
 
 const CAT_LABELS: Record<string, string> = {
