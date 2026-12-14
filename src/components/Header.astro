@@ -285,7 +285,27 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
                     <span class="dropdown-item-title">{t(lang, 'nav.talk')}</span>
                     <span class="dropdown-pill hot">DAILY</span>
                   </div>
-                  <span class="dropdown-item-desc">{isEn ? "Daily Safe Just-Chatting Topics" : "매일 갱신 클린 저챗 토크 소재 카드"}</span>
+                  <span class="dropdown-item-desc">{isEn ? "Daily Safe Just-Chatting Topics" : "매일 2회 갱신 클린 저챗 토크 소재 카드"}</span>
+                </div>
+              </a>
+              <a href={`${prefix}/chzzk-downloader`} class={`dropdown-item ${currentPath.includes('/chzzk-downloader') ? 'active' : ''}`}>
+                <span class="dropdown-item-icon green-glow">📥</span>
+                <div class="dropdown-item-content">
+                  <div class="dropdown-item-header">
+                    <span class="dropdown-item-title">{t(lang, 'nav.chzzk_downloader')}</span>
+                    <span class="dropdown-pill chzzk-new">4K/FHD</span>
+                  </div>
+                  <span class="dropdown-item-desc">{isEn ? "Lossless Chzzk VOD, Clip & YouTube" : "치지직 VOD·클립 & 유튜브 무손실 저장"}</span>
+                </div>
+              </a>
+              <a href={`${prefix}/bzzk`} class={`dropdown-item ${currentPath.includes('/bzzk') ? 'active' : ''}`}>
+                <span class="dropdown-item-icon violet-glow">🛡️</span>
+                <div class="dropdown-item-content">
+                  <div class="dropdown-item-header">
+                    <span class="dropdown-item-title">{t(lang, 'nav.bzzk')}</span>
+                    <span class="dropdown-pill live">48H</span>
+                  </div>
+                  <span class="dropdown-item-desc">{isEn ? "48h Chzzk Chat Weather & Raid Radar" : "48시간 치지직 채팅 기상도 & 분탕 감지"}</span>
                 </div>
               </a>
               <a href={`${prefix}/games/soundboard`} class={`dropdown-item ${currentPath.includes('/games/soundboard') ? 'active' : ''}`}>
@@ -308,6 +328,16 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
                   <span class="dropdown-item-desc">{isEn ? "Weekly Broadcast Schedule Studio" : "주간/월간 방송 편성표 템플릿 메이커"}</span>
                 </div>
               </a>
+              <a href={`${prefix}/creators`} class={`dropdown-item ${currentPath.includes('/creators') ? 'active' : ''}`}>
+                <span class="dropdown-item-icon violet-glow">🎨</span>
+                <div class="dropdown-item-content">
+                  <div class="dropdown-item-header">
+                    <span class="dropdown-item-title">{t(lang, 'nav.creators')}</span>
+                    <span class="dropdown-pill soon">{isEn ? "SOON" : "준비중"}</span>
+                  </div>
+                  <span class="dropdown-item-desc">{isEn ? "Chzzk Live Broadcast Artists Showcase" : "치지직 현역 방송 작가 큐레이션"}</span>
+                </div>
+              </a>
             </div>
           </div>
         </div>
@@ -316,46 +346,41 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
       <!-- Navigation Divider -->
       <div class="nav-divider" aria-hidden="true"></div>
 
-      <!-- 4. Standalone Chzzk Ecosystem Features (Talk News, Guide, Creators, Downloader & Bzzk Radar) -->
+      <!-- 4. Standalone Chzzk Ecosystem Features (Compact Labels so Navbar Never Overflows) -->
       <a 
         href={`${prefix}/talk`} 
         class={`nav-standalone-link link-talk ${currentPath.endsWith('/talk') ? 'active' : ''}`}
+        title={isEn ? "Broadcast Talk News — Daily Safe Topics" : "방송 토크 뉴스 — 매일 갱신 클린 저챗 토크 소재"}
       >
         <span class="nav-icon">📰</span>
-        <span class="nav-label">{t(lang, 'nav.talk')}</span>
+        <span class="nav-label">{isEn ? "Talk News" : "토크 뉴스"}</span>
         <span class="standalone-badge sky">DAILY</span>
       </a>
 
       <a 
         href={`${prefix}/guide`} 
         class={`nav-standalone-link link-guide ${currentPath.includes('/guide') ? 'active' : ''}`}
+        title={t(lang, 'nav.guide')}
       >
         <span class="nav-icon">📖</span>
-        <span class="nav-label">{t(lang, 'nav.guide')}</span>
+        <span class="nav-label">{isEn ? "Guide" : "방송 가이드"}</span>
         <span class="standalone-badge emerald">TIP</span>
-      </a>
-
-      <a 
-        href={`${prefix}/creators`} 
-        class={`nav-standalone-link link-creators ${currentPath.includes('/creators') ? 'active' : ''}`}
-      >
-        <span class="nav-icon">🎨</span>
-        <span class="nav-label">{isEn ? "Creators" : "크리에이터"}</span>
-        <span class="standalone-badge purple">{isEn ? "SOON" : "준비중"}</span>
       </a>
 
       <a 
         href={`${prefix}/chzzk-downloader`} 
         class={`nav-standalone-link link-chzzk ${currentPath.includes('/chzzk-downloader') ? 'active' : ''}`}
+        title={t(lang, 'nav.chzzk_downloader')}
       >
         <span class="nav-icon">📥</span>
-        <span class="nav-label">{t(lang, 'nav.chzzk_downloader')}</span>
-        <span class="standalone-badge emerald">4K/FHD</span>
+        <span class="nav-label">{isEn ? "Downloader" : "다운로더"}</span>
+        <span class="standalone-badge emerald">4K</span>
       </a>
 
       <a 
         href={`${prefix}/bzzk`} 
         class={`nav-standalone-link link-bzzk ${currentPath.includes('/bzzk') ? 'active' : ''}`}
+        title={isEn ? "Bzzk 48h Chzzk Moderation Radar" : "검지직 48시간 치지직 제재 레이더"}
       >
         <span class="nav-icon">🛡️</span>
         <span class="nav-label">{t(lang, 'nav.bzzk')}</span>
@@ -738,13 +763,15 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
   }
 
   .header-inner {
-    max-width: 100%;
+    max-width: 1360px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 0.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    box-sizing: border-box;
   }
 
   .header-left {
@@ -784,7 +811,8 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
   .header-nav {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.42rem;
+    min-width: 0;
   }
 
   .nav-dropdown {
@@ -1593,9 +1621,9 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
     border-color: rgba(56, 189, 248, 0.68);
   }
 
-  @media (max-width: 1280px) {
+  @media (max-width: 1240px) {
     .header-nav {
-      gap: 0.32rem;
+      gap: 0.3rem;
     }
     .nav-dropdown-btn,
     .nav-standalone-link {
@@ -1607,7 +1635,7 @@ const alternateUrl = getAlternateUrl(currentPath, alternateLang);
     }
   }
 
-  @media (max-width: 1060px) {
+  @media (max-width: 1020px) {
     .arcade-header {
       padding: 0.45rem 0.75rem;
     }

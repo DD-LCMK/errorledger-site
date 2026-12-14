@@ -37,14 +37,15 @@ const enUrl = getEnUrl(siteBase, '/en/talk');
 </html>
 
 <style>
-  .en-talk-body {
-    background: #090d16;
-    color: #f1f5f9;
+  :global(html.dark body.en-talk-body) {
+    background: #090d16 !important;
+    color: #f1f5f9 !important;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
   }
-  .en-talk-main {
+  :global(html.dark main.en-talk-main) {
+    background: transparent !important;
     max-width: 820px;
     width: 100%;
     margin: 0 auto;

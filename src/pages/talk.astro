@@ -736,7 +736,7 @@ const faqSchema = JSON.stringify({
 </html>
 
 <style>
-  .talk-page-body {
+  :global(html.dark body.talk-page-body) {
     background: #090d16 !important;
     color: #f1f5f9 !important;
     min-height: 100vh;
@@ -744,11 +744,12 @@ const faqSchema = JSON.stringify({
     flex-direction: column;
   }
 
-  .talk-main {
-    max-width: 1260px;
+  :global(html.dark main.talk-main) {
+    background: transparent !important;
+    max-width: 1200px;
     width: 100%;
     margin: 0 auto;
-    padding: 1.5rem 1.25rem 3.5rem;
+    padding: 1.75rem 1.25rem 4rem;
     flex: 1;
     box-sizing: border-box;
   }
@@ -950,14 +951,18 @@ const faqSchema = JSON.stringify({
   /* Topic Cards Grid */
   .talk-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+    width: 100%;
   }
 
   .talk-grid :global(.topic-card) {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
     text-align: left;
     background: #0f172a;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 16px;
     padding: 1.3rem 1.4rem;
     display: flex;
@@ -1067,9 +1072,12 @@ const faqSchema = JSON.stringify({
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
+    min-width: 0;
   }
 
   .talk-grid :global(.card-question-preview) {
+    flex: 1;
+    min-width: 0;
     font-size: 0.8rem;
     color: #94a3b8;
     white-space: nowrap;

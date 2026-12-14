@@ -1,12 +1,75 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import GameThumb from '../components/GameThumb.astro';
 import HomeRadarPreview from '../components/HomeRadarPreview.astro';
-import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION } from '../consts';
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, TALK_NEWS_GIST_URL } from '../consts';
 import { getCollection } from 'astro:content';
 import { getKoUrl, getEnUrl } from '../i18n';
+
+interface HomeTalkTopic {
+  id: string;
+  category: string;
+  icon: string;
+  source_name: string;
+  headline: string;
+  one_liner: string;
+}
+
+let homeTalkUpdated = '';
+let homeTalkTotal = 0;
+let homeTalkPreview: HomeTalkTopic[] = [];
+
+try {
+  const localPath = path.resolve('./public/data/daily_talk_news.json');
+  if (fs.existsSync(localPath)) {
+    const seed = JSON.parse(fs.readFileSync(localPath, 'utf-8'));
+    const firstDay = seed?.days?.[0];
+    if (firstDay?.topics?.length) {
+      homeTalkUpdated = seed.updated_kst || '';
+      homeTalkTotal = firstDay.topics.length;
+      homeTalkPreview = firstDay.topics.slice(0, 4);
+    }
+  }
+} catch {}
+
+if (TALK_NEWS_GIST_URL) {
+  try {
+    const gistMatch = TALK_NEWS_GIST_URL.match(/\/([0-9a-f]{20,40})\/raw\//i);
+    const apiUrl = gistMatch
+      ? `https://api.github.com/gists/${gistMatch[1]}`
+      : `${TALK_NEWS_GIST_URL}?t=${Date.now()}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch(apiUrl, {
+      headers: { 'User-Agent': 'ErrorLedger-Astro-Build/1.0' },
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      const json = await res.json();
+      const feed = gistMatch
+        ? JSON.parse(json?.files?.['daily_talk_news.json']?.content || '{}')
+        : json;
+      const firstDay = feed?.days?.[0];
+      if (firstDay?.topics?.length) {
+        homeTalkUpdated = feed.updated_kst || homeTalkUpdated;
+        homeTalkTotal = firstDay.topics.length;
+        homeTalkPreview = firstDay.topics.slice(0, 4);
+      }
+    }
+  } catch {}
+}
+
+const HOME_CAT_NAMES: Record<string, string> = {
+  game: '게임·스팀',
+  global: '해외 이색화제',
+  tech: '테크·과학',
+  life: '일상·문화',
+};
 
 const urlParams = Astro.url.searchParams;
 const streamerMode = urlParams.has('stream') || urlParams.has('obs');
@@ -153,8 +216,12 @@ const homeFaqSchema = JSON.stringify({
                 <span>🎮 바로 게임 고르기</span>
                 <span class="btn-arrow">↓</span>
               </a>
+              <a href="/talk" class="btn-talk-hero">
+                <span>📰 오늘의 토크 뉴스</span>
+                <span class="talk-hero-pill">DAILY</span>
+              </a>
               <a href="/tools" class="btn-secondary">
-                <span>🛠️ 방송 도구 스튜디오</span>
+                <span>🛠️ 방송 도구</span>
               </a>
             </div>
 
@@ -165,7 +232,7 @@ const homeFaqSchema = JSON.stringify({
               </div>
               <div class="metric-sep"></div>
               <div class="metric-cell">
-                <strong class="metric-val">6종</strong>
+                <strong class="metric-val">7종</strong>
                 <span class="metric-lbl">스트리머 유틸리티</span>
               </div>
               <div class="metric-sep"></div>
@@ -223,21 +290,58 @@ const homeFaqSchema = JSON.stringify({
               </div>
             </a>
 
-            <a href="/guide" class="deck-tile accent-amber">
+            <a href="/talk" class="deck-tile accent-amber">
               <div class="tile-top">
-                <span class="tile-icon">🎨</span>
-                <span class="tile-tag tag-slate">GUIDE & ARTISTS</span>
+                <span class="tile-icon">📰</span>
+                <span class="tile-tag tag-emerald">NEW · DAILY 저챗</span>
               </div>
               <div class="tile-body">
-                <h2>치지직 가이드 & 작가</h2>
-                <p>OBS 방송 세팅 바이블과 라이브 작업 증명 치지직 작가 쇼케이스</p>
+                <h2>방송 토크 뉴스</h2>
+                <p>정치·논란 0%! 매일 2회 갱신되는 게임·해외화제·테크 저챗 브리핑</p>
               </div>
               <div class="tile-foot">
-                <span>가이드 보기</span>
+                <span>오늘의 토픽 열기</span>
                 <span class="arrow">→</span>
               </div>
             </a>
           </div>
+        </div>
+      </section>
+
+      <!-- 1.5. LIVE TODAY'S BROADCAST TALK NEWS BRIEFING SPOTLIGHT -->
+      <section class="home-talk-spotlight" id="home-talk-spotlight" data-gist-url={TALK_NEWS_GIST_URL}>
+        <div class="hts-header">
+          <div class="hts-title-group">
+            <div class="hts-badges">
+              <span class="hts-live-pill">
+                <span class="hts-dot"></span>
+                DAILY BRIEFING · 매일 09:30 / 16:00 자동 갱신
+              </span>
+              <span class="hts-meta-pill" id="hts-updated-text">
+                {homeTalkUpdated ? `최근 갱신: ${homeTalkUpdated}` : '정치·혐오·논란 100% 클린 필터'}
+              </span>
+            </div>
+            <h2>📰 오늘의 방송 토크 뉴스 <span class="hts-sub-accent">생방송 화면공유용 저챗 소재</span></h2>
+          </div>
+          <a href="/talk" class="hts-open-btn">
+            <span id="hts-total-label">전체 토픽 보드 열기 ({homeTalkTotal || 16}개)</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="hts-grid" id="hts-cards-grid">
+          {homeTalkPreview.map((item) => (
+            <a href="/talk" class="hts-card">
+              <div class="hts-card-top">
+                <span class={`hts-cat cat-${item.category}`}>
+                  {item.icon || '📰'} {HOME_CAT_NAMES[item.category] || '화제'}
+                </span>
+                <span class="hts-src">{item.source_name}</span>
+              </div>
+              <h3 class="hts-card-title">{item.headline}</h3>
+              <p class="hts-card-desc">{item.one_liner}</p>
+            </a>
+          ))}
         </div>
       </section>
 
@@ -567,6 +671,66 @@ const homeFaqSchema = JSON.stringify({
         if (searchInput) {
           searchInput.addEventListener('input', applyFilters);
         }
+
+        // Live-hydrate Today's Broadcast Talk News Spotlight from Gist
+        const talkSec = document.getElementById('home-talk-spotlight');
+        const talkGrid = document.getElementById('hts-cards-grid');
+        const talkUpdated = document.getElementById('hts-updated-text');
+        const talkTotalLbl = document.getElementById('hts-total-label');
+        const gistUrl = talkSec ? talkSec.getAttribute('data-gist-url') : '';
+        if (gistUrl && talkGrid) {
+          const catMap = {
+            game: '게임·스팀',
+            global: '해외 이색화제',
+            tech: '테크·과학',
+            life: '일상·문화',
+          };
+          const esc = (s) =>
+            String(s || '')
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;');
+          fetch(gistUrl + (gistUrl.indexOf('?') === -1 ? '?t=' : '&t=') + Date.now())
+            .then((r) => (r.ok ? r.json() : null))
+            .then((remote) => {
+              const firstDay = remote && Array.isArray(remote.days) ? remote.days[0] : null;
+              if (!firstDay || !Array.isArray(firstDay.topics) || !firstDay.topics.length) return;
+              if (talkUpdated && remote.updated_kst) {
+                talkUpdated.textContent = '최근 갱신: ' + remote.updated_kst;
+              }
+              if (talkTotalLbl) {
+                talkTotalLbl.textContent = '전체 토픽 보드 열기 (' + firstDay.topics.length + '개)';
+              }
+              talkGrid.innerHTML = firstDay.topics
+                .slice(0, 4)
+                .map(
+                  (t) =>
+                    '<a href="/talk" class="hts-card">' +
+                    '<div class="hts-card-top">' +
+                    '<span class="hts-cat cat-' +
+                    esc(t.category) +
+                    '">' +
+                    esc(t.icon || '📰') +
+                    ' ' +
+                    esc(catMap[t.category] || '화제') +
+                    '</span>' +
+                    '<span class="hts-src">' +
+                    esc(t.source_name) +
+                    '</span>' +
+                    '</div>' +
+                    '<h3 class="hts-card-title">' +
+                    esc(t.headline) +
+                    '</h3>' +
+                    '<p class="hts-card-desc">' +
+                    esc(t.one_liner) +
+                    '</p>' +
+                    '</a>'
+                )
+                .join('');
+            })
+            .catch(() => {});
+        }
       })();
     </script>
   </body>
@@ -736,6 +900,250 @@ const homeFaqSchema = JSON.stringify({
     background: #141b2a;
     color: #ffffff;
     transform: translateY(-2px);
+  }
+
+  .btn-talk-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.3rem;
+    border-radius: 11px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(168, 85, 247, 0.16) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    color: #f0f9ff;
+    font-weight: 800;
+    font-size: 0.94rem;
+    text-decoration: none;
+    transition: all 0.18s ease;
+  }
+
+  .btn-talk-hero:hover {
+    transform: translateY(-2px);
+    border-color: #38bdf8;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.26) 0%, rgba(168, 85, 247, 0.24) 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.24);
+  }
+
+  .talk-hero-pill {
+    font-size: 0.66rem;
+    font-weight: 900;
+    padding: 0.14rem 0.42rem;
+    border-radius: 5px;
+    background: rgba(56, 189, 248, 0.24);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+  }
+
+  /* ─── 1.5. LIVE TODAY'S BROADCAST TALK NEWS SPOTLIGHT ─── */
+  .home-talk-spotlight {
+    margin: 2rem 0 0.5rem;
+    padding: 1.4rem 1.5rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(12, 18, 32, 0.96) 0%, rgba(17, 24, 39, 0.96) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
+  }
+
+  .hts-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.1rem;
+  }
+
+  .hts-badges {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.45rem;
+  }
+
+  .hts-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #6ee7b7;
+    background: rgba(0, 255, 163, 0.1);
+    border: 1px solid rgba(0, 255, 163, 0.3);
+    padding: 0.2rem 0.62rem;
+    border-radius: 999px;
+  }
+
+  .hts-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00ffa3;
+    box-shadow: 0 0 8px #00ffa3;
+  }
+
+  .hts-meta-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .hts-title-group h2 {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: #f8fafc;
+    letter-spacing: -0.02em;
+  }
+
+  .hts-sub-accent {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #7dd3fc;
+    margin-left: 0.35rem;
+  }
+
+  .hts-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.1rem;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #e0f2fe;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+
+  .hts-open-btn:hover {
+    background: #38bdf8;
+    color: #06101f;
+    border-color: #38bdf8;
+    transform: translateY(-1px);
+  }
+
+  .hts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    width: 100%;
+  }
+
+  .hts-grid :global(.hts-card) {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.05rem;
+    border-radius: 13px;
+    background: #090e1a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+    box-sizing: border-box;
+  }
+
+  .hts-grid :global(.hts-card:hover) {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+
+  .hts-grid :global(.hts-card-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .hts-grid :global(.hts-cat) {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .hts-grid :global(.hts-cat.cat-game) {
+    background: rgba(168, 85, 247, 0.16);
+    color: #d8b4fe;
+    border-color: rgba(168, 85, 247, 0.35);
+  }
+
+  .hts-grid :global(.hts-cat.cat-global) {
+    background: rgba(0, 255, 163, 0.12);
+    color: #6ee7b7;
+    border-color: rgba(0, 255, 163, 0.3);
+  }
+
+  .hts-grid :global(.hts-cat.cat-life) {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fde68a;
+    border-color: rgba(245, 158, 11, 0.34);
+  }
+
+  .hts-grid :global(.hts-src) {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .hts-grid :global(.hts-card-title) {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    line-height: 1.42;
+    color: #f8fafc;
+    word-break: keep-all;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hts-grid :global(.hts-card-desc) {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.52;
+    color: #94a3b8;
+    word-break: keep-all;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 1040px) {
+    .hts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hts-grid {
+      grid-template-columns: 1fr;
+    }
+    .hts-sub-accent {
+      display: block;
+      margin: 0.25rem 0 0;
+    }
   }
 
   .hero-metrics {
